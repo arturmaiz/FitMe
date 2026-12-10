@@ -458,6 +458,8 @@ export type Database = {
           block_start: string
           block_end: string
           week_index: number
+          adapt_failures: number
+          adapt_retry_at: string | null
           created_at: string
           updated_at: string
         }
@@ -473,6 +475,8 @@ export type Database = {
           block_start?: string
           block_end: string
           week_index?: number
+          adapt_failures?: number
+          adapt_retry_at?: string | null
           created_at?: string
           updated_at?: string
         }
@@ -488,6 +492,8 @@ export type Database = {
           block_start?: string
           block_end?: string
           week_index?: number
+          adapt_failures?: number
+          adapt_retry_at?: string | null
           created_at?: string
           updated_at?: string
         }
@@ -554,6 +560,7 @@ export type Database = {
           notes: string | null
           swapped_from_id: string | null
           protects: string[]
+          change: string | null
           created_at: string
           updated_at: string
         }
@@ -573,6 +580,7 @@ export type Database = {
           notes?: string | null
           swapped_from_id?: string | null
           protects?: string[]
+          change?: string | null
           created_at?: string
           updated_at?: string
         }
@@ -592,6 +600,7 @@ export type Database = {
           notes?: string | null
           swapped_from_id?: string | null
           protects?: string[]
+          change?: string | null
           created_at?: string
           updated_at?: string
         }
@@ -601,6 +610,53 @@ export type Database = {
             columns: ["session_id", "user_id"]
             isOneToOne: false
             referencedRelation: "plan_sessions"
+            referencedColumns: ["id", "user_id"]
+          }
+        ]
+      }
+      plan_adaptations: {
+        Row: {
+          id: string
+          plan_id: string
+          user_id: string
+          week_index: number
+          kind: string
+          progressed: number
+          held: number
+          eased: number
+          deloaded: number
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          plan_id: string
+          user_id: string
+          week_index: number
+          kind: string
+          progressed?: number
+          held?: number
+          eased?: number
+          deloaded?: number
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          plan_id?: string
+          user_id?: string
+          week_index?: number
+          kind?: string
+          progressed?: number
+          held?: number
+          eased?: number
+          deloaded?: number
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "plan_adaptations_plan_id_user_id_fkey"
+            columns: ["plan_id", "user_id"]
+            isOneToOne: false
+            referencedRelation: "plans"
             referencedColumns: ["id", "user_id"]
           }
         ]
@@ -694,6 +750,16 @@ export type Database = {
     }
     Views: { [_ in never]: never }
     Functions: {
+      apply_plan_week: {
+        Args: {
+          p_plan: string
+          p_from_week: number
+          p_kind: string
+          p_items: Json
+          p_summary: Json
+        }
+        Returns: boolean
+      }
       complete_onboarding: {
         Args: { goal: Json }
         Returns: string
@@ -701,6 +767,19 @@ export type Database = {
       current_tier: {
         Args: Record<PropertyKey, never>
         Returns: string
+      }
+      due_plan_adaptations: {
+        Args: { p_limit?: number }
+        Returns: {
+          plan_id: string
+          user_id: string
+          week_index: number
+          is_conservative: boolean
+          block_start: string
+          adapt_failures: number
+          week_from: string
+          week_to: string
+        }[]
       }
       progress_daily: {
         Args: { days?: number }
@@ -762,12 +841,24 @@ export type Database = {
           minutes_this_month: number
         }[]
       }
+      record_plan_adapt_failure: {
+        Args: { p_plan: string }
+        Returns: undefined
+      }
       save_generated_plan: {
         Args: { job_id: string; plan: Json }
         Returns: string
       }
+      save_plan_for: {
+        Args: { p_user: string; p_job: string; p_plan: Json }
+        Returns: string
+      }
       save_workout_log: {
         Args: { workout: Json; sets: Json }
+        Returns: string
+      }
+      tier_of: {
+        Args: { p_user: string }
         Returns: string
       }
     }
