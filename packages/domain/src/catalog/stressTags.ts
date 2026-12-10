@@ -51,6 +51,9 @@ export const MUSCLES = [
 ] as const;
 export type Muscle = (typeof MUSCLES)[number];
 
+export const isMuscle = (value: unknown): value is Muscle =>
+  typeof value === 'string' && (MUSCLES as readonly string[]).includes(value);
+
 export const MOVEMENT_PATTERNS = [
   'squat',
   'hinge',

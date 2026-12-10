@@ -9,6 +9,11 @@ export const FEATURES = {
   ai_plans: ['premium'],
   /** The whole exercise catalog, not just the core library. */
   full_library: ['premium'],
+  /**
+   * 1RM trends, PRs, running pace and the muscle heatmap. Basic progress (streak, calendar,
+   * minutes, body weight) is free. Mirrored in the `progress_*` RPCs, which enforce it.
+   */
+  advanced_analytics: ['premium'],
 } as const satisfies Record<string, readonly Tier[]>;
 
 export type Feature = keyof typeof FEATURES;
