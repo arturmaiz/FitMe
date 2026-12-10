@@ -1,0 +1,1 @@
+export { GoalOption } from './GoalOption';

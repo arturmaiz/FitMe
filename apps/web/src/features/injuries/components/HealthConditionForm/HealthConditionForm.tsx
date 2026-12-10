@@ -4,6 +4,8 @@ import { useForm } from 'react-hook-form';
 import {
   BODY_REGIONS,
   BODY_SIDES,
+  type BodyRegion,
+  type BodySide,
   CONDITION_TYPES,
   type HealthConditionInput,
   healthConditionInputSchema,
@@ -27,9 +29,13 @@ type FormValues = z.input<typeof healthConditionInputSchema>;
 const options = (group: string, values: readonly (string | number)[]) =>
   values.map((value) => ({ value: String(value), label: tOption(group, value) }));
 
-const toFormValues = (condition?: HealthCondition): FormValues => ({
-  body_region: pickOption(BODY_REGIONS, condition?.body_region) ?? 'knee',
-  side: pickOption(BODY_SIDES, condition?.side) ?? 'both',
+const toFormValues = (
+  condition?: HealthCondition,
+  initialRegion: BodyRegion = 'knee',
+  initialSide: BodySide = 'both',
+): FormValues => ({
+  body_region: pickOption(BODY_REGIONS, condition?.body_region) ?? initialRegion,
+  side: pickOption(BODY_SIDES, condition?.side) ?? initialSide,
   condition_type: pickOption(CONDITION_TYPES, condition?.condition_type) ?? 'chronic_pain',
   severity: String(condition?.severity ?? 1),
   notes: condition?.notes ?? '',
@@ -38,6 +44,9 @@ const toFormValues = (condition?: HealthCondition): FormValues => ({
 
 interface HealthConditionFormProps {
   condition?: HealthCondition;
+  /** Prefills a new condition, e.g. from a tap on the body map. */
+  initialRegion?: BodyRegion;
+  initialSide?: BodySide;
   isSaving: boolean;
   error: unknown;
   onSubmit: (input: HealthConditionInput) => void;
@@ -46,6 +55,8 @@ interface HealthConditionFormProps {
 
 export const HealthConditionForm = ({
   condition,
+  initialRegion,
+  initialSide,
   isSaving,
   error,
   onSubmit,
@@ -58,7 +69,7 @@ export const HealthConditionForm = ({
     formState: { errors },
   } = useForm<FormValues, unknown, HealthConditionInput>({
     resolver: zodResolver(healthConditionInputSchema),
-    defaultValues: toFormValues(condition),
+    defaultValues: toFormValues(condition, initialRegion, initialSide),
   });
 
   return (

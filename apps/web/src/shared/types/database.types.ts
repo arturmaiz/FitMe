@@ -18,6 +18,11 @@ export type Database = {
           experience_level: string | null
           units: string
           timezone: string
+          onboarding_step: number
+          onboarding_draft: Json
+          onboarding_completed_at: string | null
+          parq_answers: Json | null
+          parq_completed_at: string | null
           health_consent_at: string | null
           created_at: string
           updated_at: string
@@ -32,6 +37,11 @@ export type Database = {
           experience_level?: string | null
           units?: string
           timezone?: string
+          onboarding_step?: number
+          onboarding_draft?: Json
+          onboarding_completed_at?: string | null
+          parq_answers?: Json | null
+          parq_completed_at?: string | null
           health_consent_at?: string | null
           created_at?: string
           updated_at?: string
@@ -46,6 +56,11 @@ export type Database = {
           experience_level?: string | null
           units?: string
           timezone?: string
+          onboarding_step?: number
+          onboarding_draft?: Json
+          onboarding_completed_at?: string | null
+          parq_answers?: Json | null
+          parq_completed_at?: string | null
           health_consent_at?: string | null
           created_at?: string
           updated_at?: string
@@ -270,6 +285,10 @@ export type Database = {
     }
     Views: { [_ in never]: never }
     Functions: {
+      complete_onboarding: {
+        Args: { goal: Json }
+        Returns: string
+      }
       save_workout_log: {
         Args: { workout: Json; sets: Json }
         Returns: string

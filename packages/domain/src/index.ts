@@ -5,4 +5,5 @@
  * unchanged under Vite (browser) and Deno (Edge Functions).
  */
 export * from './entitlements/index.ts';
+export * from './safety/index.ts';
 export * from './schemas/index.ts';
