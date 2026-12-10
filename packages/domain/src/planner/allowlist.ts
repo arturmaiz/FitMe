@@ -18,14 +18,17 @@ export interface PlannerAllowlist {
 
 /**
  * The exercises a plan may contain. The safety filter runs for every tier; the tier only decides
- * which catalog rows are in the pool to begin with.
+ * which catalog rows are in the pool to begin with. Patterns the user recently reported pain in are
+ * left out of the pool altogether.
  */
 export const buildAllowlist = (input: PlannerInput): PlannerAllowlist => {
+  const avoid = new Set(input.avoidPatterns ?? []);
   const pool = EXERCISES.filter(
     (exercise) =>
       isExerciseInTier(exercise, input.tier) &&
       hasRequiredEquipment(exercise, input.equipment) &&
-      levelRank(exercise.difficulty) <= levelRank(input.experience),
+      levelRank(exercise.difficulty) <= levelRank(input.experience) &&
+      !avoid.has(exercise.pattern),
   );
   const result = filterAllowedExercises(pool, input.safety);
   return {

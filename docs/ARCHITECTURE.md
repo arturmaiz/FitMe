@@ -113,7 +113,7 @@ src/
 ├─ catalog/        exercises per activity · stressTags (tags, muscles, patterns) · catalog helpers
 ├─ safety/         contraindications · evaluateExercise · filterAllowedExercises · substitutions
 ├─ progress/       estimated 1RM · milestone badge catalog
-├─ progression/    overload · deload
+├─ progression/    adaptWeek · overload · deload · painPatterns
 ├─ planner/        fallbackPlanner · templates/ · validatePlan
 ├─ schemas/        zod: profile · plan · logs
 └─ entitlements/   tiers · features (the one feature matrix)
@@ -159,6 +159,11 @@ safety engine. Every planner, rule-based or AI, may only choose from `allowedIds
 5. `save_generated_plan()` archives the previous plan and writes the new one and its job state
    atomically.
 
+The pipeline (repository, service, AI designer, prompt) lives in `_shared/planning`, because the
+`adapt-plans` cron runs it too. Its repository filters every query by `userId`, so the same code is
+safe with the RLS-scoped client and with the service-role client. Movement patterns the user
+reported pain in during the last 28 days (`painfulPatterns`) are left out of the allowlist.
+
 Rate limits (10 jobs a day) and the AI quota are counted from `plan_jobs` and `ai_requests`.
 Users can insert and update their own rows but never delete them, so the limits can't be reset.
 
@@ -166,6 +171,25 @@ The plan tables are written through the RLS-scoped user client, so a user could 
 their own plan rows. This is an accepted trade-off, because the plan only affects that user. Safety
 is checked again on read: the plan screen flags a plan whose exercises are now blocked and offers a
 rebuild.
+
+**Weekly adaptation** (`supabase/functions/adapt-plans`, pg_cron every 15 minutes):
+
+- `due_plan_adaptations()` lists active plans whose week has ended in the owner's timezone. Each
+  run works through them within a 60 s budget; whatever is left waits for the next run.
+- Weeks 1→2 and 2→3: `adaptWeek` reads the week's guided workouts for each session. A main item
+  progresses (one more rep, then "go heavier" at the top of the range; +10% time or distance)
+  when every set hit its target at RPE ≤ 8. It eases off (a set fewer or 15% less, RPE −1) after
+  pain or a missed target at RPE ≥ 9, and holds otherwise. Warm-ups and cool-downs never change.
+- Week 3→4 is a deload: about 40% less volume, RPE −2.
+- After week 4 the block renews through the generate-plan pipeline (`reason = block_renewal`).
+  Premium users who trained during the block get the AI planner (at most one AI renewal per run);
+  everyone else gets the rules.
+- Only prescriptions change, never exercises, so a plan stays inside its safety allowlist.
+  `apply_plan_week()` is idempotent on the week number and records a `plan_adaptations` row,
+  which the plan screen explains. A failing plan backs off 6, 12 and 24 hours, then stops until
+  the user rebuilds.
+- The cron functions accept only the `x-cron-secret` header (`verify_jwt = false`). The URL and
+  secret pg_cron sends live in Vault.
 
 **Guided workouts** (`features/workout`, route `/train/:sessionId`):
 

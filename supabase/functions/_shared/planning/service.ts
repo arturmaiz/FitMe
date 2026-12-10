@@ -10,9 +10,12 @@ import {
   hasFeature,
   isTier,
   maxRpeFor,
+  PAIN_LOOKBACK_DAYS,
+  painfulPatterns,
   pickOption,
   PLAN_JOBS_PER_DAY,
   type PlanDraft,
+  type PlanJobReason,
   type PlannerInput,
   type PlanRules,
   PRIMARY_GOALS,
@@ -20,8 +23,8 @@ import {
   validatePlan,
 } from '@hayde/domain';
 
-import { HttpError } from '../_shared/http/errors.ts';
-import { logger } from '../_shared/logging/logger.ts';
+import { HttpError } from '../http/errors.ts';
+import { logger } from '../logging/logger.ts';
 
 import type { PlanDesigner } from './aiDesigner.ts';
 import type { PromptContext } from './prompt.ts';
@@ -43,13 +46,15 @@ export interface PlanServiceDeps {
 export class PlanJobError extends Error {}
 
 /** Loads what the planner needs. Missing pieces fail the job with a code the client can show. */
-const loadInput = async ({ repository }: PlanServiceDeps) => {
-  const [profile, conditions, goal, tier, planCount] = await Promise.all([
+const loadInput = async ({ repository, now }: PlanServiceDeps) => {
+  const painSince = new Date(now().getTime() - PAIN_LOOKBACK_DAYS * DAY_MS);
+  const [profile, conditions, goal, tier, planCount, painfulSets] = await Promise.all([
     repository.getProfile(),
     repository.getActiveConditions(),
     repository.getActiveGoal(),
     repository.getTier(),
     repository.countPlans(),
+    repository.getPainfulSets(painSince),
   ]);
   const primaryGoal = pickOption(PRIMARY_GOALS, goal?.primary_goal);
   if (!goal || !primaryGoal) throw new PlanJobError('no_goal');
@@ -64,6 +69,7 @@ const loadInput = async ({ repository }: PlanServiceDeps) => {
     tier: isTier(tier) ? tier : 'free',
     safety: buildSafetyContext(conditions, profile.parq_answers),
     variant: planCount,
+    avoidPatterns: painfulPatterns(painfulSets),
   };
   const notes = conditions.flatMap((condition) => (condition.notes ? [condition.notes] : []));
   return { input, notes };
@@ -99,7 +105,7 @@ const designWithAi = async (
 
 export const createPlanService = (deps: PlanServiceDeps) => ({
   /** Creates a job, or returns the one already running so a double tap starts nothing new. */
-  start: async (reason: string): Promise<{ jobId: string; isNew: boolean }> => {
+  start: async (reason: PlanJobReason): Promise<{ jobId: string; isNew: boolean }> => {
     const now = deps.now().getTime();
     const running = await deps.repository.findRunningJob(new Date(now - RUNNING_JOB_WINDOW_MS));
     if (running) return { jobId: running, isNew: false };
@@ -108,8 +114,11 @@ export const createPlanService = (deps: PlanServiceDeps) => ({
     return { jobId: await deps.repository.createJob(reason), isNew: true };
   },
 
-  /** Runs the job to the end, reporting each stage. Never throws: failures mark the job failed. */
-  run: async (jobId: string): Promise<void> => {
+  /**
+   * Runs the job to the end, reporting each stage. Never throws: failures mark the job failed.
+   * Resolves true when a plan was saved.
+   */
+  run: async (jobId: string): Promise<boolean> => {
     const { repository } = deps;
     try {
       await repository.setStage(jobId, 'analyzing');
@@ -157,12 +166,14 @@ export const createPlanService = (deps: PlanServiceDeps) => ({
       await repository.setStage(jobId, 'saving');
       await repository.savePlan(jobId, plan);
       logger.info('generate_plan.done', { jobId, source, sessions: plan.sessions.length });
+      return true;
     } catch (error) {
       const code = error instanceof PlanJobError ? error.message : 'generation_failed';
       logger.error('generate_plan.failed', { jobId, code, error });
       await repository.failJob(jobId, code).catch((failError: unknown) => {
         logger.error('generate_plan.fail_job_failed', { jobId, error: failError });
       });
+      return false;
     }
   },
 });

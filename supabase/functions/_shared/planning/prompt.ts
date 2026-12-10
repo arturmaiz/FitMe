@@ -1,6 +1,6 @@
 import { EXERCISES, type PlannerAllowlist, type PlannerInput } from '@hayde/domain';
 
-import { untrusted } from '../_shared/ai/untrustedInput.ts';
+import { untrusted } from '../ai/untrustedInput.ts';
 
 const COACHING_RULES = `You are Hayde's head coach. You design one week of training that repeats for a 4-week block.
 

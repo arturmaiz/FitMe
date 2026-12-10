@@ -3,11 +3,11 @@ import { requireUser } from '../_shared/auth/requireUser.ts';
 import { env } from '../_shared/config/env.ts';
 import { json } from '../_shared/http/responses.ts';
 import { runInBackground } from '../_shared/http/runInBackground.ts';
+import { createPlanDesigner } from '../_shared/planning/aiDesigner.ts';
+import { createPlanRepository } from '../_shared/planning/repository.ts';
+import { createPlanService } from '../_shared/planning/service.ts';
 import { parseJsonBody } from '../_shared/validation/parseJsonBody.ts';
-import { createPlanDesigner } from './aiDesigner.ts';
-import { createPlanRepository } from './repository.ts';
 import { generatePlanRequestSchema } from './schema.ts';
-import { createPlanService } from './service.ts';
 
 /**
  * POST /generate-plan → 202 { job_id }. The plan is built in the background; the client follows
@@ -28,6 +28,10 @@ export const handler = async (
   });
 
   const { jobId, isNew } = await service.start(body.reason);
-  if (isNew) runInBackground('generate_plan', () => service.run(jobId));
+  if (isNew) {
+    runInBackground('generate_plan', async () => {
+      await service.run(jobId);
+    });
+  }
   return json({ job_id: jobId }, 202, cors);
 };

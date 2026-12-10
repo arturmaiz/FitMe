@@ -1,3 +1,4 @@
+import type { MovementPattern } from '../catalog/stressTags.ts';
 import type { Tier } from '../entitlements/tiers.ts';
 import type { SafetyContext } from '../safety/evaluateExercise.ts';
 import type { Activity, Equipment, ExperienceLevel, PrimaryGoal } from '../schemas/constants.ts';
@@ -14,6 +15,8 @@ export interface PlannerInput {
   safety: SafetyContext;
   /** Rotates exercise choices so consecutive plans (and A/B sessions) differ. */
   variant: number;
+  /** Movement patterns the user recently reported pain in; the plan leaves them out. */
+  avoidPatterns?: readonly MovementPattern[];
 }
 
 /** Sessions per week: the goal's days, capped so the week always keeps a rest day. */

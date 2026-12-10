@@ -1,6 +1,12 @@
 import { z } from 'zod';
 
-import type { FinalPlan, PlanJobStage, StoredCondition } from '@hayde/domain';
+import type {
+  FinalPlan,
+  LoggedSet,
+  PlanJobReason,
+  PlanJobStage,
+  StoredCondition,
+} from '@hayde/domain';
 
 import type { AiAttempt } from './aiDesigner.ts';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -32,7 +38,17 @@ const fail = (operation: string, error: { message: string } | null): never => {
   throw new Error(`${operation} failed: ${error?.message ?? 'no data'}`);
 };
 
-/** Typed data access for generate-plan. Every query runs as the user, under RLS. */
+const painSetSchema = z.object({
+  exercise_id: z.string().nullable(),
+  swapped_from_id: z.string().nullable(),
+  pain_flag: z.boolean(),
+});
+
+/**
+ * Typed data access for plan generation. `generate-plan` passes the caller's RLS-scoped client;
+ * the `adapt-plans` cron passes the service-role client for block renewals. Every query is
+ * therefore scoped to `userId` explicitly, and RLS adds the same filter on top for users.
+ */
 export const createPlanRepository = (client: SupabaseClient, userId: string) => ({
   getProfile: async (): Promise<StoredProfile> => {
     const { data, error } = await client
@@ -47,6 +63,7 @@ export const createPlanRepository = (client: SupabaseClient, userId: string) => 
     const { data, error } = await client
       .from('health_conditions')
       .select('body_region, severity, is_active, notes')
+      .eq('user_id', userId)
       .eq('is_active', true);
     return error ? fail('getActiveConditions', error) : z.array(conditionSchema).parse(data);
   },
@@ -55,6 +72,7 @@ export const createPlanRepository = (client: SupabaseClient, userId: string) => 
     const { data, error } = await client
       .from('goals')
       .select('primary_goal, days_per_week, minutes_per_session, equipment, preferred_activities')
+      .eq('user_id', userId)
       .eq('is_active', true)
       .order('created_at', { ascending: false })
       .limit(1)
@@ -64,14 +82,15 @@ export const createPlanRepository = (client: SupabaseClient, userId: string) => 
   },
 
   getTier: async (): Promise<string> => {
-    const { data, error } = await client.rpc('current_tier');
+    const { data, error } = await client.rpc('tier_of', { p_user: userId });
     return error ? fail('getTier', error) : z.string().parse(data);
   },
 
   countPlans: async (): Promise<number> => {
     const { count, error } = await client
       .from('plans')
-      .select('id', { count: 'exact', head: true });
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', userId);
     return error ? fail('countPlans', error) : (count ?? 0);
   },
 
@@ -79,6 +98,7 @@ export const createPlanRepository = (client: SupabaseClient, userId: string) => 
     const { count, error } = await client
       .from('plan_jobs')
       .select('id', { count: 'exact', head: true })
+      .eq('user_id', userId)
       .gte('created_at', since.toISOString());
     return error ? fail('countJobsSince', error) : (count ?? 0);
   },
@@ -88,6 +108,7 @@ export const createPlanRepository = (client: SupabaseClient, userId: string) => 
     const { data, error } = await client
       .from('plan_jobs')
       .select('id')
+      .eq('user_id', userId)
       .in('status', ['queued', 'running'])
       .gte('created_at', since.toISOString())
       .order('created_at', { ascending: false })
@@ -97,7 +118,21 @@ export const createPlanRepository = (client: SupabaseClient, userId: string) => 
     return data === null ? null : z.object({ id: z.string() }).parse(data).id;
   },
 
-  createJob: async (reason: string): Promise<string> => {
+  /** Sets with a pain report since `since`; their movement patterns stay out of the next plan. */
+  getPainfulSets: async (
+    since: Date,
+  ): Promise<Pick<LoggedSet, 'exercise_id' | 'swapped_from_id' | 'pain_flag'>[]> => {
+    const { data, error } = await client
+      .from('set_logs')
+      .select('exercise_id, swapped_from_id, pain_flag')
+      .eq('user_id', userId)
+      .gte('created_at', since.toISOString())
+      .or('pain_flag.eq.true,swapped_from_id.not.is.null')
+      .limit(500);
+    return error ? fail('getPainfulSets', error) : z.array(painSetSchema).parse(data);
+  },
+
+  createJob: async (reason: PlanJobReason): Promise<string> => {
     const { data, error } = await client
       .from('plan_jobs')
       .insert({ user_id: userId, reason })
@@ -126,6 +161,7 @@ export const createPlanRepository = (client: SupabaseClient, userId: string) => 
     const { count, error } = await client
       .from('ai_requests')
       .select('id', { count: 'exact', head: true })
+      .eq('user_id', userId)
       .eq('purpose', 'generate_plan')
       .gte('created_at', since.toISOString());
     return error ? fail('countAiRequestsSince', error) : (count ?? 0);
@@ -146,7 +182,11 @@ export const createPlanRepository = (client: SupabaseClient, userId: string) => 
   },
 
   savePlan: async (jobId: string, plan: FinalPlan): Promise<string> => {
-    const { data, error } = await client.rpc('save_generated_plan', { job_id: jobId, plan });
+    const { data, error } = await client.rpc('save_plan_for', {
+      p_user: userId,
+      p_job: jobId,
+      p_plan: plan,
+    });
     return error ? fail('savePlan', error) : z.string().parse(data);
   },
 });

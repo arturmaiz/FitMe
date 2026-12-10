@@ -15,6 +15,7 @@ import { formatDate } from '@shared/utils/format/date';
 
 import { useActivePlan } from '../../api/plan.queries';
 import { PlanStaleBanner } from '../../components/PlanStaleBanner';
+import { PlanWeekBanner } from '../../components/PlanWeekBanner';
 import { SessionCard } from '../../components/SessionCard';
 import { WeekStrip } from '../../components/WeekStrip';
 import { WhyThisPlan } from '../../components/WhyThisPlan';
@@ -91,6 +92,7 @@ export const PlanPage = () => {
       />
       <div className="flex flex-col gap-6">
         <PlanStaleBanner plan={active} />
+        <PlanWeekBanner plan={active} />
         <WeekStrip sessions={active.sessions} today={today} />
         <StaggerList label={t('plan.week')}>
           {active.sessions.map((session) => (

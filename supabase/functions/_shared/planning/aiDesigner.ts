@@ -1,8 +1,8 @@
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
 
-import { Anthropic } from '../_shared/ai/claudeClient.ts';
+import { Anthropic } from '../ai/claudeClient.ts';
+import { aiPlanSchema } from './aiPlanSchema.ts';
 import { buildRetryPrompt, buildUserPrompt, type PromptContext, SYSTEM_PROMPT } from './prompt.ts';
-import { aiPlanSchema } from './schema.ts';
 
 export type AiOutcome = 'ok' | 'invalid' | 'refused' | 'error';
 

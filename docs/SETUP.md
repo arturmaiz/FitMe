@@ -74,6 +74,32 @@ on conflict (user_id) do update set tier = excluded.tier;
 `plan_jobs` is added to the `supabase_realtime` publication by its migration, so no dashboard
 step is needed for the live progress screen.
 
+## 6. Weekly plan updates (`adapt-plans` cron)
+
+Plans adapt every week on their own: `pg_cron` calls the `adapt-plans` Edge Function every 15
+minutes, and it moves on every plan whose week has ended in its owner's timezone. The function is
+not called by users, so it skips JWT verification and checks a shared secret instead.
+
+1. Generate a secret (at least 32 characters) and give it to the function:
+
+   ```bash
+   openssl rand -hex 32
+   npx supabase secrets set CRON_SECRET=<the secret>
+   npx supabase functions deploy adapt-plans
+   ```
+
+2. Store the project URL and the same secret in Vault (SQL Editor), so the cron job can call the
+   function without the secret ever living in a migration:
+
+   ```sql
+   select vault.create_secret('https://<project-ref>.supabase.co', 'project_url');
+   select vault.create_secret('<the secret>', 'cron_secret');
+   ```
+
+Until both Vault secrets exist, the job logs a warning and does nothing. Check runs under
+Integrations → Cron in the dashboard, and the function's logs for the `adapt_plans.done` summary.
+`SUPABASE_SERVICE_ROLE_KEY` is injected by Supabase; never set it anywhere else.
+
 ## What the schema contains
 
 | Table               | Purpose                                                       |
@@ -90,6 +116,7 @@ step is needed for the live progress screen.
 | `plan_sessions`     | Weekly sessions of a plan                                     |
 | `plan_items`        | Exercises of a session, with the regions a swap protects      |
 | `plan_jobs`         | Plan generation jobs; streamed to the client over Realtime    |
+| `plan_adaptations`  | What each weekly update changed (progressed, eased, deload)   |
 | `ai_requests`       | AI usage log, used for quotas                                 |
 
 Every table has RLS enabled. User tables have owner-only policies; `exercises` is read-only for

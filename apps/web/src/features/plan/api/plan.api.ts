@@ -5,19 +5,23 @@ import { supabase } from '@shared/api/supabaseClient';
 
 import type { ActivePlan, PlanJob, PlanRequestReason } from '../model/plan.types';
 
-/** The active plan with its sessions (Monday first) and items (in order), or null if none. */
+/**
+ * The active plan with its sessions (Monday first), items (in order) and what this week's
+ * adaptation changed, or null if there is no plan.
+ */
 export const fetchActivePlan = async (): Promise<ActivePlan | null> => {
   const plan = unwrap(
     await supabase
       .from('plans')
-      .select('*, plan_sessions(*, plan_items(*))')
+      .select('*, plan_sessions(*, plan_items(*)), plan_adaptations(*)')
       .eq('status', 'active')
       .maybeSingle(),
   );
   if (!plan) return null;
-  const { plan_sessions: sessions, ...rest } = plan;
+  const { plan_sessions: sessions, plan_adaptations: adaptations, ...rest } = plan;
   return {
     ...rest,
+    adaptation: adaptations.find((row) => row.week_index === rest.week_index) ?? null,
     sessions: sessions
       .map(({ plan_items: items, ...session }) => ({
         ...session,
