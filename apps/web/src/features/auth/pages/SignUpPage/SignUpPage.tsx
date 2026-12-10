@@ -1,17 +1,27 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router';
 
-import { StateMessage } from '@design/feedback/StateMessage';
+import { EmptyState } from '@design/feedback/EmptyState';
 import { Button } from '@design/primitives/Button';
+import { PasswordStrengthMeter } from '@design/primitives/PasswordStrengthMeter';
 import { TextField } from '@design/primitives/TextField';
 import { errorMessage } from '@shared/api/apiError';
 import { t } from '@shared/i18n/t';
+import { scorePassword } from '@shared/utils/passwordStrength';
 
 import { signUp } from '../../api/auth.api';
 import { AuthCard } from '../../components/AuthCard';
 import { type Credentials, credentialsSchema } from '../../model/auth.schema';
+
+const STRENGTH_LABELS = [
+  '',
+  t('password.strength.weak'),
+  t('password.strength.fair'),
+  t('password.strength.good'),
+  t('password.strength.strong'),
+] as const;
 
 export const SignUpPage = () => {
   const navigate = useNavigate();
@@ -19,8 +29,14 @@ export const SignUpPage = () => {
     register,
     handleSubmit,
     getValues,
+    control,
     formState: { errors },
-  } = useForm<Credentials>({ resolver: zodResolver(credentialsSchema) });
+  } = useForm<Credentials>({
+    resolver: zodResolver(credentialsSchema),
+    defaultValues: { email: '', password: '' },
+  });
+
+  const password = useWatch({ control, name: 'password' });
 
   const mutation = useMutation({
     mutationFn: signUp,
@@ -41,7 +57,8 @@ export const SignUpPage = () => {
   if (mutation.isSuccess && mutation.data) {
     return (
       <AuthCard title={t('auth.signUp.checkEmailTitle')} footer={footer}>
-        <StateMessage
+        <EmptyState
+          illustration="generic"
           title={t('auth.signUp.checkEmail', { email: getValues('email') })}
           description={t('auth.signUp.checkEmailHint')}
         />
@@ -77,6 +94,7 @@ export const SignUpPage = () => {
           error={errors.password && t('validation.password')}
           {...register('password')}
         />
+        <PasswordStrengthMeter score={scorePassword(password)} labels={STRENGTH_LABELS} />
         {mutation.isError && (
           <p role="alert" className="text-sm text-[var(--color-danger)]">
             {errorMessage(mutation.error)}

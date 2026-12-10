@@ -1,0 +1,1 @@
+export { SkeletonWeek } from './SkeletonWeek';

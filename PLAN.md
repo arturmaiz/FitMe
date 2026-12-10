@@ -86,11 +86,12 @@ apps/web/
    │  ├─ feedback/            Skeleton/ Toast/ EmptyState/ ErrorState/ OfflineBanner/ Confetti/
    │  ├─ loaders/             SplashLoader/ PlanGenerationLoader/ MannequinLoader/
    │  ├─ transitions/         PageTransition/ SharedElement/ StaggerList/
+   │  ├─ theme/               ThemeProvider · useTheme (system/light/dark, circular reveal)
    │  ├─ icons/
-   │  └─ showcase/            DesignShowcasePage.tsx (dev-only /design route)
    │
    ├─ features/               FEATURE LAYER: one folder per business capability
    │  ├─ auth/ onboarding/ today/ plan/ workout/ progress/
+   │  ├─ design-showcase/     the dev-only /design route (a feature so it can use t())
    │  ├─ library/ billing/ notifications/ settings/
    │  └─ <feature>/           same internal shape everywhere (only the folders it needs):
    │     ├─ pages/            route-level components

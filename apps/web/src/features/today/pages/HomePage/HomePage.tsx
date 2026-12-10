@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 
-import { StateMessage } from '@design/feedback/StateMessage';
+import { EmptyState } from '@design/feedback/EmptyState';
 import { PageHeader } from '@design/primitives/PageHeader';
 import { useGoals } from '@features/goals';
 import { useHealthConditions } from '@features/injuries';
@@ -88,7 +88,11 @@ export const HomePage = () => {
       <section className="mt-8">
         <h2 className="mb-3 text-lg font-semibold">{t('today.recent')}</h2>
         {workouts.data?.length === 0 ? (
-          <StateMessage title={t('workout.empty')} description={t('workout.emptyHint')} />
+          <EmptyState
+            illustration="workouts"
+            title={t('workout.empty')}
+            description={t('workout.emptyHint')}
+          />
         ) : (
           <ul className="flex flex-col gap-3">
             {recent.map((workout) => (

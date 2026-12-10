@@ -1,7 +1,8 @@
 import { Link } from 'react-router';
 
-import { Spinner } from '@design/feedback/Spinner';
-import { StateMessage } from '@design/feedback/StateMessage';
+import { EmptyState } from '@design/feedback/EmptyState';
+import { ErrorState } from '@design/feedback/ErrorState';
+import { SkeletonCardList } from '@design/feedback/SkeletonCardList';
 import { PageHeader } from '@design/primitives/PageHeader';
 import { errorMessage } from '@shared/api/apiError';
 import { t } from '@shared/i18n/t';
@@ -26,16 +27,16 @@ export const WorkoutsPage = () => {
           </Link>
         }
       />
-      {workouts.isPending && <Spinner label={t('common.loading')} />}
+      {workouts.isPending && <SkeletonCardList label={t('common.loading')} />}
       {workouts.error && (
-        <StateMessage
-          tone="danger"
-          title={t('common.loadFailed')}
-          description={errorMessage(workouts.error)}
-        />
+        <ErrorState title={t('common.loadFailed')} description={errorMessage(workouts.error)} />
       )}
       {workouts.data?.length === 0 && (
-        <StateMessage title={t('workout.empty')} description={t('workout.emptyHint')} />
+        <EmptyState
+          illustration="workouts"
+          title={t('workout.empty')}
+          description={t('workout.emptyHint')}
+        />
       )}
       <ul className="flex flex-col gap-3">
         {workouts.data?.map((workout) => (

@@ -1,12 +1,13 @@
-import { Spinner } from '@design/feedback/Spinner';
-import { StateMessage } from '@design/feedback/StateMessage';
+import { EmptyState } from '@design/feedback/EmptyState';
+import { ErrorState } from '@design/feedback/ErrorState';
+import { SkeletonCardList } from '@design/feedback/SkeletonCardList';
 import { Button } from '@design/primitives/Button';
+import { useConfirmDialog } from '@design/primitives/ConfirmDialog';
 import { PageHeader } from '@design/primitives/PageHeader';
 import { HealthConsentCard, useProfile } from '@features/profile';
 import { errorMessage } from '@shared/api/apiError';
 import { useEditorState } from '@shared/hooks/useEditorState';
 import { t } from '@shared/i18n/t';
-import { confirmAction } from '@shared/utils/confirm';
 
 import {
   useCreateHealthCondition,
@@ -18,6 +19,7 @@ import { HealthConditionCard } from '../../components/HealthConditionCard';
 import { HealthConditionForm } from '../../components/HealthConditionForm';
 
 export const InjuriesPage = () => {
+  const { confirm, dialog } = useConfirmDialog();
   const profile = useProfile();
   const conditions = useHealthConditions();
   const editor = useEditorState();
@@ -38,14 +40,10 @@ export const InjuriesPage = () => {
           !editor.isCreating && <Button onClick={editor.startCreate}>{t('injuries.add')}</Button>
         }
       />
-      {(profile.isPending || conditions.isPending) && <Spinner label={t('common.loading')} />}
-      {error && (
-        <StateMessage
-          tone="danger"
-          title={t('common.loadFailed')}
-          description={errorMessage(error)}
-        />
+      {(profile.isPending || conditions.isPending) && (
+        <SkeletonCardList label={t('common.loading')} />
       )}
+      {error && <ErrorState title={t('common.loadFailed')} description={errorMessage(error)} />}
       {profile.data && !hasConsent && <HealthConsentCard profile={profile.data} />}
 
       <div className="flex flex-col gap-4">
@@ -60,7 +58,11 @@ export const InjuriesPage = () => {
           />
         )}
         {conditions.data?.length === 0 && !editor.isCreating && hasConsent && (
-          <StateMessage title={t('injuries.empty')} description={t('injuries.emptyHint')} />
+          <EmptyState
+            illustration="injuries"
+            title={t('injuries.empty')}
+            description={t('injuries.emptyHint')}
+          />
         )}
         {conditions.data?.map((condition) =>
           editor.isEditing(condition.id) ? (
@@ -84,12 +86,20 @@ export const InjuriesPage = () => {
                 editor.startEdit(condition.id);
               }}
               onDelete={() => {
-                if (confirmAction(t('injuries.confirmDelete'))) deleteMutation.mutate(condition.id);
+                void confirm({
+                  title: t('injuries.confirmDelete'),
+                  confirmLabel: t('common.delete'),
+                  cancelLabel: t('common.cancel'),
+                  tone: 'danger',
+                }).then((isConfirmed) => {
+                  if (isConfirmed) deleteMutation.mutate(condition.id);
+                });
               }}
             />
           ),
         )}
       </div>
+      {dialog}
     </>
   );
 };
