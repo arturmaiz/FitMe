@@ -13,6 +13,8 @@ const REDACTED_KEYS = new Set([
   'authorization',
   'token',
   'prompt',
+  'endpoint',
+  'p256dh',
 ]);
 
 const redact = (value: unknown, depth = 0): unknown => {

@@ -4,7 +4,7 @@
  * `public.push_subscriptions.endpoint`; keep the two in sync.
  */
 export const PUSH_ENDPOINT_PATTERN =
-  /^https:\/\/(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9-]+\.notify\.windows\.com|[a-z0-9-]+\.push\.apple\.com)\/[!-~]{1,900}$/;
+  /^https:\/\/(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9-]+\.notify\.windows\.com|[a-z0-9-]+\.push\.apple\.com)\/[!-~]+$/;
 
 export const PUSH_ENDPOINT_MAX_LENGTH = 1024;
 

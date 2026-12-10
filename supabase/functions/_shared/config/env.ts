@@ -12,6 +12,13 @@ const envSchema = z.object({
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(1).optional(),
   /** Shared secret pg_cron sends to the cron functions. Without it they refuse every call. */
   CRON_SECRET: z.string().min(32).optional(),
+  /** Web Push (VAPID). Without all three, send-notifications sends nothing. */
+  VAPID_PUBLIC_KEY: z.string().min(80).optional(),
+  VAPID_PRIVATE_KEY: z.string().min(40).optional(),
+  VAPID_SUBJECT: z
+    .string()
+    .regex(/^(mailto:|https:\/\/)/)
+    .optional(),
 });
 
 export type Env = z.output<typeof envSchema>;

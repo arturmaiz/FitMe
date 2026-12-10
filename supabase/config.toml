@@ -56,3 +56,7 @@ verify_jwt = true
 # Called by pg_cron, not users: the function checks the x-cron-secret header instead.
 [functions.adapt-plans]
 verify_jwt = false
+
+# Called hourly by pg_cron; checks the x-cron-secret header like adapt-plans.
+[functions.send-notifications]
+verify_jwt = false
