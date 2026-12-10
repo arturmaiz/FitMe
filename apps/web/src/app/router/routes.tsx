@@ -18,43 +18,59 @@ export const router = createBrowserRouter([
     element: <RequireAuth />,
     children: [
       {
-        element: <AppShell />,
+        path: 'onboarding',
+        lazy: async () => ({ Component: (await import('@features/onboarding')).OnboardingPage }),
+      },
+      {
+        // Lazy, so the profile feature it reads stays out of the entry chunk.
+        lazy: async () => ({
+          Component: (await import('./guards/RequireOnboarding')).RequireOnboarding,
+        }),
         children: [
           {
-            index: true,
-            lazy: async () => ({ Component: (await import('@features/today')).HomePage }),
-          },
-          {
-            path: 'workouts',
-            lazy: async () => ({ Component: (await import('@features/workout')).WorkoutsPage }),
-          },
-          {
-            path: 'workouts/new',
-            lazy: async () => ({
-              Component: (await import('@features/workout')).WorkoutEditorPage,
-            }),
-          },
-          {
-            path: 'workouts/:workoutId',
-            lazy: async () => ({
-              Component: (await import('@features/workout')).WorkoutEditorPage,
-            }),
-          },
-          {
-            path: 'progress',
-            lazy: async () => ({ Component: (await import('@features/progress')).ProgressPage }),
-          },
-          {
-            path: 'goals',
-            lazy: async () => ({ Component: (await import('@features/goals')).GoalsPage }),
-          },
-          {
-            path: 'injuries',
-            lazy: async () => ({ Component: (await import('@features/injuries')).InjuriesPage }),
-          },
-          {
-            path: 'profile',
-            lazy: async () => ({ Component: (await import('@features/profile')).ProfilePage }),
+            element: <AppShell />,
+            children: [
+              {
+                index: true,
+                lazy: async () => ({ Component: (await import('@features/today')).HomePage }),
+              },
+              {
+                path: 'workouts',
+                lazy: async () => ({ Component: (await import('@features/workout')).WorkoutsPage }),
+              },
+              {
+                path: 'workouts/new',
+                lazy: async () => ({
+                  Component: (await import('@features/workout')).WorkoutEditorPage,
+                }),
+              },
+              {
+                path: 'workouts/:workoutId',
+                lazy: async () => ({
+                  Component: (await import('@features/workout')).WorkoutEditorPage,
+                }),
+              },
+              {
+                path: 'progress',
+                lazy: async () => ({
+                  Component: (await import('@features/progress')).ProgressPage,
+                }),
+              },
+              {
+                path: 'goals',
+                lazy: async () => ({ Component: (await import('@features/goals')).GoalsPage }),
+              },
+              {
+                path: 'injuries',
+                lazy: async () => ({
+                  Component: (await import('@features/injuries')).InjuriesPage,
+                }),
+              },
+              {
+                path: 'profile',
+                lazy: async () => ({ Component: (await import('@features/profile')).ProfilePage }),
+              },
+            ],
           },
         ],
       },
