@@ -52,6 +52,28 @@ npm install
 npm run dev
 ```
 
+## 5. Edge Functions (plan generation)
+
+Plans are built by the `generate-plan` Edge Function. Deploy it and set its secrets:
+
+```bash
+npx supabase functions deploy generate-plan
+npx supabase secrets set ALLOWED_ORIGINS=http://localhost:5173,https://<your-production-url>
+npx supabase secrets set ANTHROPIC_API_KEY=<key>
+```
+
+`ANTHROPIC_API_KEY` is optional. Without it, every plan comes from the rule-based planner.
+`ANTHROPIC_MODEL` overrides the default model. AI plans are a Premium feature. Until billing ships,
+grant Premium to a test account in the SQL Editor:
+
+```sql
+insert into public.entitlements (user_id, tier) values ('<user-uuid>', 'premium')
+on conflict (user_id) do update set tier = excluded.tier;
+```
+
+`plan_jobs` is added to the `supabase_realtime` publication by its migration, so no dashboard
+step is needed for the live progress screen.
+
 ## What the schema contains
 
 | Table               | Purpose                                                       |
@@ -63,6 +85,12 @@ npm run dev
 | `set_logs`          | Sets of a workout; saved atomically with `save_workout_log()` |
 | `body_metrics`      | Body weight and body fat, one entry per day                   |
 | `exercises`         | The exercise catalog, generated from `packages/domain`        |
+| `entitlements`      | Tier per user (`free` unless a row says otherwise)            |
+| `plans`             | Training plans; one active per user, older ones archived      |
+| `plan_sessions`     | Weekly sessions of a plan                                     |
+| `plan_items`        | Exercises of a session, with the regions a swap protects      |
+| `plan_jobs`         | Plan generation jobs; streamed to the client over Realtime    |
+| `ai_requests`       | AI usage log, used for quotas                                 |
 
 Every table has RLS enabled. User tables have owner-only policies; `exercises` is read-only for
 signed-in users. The `anon` role has no access.

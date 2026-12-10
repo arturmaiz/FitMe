@@ -6,4 +6,6 @@ export const queryKeys = {
   workouts: ['workouts'] as const,
   workout: (id: string) => ['workouts', id] as const,
   bodyMetrics: ['body-metrics'] as const,
+  activePlan: ['plan', 'active'] as const,
+  planJob: (id: string) => ['plan-jobs', id] as const,
 };

@@ -6,3 +6,4 @@ export * from './workoutLog.ts';
 export * from './bodyMetric.ts';
 export * from './healthScreen.ts';
 export * from './onboarding.ts';
+export * from './plan.ts';

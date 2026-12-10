@@ -1,6 +1,6 @@
 /**
- * Subscription tiers. The full feature matrix (`features.ts`) arrives with billing
- * in Phase 9; the tier list lives here from day one so every layer shares it.
+ * Subscription tiers. What each tier unlocks is in `features.ts`; billing (Phase 9) is what
+ * moves a user between them.
  */
 export const TIERS = ['free', 'premium'] as const;
 

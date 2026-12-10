@@ -135,6 +135,37 @@ impact and high-load work. `findSubstitutes` returns safe alternatives: regressi
 same movement pattern, then the same muscles; only regressions may still load the injured region.
 The same code runs in the browser and in the Edge Functions, and never depends on the tier.
 
+**Plan engine.** `buildAllowlist` filters the catalog by tier, equipment and level, then runs the
+safety engine. Every planner, rule-based or AI, may only choose from `allowedIds`.
+
+- `fallbackPlanner` is deterministic. It spreads the goal's activities over fixed weekdays, fills
+  strength slots by movement pattern (swapping blocked moves through `findSubstitutes`), fits each
+  session to the user's minutes, and caps weekly volume at 24 hard sets per muscle.
+- `validatePlan` checks any draft against the allowlist, the schedule, the time budget, the RPE
+  ceiling and the volume cap, and returns English errors. The AI gets those errors as feedback.
+- `finalizePlan` recomputes which regions each swap protects with the safety engine, so the
+  "instead of … protects your knee" notes never come from the model.
+
+**Plan generation** (`supabase/functions/generate-plan`):
+
+1. `POST` creates a `plan_jobs` row and returns `202 {job_id}`, then keeps working in the
+   background (`EdgeRuntime.waitUntil`). A running job younger than 3 minutes is reused.
+2. The stages go `queued → analyzing → protecting → selecting → balancing → saving → done`. The
+   client follows them over Realtime, with polling as a fallback.
+3. Premium users (`ai_plans`, 4 a month) get a Claude draft, constrained by a schema whose exercise
+   IDs are an enum of the allowlist. The draft is validated; one retry gets the errors.
+4. Everyone else, and any AI failure, gets `fallbackPlanner`. Safety never depends on the tier.
+5. `save_generated_plan()` archives the previous plan and writes the new one and its job state
+   atomically.
+
+Rate limits (10 jobs a day) and the AI quota are counted from `plan_jobs` and `ai_requests`.
+Users can insert and update their own rows but never delete them, so the limits can't be reset.
+
+The plan tables are written through the RLS-scoped user client, so a user could technically write
+their own plan rows. This is an accepted trade-off, because the plan only affects that user. Safety
+is checked again on read: the plan screen flags a plan whose exercises are now blocked and offers a
+rebuild.
+
 ## Backend (`supabase`)
 
 ```
