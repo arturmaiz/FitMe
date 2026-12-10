@@ -1,0 +1,1 @@
+export { PremiumTeaser } from './PremiumTeaser';

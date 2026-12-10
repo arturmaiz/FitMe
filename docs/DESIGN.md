@@ -16,6 +16,7 @@ themes. The route exists in development builds only and needs no sign-in.
 | `design/feedback`      | Skeleton family, Toast (`Toaster`, `toast`, `toast.undo`), EmptyState, ErrorState, OfflineBanner, NavigationProgress, `useConfetti`, Spinner.                                 |
 | `design/loaders`       | SplashLoader, PlanGenerationLoader, MannequinLoader.                                                                                                                          |
 | `design/transitions`   | PageTransition, SharedElement, StaggerList.                                                                                                                                   |
+| `design/charts`        | visx-based LineChart, StackedBarChart, CalendarHeatmap, plus ChartCard (title, legend, table toggle), ChartTable, ChartLegend, ChartTooltip, ChartAxes.                       |
 | `design/icons`         | `Icon` (stroke icons drawn in code) and `LogoMark`.                                                                                                                           |
 
 `design` may import only `shared/utils`, so it never calls `t()`: every visible or accessible
@@ -77,8 +78,29 @@ one-off:
 - **Plan generation:** `PlanGenerationLoader` takes the job's real stage from Realtime, never a
   timer.
 
+## Charts
+
+Charts follow the `dataviz` skill; load it before adding one.
+
+- **Colour by job.** Series identity uses `--color-chart-1…6` (`chartColor(slot)`), an order
+  validated for colour-blind separation of neighbours in both themes. Activities take fixed slots
+  (`activityChartColor`), so an activity keeps its colour everywhere; never cycle or reorder
+  them. The `--color-activity-*` hues are for chips and icons, not charts. Magnitude uses the
+  one-hue `--color-heat-1…5` ramp (`heatColor(level)`), whose anchor flips in dark mode.
+- **Marks.** 2 px lines, columns at most 24 px with a 4 px rounded cap and a 2 px surface gap
+  between stacked segments, dots with a 2 px surface ring, solid hairline gridlines. One y axis per
+  chart: two measures get two charts.
+- **Every chart has a table view** (the ChartCard toggle). Several light-mode series colours sit
+  below 3:1 on white, so the table is the required relief, not an extra. Tooltips only enhance.
+- **Interaction.** The whole plot is the hit target: pointer, touch and arrow keys snap to the
+  nearest point or column, with an `aria-live` readout.
+- **Motion.** Lines draw in (`pathLength`, skipped under reduced motion), columns grow from the
+  baseline (`scaleY`). Range changes keep the previous render dimmed (`keepPreviousData`), with
+  no skeleton flash.
+- visx and the charts load only with the Progress route.
+
 ## Not built yet
 
 These parts of the plan's motion spec arrive with the screens that need them: floating labels,
-pull-to-refresh, swipe between exercises, the rest timer, the badge reveal and streak flame,
-chart animations, and the plan reveal (session cards flying into the week).
+pull-to-refresh, swipe between exercises and the plan reveal (session cards flying into the
+week).

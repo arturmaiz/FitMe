@@ -1,0 +1,1 @@
+export { WeeklyMinutesChart } from './WeeklyMinutesChart';
