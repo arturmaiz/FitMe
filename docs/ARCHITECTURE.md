@@ -24,6 +24,7 @@ npm run typecheck    # tsc in every workspace
 npm run build        # production build of apps/web
 npm run check        # lint + typecheck + prettier --check
 npm run db:catalog   # write the exercise catalog to a new upsert migration
+npm run vapid:keys   # print a new VAPID key pair for Web Push
 ```
 
 The project deliberately has **no automated test suites**. Lint and typecheck are the gate, and they
@@ -37,7 +38,9 @@ design/     design system: tokens, motion, theme, primitives, feedback, loaders,
             (see docs/DESIGN.md)
 features/   one folder per business capability (auth, onboarding, today, plan, workout, …)
 modules/    rich, reusable domain UI engines (exercise-player: the 3D demos)
-shared/     cross-cutting non-visual code: api clients, hooks, utils, config, i18n, generated types
+shared/     cross-cutting non-visual code: api clients, hooks, utils, config, i18n, generated types,
+            browser APIs (lib/pwa, lib/push)
+sw/         the service worker: a separate bundle with WebWorker types; imports no app layer
 ```
 
 ### Import boundaries
@@ -112,6 +115,7 @@ WorkoutSession/
 src/
 ├─ catalog/        exercises per activity · stressTags (tags, muscles, patterns) · catalog helpers
 ├─ safety/         contraindications · evaluateExercise · filterAllowedExercises · substitutions
+├─ notifications/  preferences · scheduling rules · push copy · push endpoint allowlist
 ├─ progress/       estimated 1RM · milestone badge catalog
 ├─ progression/    adaptWeek · overload · deload · painPatterns
 ├─ planner/        fallbackPlanner · templates/ · validatePlan
@@ -218,6 +222,32 @@ rebuild.
   set `seen_at`, which makes the badge reveal play once. The thresholds live in
   `packages/domain/src/progress/milestones.ts` and are mirrored in that SQL function.
 - Helper functions that clients must not call through the Data API live in the `private` schema.
+
+**Notifications** (`features/notifications`, `supabase/functions/send-notifications`):
+
+- The rules are in `packages/domain/src/notifications`. `planNotifications` lists what a user may
+  get at their current local hour, most important first: "your new plan is ready" (a block
+  renewal), a new badge, an inactivity nudge (3, 7 and 14 days; `low` frequency skips the first)
+  and the Sunday recap. Nudges and the recap go out only at the user's reminder hour; nothing goes
+  out in quiet hours, and there are at most 2 a day and 6 a week (3 on `low`). The copy is
+  English content in `templates.ts`, rendered on the server like the catalog.
+- `send-notifications` (pg_cron hourly) pages through `notification_candidates()`, claims the
+  first planned message by inserting its dedupe key into `notification_log` (unique per user), and
+  sends it to every device. 404/410 removes the device; a send that only failed transiently frees
+  the claim for a later run. Web Push (VAPID, `aes128gcm`) is implemented on WebCrypto in
+  `_shared/push/webPush.ts`, with no dependency.
+- The cron POSTs to stored endpoints, so endpoints must belong to a known push service: a check
+  constraint in SQL and `isAllowedPushEndpoint` before every send. Requests refuse redirects.
+- Devices are added only through `register_push_subscription()`, which moves an endpoint to the
+  caller if another account registered it and keeps at most 10 per user. The app re-registers the
+  current subscription once per session (`<PushSync>` in the shell) and drops one made with an
+  old VAPID key.
+- The service worker (`src/sw`, its own tsconfig and lint element; it imports no app layer)
+  precaches the shell, shows pushes, and opens only same-origin URLs on click. It registers in
+  production builds only, and a new version waits for the user's "Reload" so an update never
+  interrupts a workout.
+- There is no `push-subscribe` function: the table, its check constraints and the RPC do the job
+  under RLS.
 
 ## Backend (`supabase`)
 

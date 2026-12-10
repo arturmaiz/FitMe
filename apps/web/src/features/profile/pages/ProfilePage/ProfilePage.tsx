@@ -2,6 +2,7 @@ import { ErrorState } from '@design/feedback/ErrorState';
 import { SkeletonCardList } from '@design/feedback/SkeletonCardList';
 import { Card } from '@design/primitives/Card';
 import { PageHeader } from '@design/primitives/PageHeader';
+import { InstallAppCard, NotificationSettingsCard } from '@features/notifications';
 import { AppearanceCard } from '@features/settings';
 import { errorMessage } from '@shared/api/apiError';
 import { t } from '@shared/i18n/t';
@@ -24,6 +25,8 @@ export const ProfilePage = () => {
             <ProfileForm profile={profile} />
           </Card>
           <HealthConsentCard profile={profile} />
+          <NotificationSettingsCard />
+          <InstallAppCard />
           <AppearanceCard />
         </div>
       )}

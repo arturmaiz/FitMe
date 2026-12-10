@@ -18,4 +18,7 @@ export const queryKeys = {
   progressMuscles: (days: number) => ['progress', 'muscles', days] as const,
   progressPrs: ['progress', 'prs'] as const,
   milestones: ['progress', 'milestones'] as const,
+  notificationPrefs: ['notification-prefs'] as const,
+  /** This browser's push subscription (device state, not a table). */
+  pushDevice: ['push-device'] as const,
 };

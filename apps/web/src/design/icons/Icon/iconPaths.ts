@@ -71,6 +71,8 @@ export const ICON_PATHS = {
   lock: ['M6 11h12v9H6z', 'M8.5 11V8a3.5 3.5 0 0 1 7 0v3'],
   search: ['M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14z', 'M20 20l-4-4'],
   library: ['M5 4h4v16H5z', 'M11 4h4v16h-4z', 'M17 5l3.5 1l-3.5 14'],
+  share: ['M12 15V3', 'M8 7l4-4l4 4', 'M7 10H5v10h14V10h-2'],
+  bell: ['M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z', 'M10 21h4'],
   shield: ['M12 3l7 3v5c0 4.5-3 8-7 10c-4-2-7-5.5-7-10V6z', 'M9 12l2 2l4-4'],
 } as const satisfies Record<string, readonly string[]>;
 

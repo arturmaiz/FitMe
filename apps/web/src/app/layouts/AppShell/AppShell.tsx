@@ -18,6 +18,11 @@ const WorkoutSync = lazy(async () => ({
   default: (await import('@features/workout')).WorkoutSync,
 }));
 
+// Keeps this browser's push subscription registered for the signed-in user.
+const PushSync = lazy(async () => ({
+  default: (await import('@features/notifications')).PushSync,
+}));
+
 /** Sidebar on desktop, a top bar and a bottom tab bar on mobile, with animated route changes. */
 export const AppShell = () => {
   const { pathname } = useLocation();
@@ -30,6 +35,7 @@ export const AppShell = () => {
       <NavigationProgress isActive={navigation.state === 'loading'} />
       <Suspense fallback={null}>
         <WorkoutSync />
+        <PushSync />
       </Suspense>
       <Sidebar />
 

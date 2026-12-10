@@ -100,24 +100,54 @@ Until both Vault secrets exist, the job logs a warning and does nothing. Check r
 Integrations → Cron in the dashboard, and the function's logs for the `adapt_plans.done` summary.
 `SUPABASE_SERVICE_ROLE_KEY` is injected by Supabase; never set it anywhere else.
 
+## 7. Push notifications (`send-notifications` cron)
+
+`pg_cron` calls `send-notifications` hourly (a few minutes past the hour) with the same Vault
+secrets as step 6. It needs a VAPID key pair:
+
+```bash
+npm run vapid:keys
+```
+
+- Put the **public** key in `apps/web/.env.local` as `VITE_VAPID_PUBLIC_KEY` (and in your hosting
+  provider's build variables), and set it as a function secret too.
+- The **private** key goes only into the function secrets. Never commit it or put it in a `VITE_*`
+  variable.
+
+```bash
+npx supabase secrets set VAPID_PUBLIC_KEY=<public> VAPID_PRIVATE_KEY=<private> VAPID_SUBJECT=mailto:<you@your-domain>
+npx supabase functions deploy send-notifications
+```
+
+Without the three secrets the function logs `send_notifications.not_configured` and sends
+nothing; without `VITE_VAPID_PUBLIC_KEY` the settings card says notifications aren't available.
+Rotating the keys orphans every device: they re-subscribe the next time the app opens.
+
+The service worker is only registered in production builds, so try push with
+`npm run build && npm run preview`. On iPhone and iPad, Web Push needs iOS 16.4+ and the app added
+to the Home Screen; the Profile page walks users through that.
+
 ## What the schema contains
 
-| Table               | Purpose                                                       |
-| ------------------- | ------------------------------------------------------------- |
-| `profiles`          | One per user, created by a trigger on sign-up                 |
-| `health_conditions` | Injuries; inserts require `profiles.health_consent_at`        |
-| `goals`             | Primary goal, schedule, equipment and activities              |
-| `workout_logs`      | Completed workouts                                            |
-| `set_logs`          | Sets of a workout; saved atomically with `save_workout_log()` |
-| `body_metrics`      | Body weight and body fat, one entry per day                   |
-| `exercises`         | The exercise catalog, generated from `packages/domain`        |
-| `entitlements`      | Tier per user (`free` unless a row says otherwise)            |
-| `plans`             | Training plans; one active per user, older ones archived      |
-| `plan_sessions`     | Weekly sessions of a plan                                     |
-| `plan_items`        | Exercises of a session, with the regions a swap protects      |
-| `plan_jobs`         | Plan generation jobs; streamed to the client over Realtime    |
-| `plan_adaptations`  | What each weekly update changed (progressed, eased, deload)   |
-| `ai_requests`       | AI usage log, used for quotas                                 |
+| Table                | Purpose                                                             |
+| -------------------- | ------------------------------------------------------------------- |
+| `profiles`           | One per user, created by a trigger on sign-up                       |
+| `health_conditions`  | Injuries; inserts require `profiles.health_consent_at`              |
+| `goals`              | Primary goal, schedule, equipment and activities                    |
+| `workout_logs`       | Completed workouts                                                  |
+| `set_logs`           | Sets of a workout; saved atomically with `save_workout_log()`       |
+| `body_metrics`       | Body weight and body fat, one entry per day                         |
+| `exercises`          | The exercise catalog, generated from `packages/domain`              |
+| `entitlements`       | Tier per user (`free` unless a row says otherwise)                  |
+| `plans`              | Training plans; one active per user, older ones archived            |
+| `plan_sessions`      | Weekly sessions of a plan                                           |
+| `plan_items`         | Exercises of a session, with the regions a swap protects            |
+| `plan_jobs`          | Plan generation jobs; streamed to the client over Realtime          |
+| `plan_adaptations`   | What each weekly update changed (progressed, eased, deload)         |
+| `ai_requests`        | AI usage log, used for quotas                                       |
+| `push_subscriptions` | Web Push devices; added only through `register_push_subscription()` |
+| `notification_prefs` | Which notifications to send, reminder hour and quiet hours          |
+| `notification_log`   | Every notification sent; dedupes messages and caps frequency        |
 
 Every table has RLS enabled. User tables have owner-only policies; `exercises` is read-only for
 signed-in users. The `anon` role has no access.

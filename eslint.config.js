@@ -15,7 +15,11 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 const WEB = 'apps/web/src';
-const TS_PROJECTS = ['apps/web/tsconfig.json', 'packages/domain/tsconfig.json'];
+const TS_PROJECTS = [
+  'apps/web/tsconfig.json',
+  'apps/web/src/sw/tsconfig.json',
+  'packages/domain/tsconfig.json',
+];
 
 /** Files that belong to the app's architecture layers. */
 const ARCH_FILES = [
@@ -158,6 +162,10 @@ export default tseslint.config(
     },
   },
   {
+    files: [`${WEB}/sw/**/*.ts`],
+    languageOptions: { globals: globals.serviceworker },
+  },
+  {
     files: [`${WEB}/shared/api/supabaseClient.ts`],
     rules: { 'no-restricted-imports': 'off' },
   },
@@ -190,6 +198,8 @@ export default tseslint.config(
         },
         { type: 'design', pattern: `${WEB}/design`, partialMatch: false },
         { type: 'shared', pattern: `${WEB}/shared`, partialMatch: false },
+        // The service worker is its own bundle: it imports nothing from the app layers.
+        { type: 'service-worker', pattern: `${WEB}/sw`, partialMatch: false },
         { type: 'domain', pattern: 'packages/domain/src', partialMatch: false },
         { type: 'edge-shared', pattern: 'supabase/functions/_shared', partialMatch: false },
         {
