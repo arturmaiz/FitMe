@@ -2,8 +2,6 @@ import { z } from 'zod';
 
 import { ACTIVITIES, PLAN_SECTIONS } from '@hayde/domain';
 
-export { generatePlanRequestSchema } from '@hayde/domain';
-
 /**
  * The JSON schema Claude must fill. `exercise_id` is an enum of the user's allowlist, so the
  * model cannot even name a blocked exercise. Numeric bounds are left to `validatePlan`, which

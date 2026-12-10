@@ -8,6 +8,10 @@ const envSchema = z.object({
   /** Optional: without it every plan comes from the rule-based planner. */
   ANTHROPIC_API_KEY: z.string().min(1).optional(),
   ANTHROPIC_MODEL: z.string().min(1).default('claude-opus-5-5'),
+  /** Injected by Supabase. Read only by `adminClient`, in the cron and webhook functions. */
+  SUPABASE_SERVICE_ROLE_KEY: z.string().min(1).optional(),
+  /** Shared secret pg_cron sends to the cron functions. Without it they refuse every call. */
+  CRON_SECRET: z.string().min(32).optional(),
 });
 
 export type Env = z.output<typeof envSchema>;
