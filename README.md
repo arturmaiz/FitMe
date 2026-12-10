@@ -4,7 +4,7 @@ Injury-aware training plans that adapt as you train. Set a goal, record injuries
 personalized, safe plan for strength, running, yoga, Pilates, HIIT and mobility, with a 3D demo
 for every exercise.
 
-> Status: **Phase 1 (scaffold)** of the build plan in [`PLAN.md`](./PLAN.md).
+> Status: **Phase 2 (design and motion system)** of the build plan in [`PLAN.md`](./PLAN.md).
 
 ## Stack
 
@@ -20,6 +20,9 @@ npm install
 cp .env.example apps/web/.env.local   # optional until Phase 3
 npm run dev                            # http://localhost:5173
 ```
+
+In development, `/design` shows every token, primitive and motion pattern (see
+[`docs/DESIGN.md`](./docs/DESIGN.md)).
 
 | Script              | What it does                         |
 | ------------------- | ------------------------------------ |

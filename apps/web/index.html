@@ -4,11 +4,32 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#14161d" />
     <meta
       name="description"
       content="Hayde: injury-aware training plans that adapt as you train."
     />
     <title>Hayde</title>
+    <!--
+      No-flash theme: applies the saved or system theme and motion preference before first paint.
+      Keep it byte-identical or update its CSP hash in public/_headers (Phase 10). Storage keys
+      mirror design/theme/theme.context.ts and design/motion/motionPreference.context.ts.
+    -->
+    <script>
+      (function () {
+        try {
+          var d = document.documentElement;
+          var theme = localStorage.getItem('hayde.theme');
+          if (theme !== 'light' && theme !== 'dark') {
+            theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          }
+          d.dataset.theme = theme;
+          var motion = localStorage.getItem('hayde.motion');
+          if (motion === 'reduce' || motion === 'full')
+            d.dataset.reducedMotion = String(motion === 'reduce');
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

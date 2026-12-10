@@ -235,7 +235,13 @@ export default tseslint.config(
             },
             {
               from: { element: { type: 'design' } },
-              allow: { to: { element: { type: 'shared', fileInternalPath: 'utils/**' } } },
+              // Pure helpers and UI strings only: design stays presentational.
+              allow: {
+                to: [
+                  { element: { type: 'shared', fileInternalPath: 'utils/**' } },
+                  { element: { type: 'shared', fileInternalPath: 'i18n/**' } },
+                ],
+              },
             },
             {
               from: { element: { type: 'shared' } },

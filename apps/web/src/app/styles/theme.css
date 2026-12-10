@@ -1,0 +1,163 @@
+/*
+ * Hayde design tokens. This file is the single source for colors, type, radii, elevation, z-index
+ * and motion. `src/design/tokens` mirrors it in TS for charts, canvas and 3D; keep them in sync.
+ * Dark is the default theme; `[data-theme='light']` overrides the color roles only.
+ */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* ── Color roles (dark) ─────────────────────────────────────────────────────────────────── */
+  --color-surface-0: oklch(0.16 0.012 265);
+  --color-surface-1: oklch(0.2 0.014 265);
+  --color-surface-2: oklch(0.245 0.016 265);
+  --color-surface-3: oklch(0.29 0.018 265);
+  --color-border: oklch(0.34 0.018 265);
+  --color-content-primary: oklch(0.97 0.005 265);
+  --color-content-secondary: oklch(0.8 0.012 265);
+  --color-content-muted: oklch(0.66 0.014 265);
+  --color-accent: oklch(0.82 0.17 150);
+  --color-accent-strong: oklch(0.74 0.18 150);
+  --color-on-accent: oklch(0.2 0.04 150);
+  --color-success: oklch(0.8 0.16 155);
+  --color-warning: oklch(0.84 0.15 80);
+  --color-danger: oklch(0.7 0.19 25);
+  --color-on-danger: oklch(0.98 0.01 25);
+  --color-ring: oklch(0.85 0.14 150);
+
+  /* One hue per activity. */
+  --color-activity-strength: oklch(0.74 0.17 35);
+  --color-activity-running: oklch(0.78 0.15 230);
+  --color-activity-yoga: oklch(0.76 0.13 300);
+  --color-activity-pilates: oklch(0.78 0.14 350);
+  --color-activity-hiit: oklch(0.8 0.17 60);
+  --color-activity-mobility: oklch(0.8 0.13 185);
+
+  /* ── Fluid type scale (tabular numerals via the `tabular-nums` utility) ───────────────── */
+  --text-caption: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --text-caption--line-height: 1.35;
+  --text-body: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);
+  --text-body--line-height: 1.55;
+  --text-title-sm: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --text-title-sm--line-height: 1.35;
+  --text-title: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
+  --text-title--line-height: 1.25;
+  --text-headline: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  --text-headline--line-height: 1.1;
+  --text-display: clamp(2.5rem, 1.8rem + 3.2vw, 4rem);
+  --text-display--line-height: 1;
+
+  /* ── Radii (spacing uses Tailwind's 4px base: p-1 = 4px, p-2 = 8px) ──────────────────── */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+
+  /* ── Layered elevation ──────────────────────────────────────────────────────────────────── */
+  --shadow-1: 0 1px 2px oklch(0 0 0 / 0.3), 0 1px 1px oklch(0 0 0 / 0.2);
+  --shadow-2: 0 4px 12px -2px oklch(0 0 0 / 0.35), 0 2px 4px oklch(0 0 0 / 0.2);
+  --shadow-3: 0 16px 40px -8px oklch(0 0 0 / 0.5), 0 4px 12px oklch(0 0 0 / 0.25);
+  --shadow-glow: 0 0 0 1px oklch(0.82 0.17 150 / 0.4), 0 8px 28px -6px oklch(0.82 0.17 150 / 0.55);
+
+  /* ── Motion (mirrors src/design/motion) ─────────────────────────────────────────────────── */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+
+  --animate-shimmer: shimmer 1.6s var(--ease-standard) infinite;
+  --animate-overlay-in: fade-in 260ms var(--ease-standard);
+  --animate-overlay-out: fade-out 180ms var(--ease-exit);
+  --animate-rise-in: rise-in 420ms var(--ease-emphasized);
+  --animate-rise-out: rise-out 180ms var(--ease-exit);
+  --animate-pop-in: pop-in 180ms var(--ease-standard);
+  --animate-pop-out: fade-out 100ms var(--ease-exit);
+
+  @keyframes shimmer {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  /* Composes with Tailwind's `translate` property, so centered dialogs keep their offset. */
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(0.97);
+    }
+  }
+  @keyframes rise-out {
+    to {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px) scale(0.96);
+    }
+  }
+}
+
+:root {
+  --duration-instant: 100ms;
+  --duration-quick: 180ms;
+  --duration-base: 260ms;
+  --duration-slow: 420ms;
+  --duration-hero: 600ms;
+
+  --z-base: 0;
+  --z-nav: 30;
+  --z-banner: 40;
+  --z-overlay: 50;
+  --z-modal: 60;
+  --z-toast: 70;
+  --z-tooltip: 80;
+
+  --glass-blur: 18px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ── Light theme: same roles, values tuned for AA contrast on light surfaces ───────────────── */
+[data-theme='light'] {
+  --color-surface-0: oklch(0.985 0.003 265);
+  --color-surface-1: oklch(1 0 0);
+  --color-surface-2: oklch(0.96 0.005 265);
+  --color-surface-3: oklch(0.92 0.008 265);
+  --color-border: oklch(0.87 0.01 265);
+  --color-content-primary: oklch(0.2 0.015 265);
+  --color-content-secondary: oklch(0.38 0.015 265);
+  --color-content-muted: oklch(0.5 0.015 265);
+  --color-accent: oklch(0.52 0.15 150);
+  --color-accent-strong: oklch(0.46 0.14 150);
+  --color-on-accent: oklch(0.99 0.01 150);
+  --color-success: oklch(0.5 0.14 155);
+  --color-warning: oklch(0.56 0.14 70);
+  --color-danger: oklch(0.54 0.2 25);
+  --color-ring: oklch(0.52 0.15 150);
+
+  --color-activity-strength: oklch(0.56 0.18 35);
+  --color-activity-running: oklch(0.52 0.15 240);
+  --color-activity-yoga: oklch(0.5 0.16 300);
+  --color-activity-pilates: oklch(0.54 0.17 355);
+  --color-activity-hiit: oklch(0.58 0.15 55);
+  --color-activity-mobility: oklch(0.52 0.11 190);
+
+  --shadow-1: 0 1px 2px oklch(0.2 0.02 265 / 0.08), 0 1px 1px oklch(0.2 0.02 265 / 0.05);
+  --shadow-2: 0 4px 12px -2px oklch(0.2 0.02 265 / 0.12), 0 2px 4px oklch(0.2 0.02 265 / 0.06);
+  --shadow-3: 0 16px 40px -8px oklch(0.2 0.02 265 / 0.2), 0 4px 12px oklch(0.2 0.02 265 / 0.08);
+  --shadow-glow: 0 0 0 1px oklch(0.52 0.15 150 / 0.35), 0 8px 24px -6px oklch(0.52 0.15 150 / 0.45);
+}

@@ -47,7 +47,7 @@ Enforced by `boundaries/dependencies`. Default is **disallow**; only these edges
 | `app`                        | features (public `index.ts` only), modules (public `index.ts` only), design, shared, domain       |
 | `features/<x>`               | itself; other features via `index.ts` only (rare); modules via `index.ts`; design, shared, domain |
 | `modules/<x>`                | itself; design, shared, domain                                                                    |
-| `design`                     | itself; `shared/utils/**` only                                                                    |
+| `design`                     | itself; `shared/utils/**` and `shared/i18n/**` only                                               |
 | `shared`                     | itself; domain                                                                                    |
 | `packages/domain`            | itself and `zod`. No React, Supabase, Deno or browser APIs                                        |
 | `supabase/functions/<fn>`    | itself; `_shared`; domain                                                                         |

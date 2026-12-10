@@ -16,7 +16,7 @@ There are no test suites by design. Do not add test tooling.
 ## Rules that matter most
 
 - **Layers** (lint-enforced): `app → features → modules → design/shared → domain`. Import other
-  features and modules only through their `index.ts`. `design` may import only `shared/utils`.
+  features and modules only through their `index.ts`. `design` may import only `shared/utils` and `shared/i18n`.
 - **`packages/domain` is pure TS.** It allows only relative imports (with `.ts` extensions, for Deno) and
   `zod`. It holds the exercise catalog, safety engine, planner, schemas and the tier/feature matrix,
   and is shared by web and Edge Functions.
