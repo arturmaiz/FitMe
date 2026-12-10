@@ -247,6 +247,7 @@ export type Database = {
           notes: string | null
           created_at: string
           updated_at: string
+          plan_session_id: string | null
         }
         Insert: {
           id?: string
@@ -262,6 +263,7 @@ export type Database = {
           notes?: string | null
           created_at?: string
           updated_at?: string
+          plan_session_id?: string | null
         }
         Update: {
           id?: string
@@ -277,6 +279,7 @@ export type Database = {
           notes?: string | null
           created_at?: string
           updated_at?: string
+          plan_session_id?: string | null
         }
         Relationships: []
       }
@@ -294,6 +297,8 @@ export type Database = {
           rpe: number | null
           created_at: string
           updated_at: string
+          pain_flag: boolean
+          swapped_from_id: string | null
         }
         Insert: {
           id?: string
@@ -308,6 +313,8 @@ export type Database = {
           rpe?: number | null
           created_at?: string
           updated_at?: string
+          pain_flag?: boolean
+          swapped_from_id?: string | null
         }
         Update: {
           id?: string
@@ -322,6 +329,8 @@ export type Database = {
           rpe?: number | null
           created_at?: string
           updated_at?: string
+          pain_flag?: boolean
+          swapped_from_id?: string | null
         }
         Relationships: [
           {

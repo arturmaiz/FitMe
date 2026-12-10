@@ -45,6 +45,12 @@ export const router = createBrowserRouter([
                 }),
               },
               {
+                path: 'train/:sessionId',
+                lazy: async () => ({
+                  Component: (await import('@features/workout')).GuidedWorkoutPage,
+                }),
+              },
+              {
                 path: 'workouts',
                 lazy: async () => ({ Component: (await import('@features/workout')).WorkoutsPage }),
               },

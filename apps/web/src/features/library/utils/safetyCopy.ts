@@ -1,4 +1,4 @@
-import type { BodyRegion, SafetyReason, SafetyVerdict } from '@hayde/domain';
+import type { SafetyReason, SafetyVerdict } from '@hayde/domain';
 
 import { t, tOption } from '@shared/i18n/t';
 
@@ -15,9 +15,3 @@ export const reasonText = (reason: SafetyReason): string =>
 export const reasonLines = (verdict: SafetyVerdict): string[] => [
   ...new Set(verdict.reasons.map(reasonText)),
 ];
-
-/** "knee and shoulder", for "protects your …" copy. */
-export const formatRegions = (regions: readonly BodyRegion[]): string =>
-  new Intl.ListFormat('en', { type: 'conjunction' }).format(
-    regions.map((region) => tOption('body_region', region).toLocaleLowerCase()),
-  );

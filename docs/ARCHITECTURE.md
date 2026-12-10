@@ -166,6 +166,19 @@ their own plan rows. This is an accepted trade-off, because the plan only affect
 is checked again on read: the plan screen flags a plan whose exercises are now blocked and offers a
 rebuild.
 
+**Guided workouts** (`features/workout`, route `/train/:sessionId`):
+
+- The workout in progress lives in localStorage (`activeWorkout.store.ts`, zod-validated on read),
+  so a reload or a closed tab resumes it, rest timer included. Its transitions are pure functions
+  in `utils/activeWorkout.ts`.
+- "This hurts" treats the regions the user picks as severity 3 on top of their stored injuries
+  (`withPainIn`) and offers `findSubstitutes` from the safety engine. Done sets keep the original
+  exercise with `pain_flag`; the rest move to the substitute with `swapped_from_id`.
+- Finishing writes the log to an **outbox** in localStorage, keyed by user, under the workout's
+  client-generated id. `<WorkoutSync>` (mounted lazily in the app shell) drains it on load and
+  whenever the connection returns. `save_workout_log` upserts on that id, so a retry never
+  duplicates a workout.
+
 ## Backend (`supabase`)
 
 ```

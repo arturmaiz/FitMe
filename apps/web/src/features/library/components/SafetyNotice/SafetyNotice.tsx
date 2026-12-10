@@ -9,10 +9,11 @@ import {
 } from '@hayde/domain';
 
 import { Icon } from '@design/icons/Icon';
+import { formatRegions } from '@shared/i18n/formatRegions';
 import { t } from '@shared/i18n/t';
 import { cn } from '@shared/utils/cn';
 
-import { formatRegions, reasonLines } from '../../utils/safetyCopy';
+import { reasonLines } from '../../utils/safetyCopy';
 
 interface SafetyNoticeProps {
   exercise: Exercise;

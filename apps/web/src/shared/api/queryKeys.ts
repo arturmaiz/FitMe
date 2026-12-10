@@ -8,4 +8,5 @@ export const queryKeys = {
   bodyMetrics: ['body-metrics'] as const,
   activePlan: ['plan', 'active'] as const,
   planJob: (id: string) => ['plan-jobs', id] as const,
+  tier: ['tier'] as const,
 };

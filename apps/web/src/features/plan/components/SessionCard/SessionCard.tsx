@@ -1,5 +1,6 @@
 import { AnimatePresence, m } from 'motion/react';
 import { useId, useState } from 'react';
+import { Link } from 'react-router';
 
 import { ACTIVITIES, pickOption, PLAN_SECTIONS } from '@hayde/domain';
 
@@ -19,6 +20,8 @@ interface SessionCardProps {
   session: PlanSession;
   isToday?: boolean;
   isInitiallyOpen?: boolean;
+  /** Offer "Start this session" (guided mode) under the exercises. */
+  hasStartLink?: boolean;
 }
 
 /** A planned session: day, title, length; expands to its exercises grouped by section. */
@@ -26,6 +29,7 @@ export const SessionCard = ({
   session,
   isToday = false,
   isInitiallyOpen = false,
+  hasStartLink = false,
 }: SessionCardProps) => {
   const [isOpen, setIsOpen] = useState(isInitiallyOpen);
   const detailsId = useId();
@@ -103,6 +107,15 @@ export const SessionCard = ({
                 </section>
               );
             })}
+            {hasStartLink && (
+              <Link
+                to={`/train/${session.id}`}
+                className="text-accent flex min-h-11 items-center gap-1.5 self-start text-sm font-medium underline-offset-2 hover:underline"
+              >
+                <Icon name="play" size={16} />
+                {t('guided.startSession')}
+              </Link>
+            )}
           </m.div>
         )}
       </AnimatePresence>

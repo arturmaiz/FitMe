@@ -3,9 +3,10 @@ import { Link } from 'react-router';
 import { getExercise } from '@hayde/domain';
 
 import { Icon } from '@design/icons/Icon';
+import { formatRegions } from '@shared/i18n/formatRegions';
 import { t } from '@shared/i18n/t';
 
-import { formatPrescription, formatRegions } from '../../utils/formatItem';
+import { formatPrescription } from '../../utils/formatItem';
 
 import type { PlanItem } from '../../model/plan.types';
 

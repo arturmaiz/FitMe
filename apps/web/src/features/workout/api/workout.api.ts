@@ -34,19 +34,23 @@ export const fetchWorkout = async (id: string): Promise<WorkoutWithSets> => {
 };
 
 /** Creates or updates a workout and replaces its sets atomically (see save_workout_log). */
+export const saveWorkoutLog = async (id: string, input: WorkoutLogInput): Promise<string> => {
+  const { sets, ...workout } = input;
+  return unwrap(await supabase.rpc('save_workout_log', { workout: { ...workout, id }, sets }));
+};
+
+/** The manual editor's save: its sets are one list, numbered in order. */
 export const saveWorkout = async ({
   id,
   input,
 }: {
   id: string;
   input: WorkoutLogInput;
-}): Promise<string> => {
-  const { sets, ...workout } = input;
-  const numberedSets = sets.map((set, index) => ({ ...set, set_number: index + 1 }));
-  return unwrap(
-    await supabase.rpc('save_workout_log', { workout: { ...workout, id }, sets: numberedSets }),
-  );
-};
+}): Promise<string> =>
+  saveWorkoutLog(id, {
+    ...input,
+    sets: input.sets.map((set, index) => ({ ...set, set_number: index + 1 })),
+  });
 
 export const deleteWorkout = async (id: string): Promise<void> => {
   unwrap(await supabase.from('workout_logs').delete().eq('id', id));

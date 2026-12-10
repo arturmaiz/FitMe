@@ -17,3 +17,4 @@ export {
   type SwapMatch,
 } from './substitutions.ts';
 export { buildSafetyContext, type StoredCondition } from './buildSafetyContext.ts';
+export { regionsLoadedBy, withPainIn } from './painSwap.ts';

@@ -1,0 +1,1 @@
+export { GuidedWorkoutPage } from './GuidedWorkoutPage';
