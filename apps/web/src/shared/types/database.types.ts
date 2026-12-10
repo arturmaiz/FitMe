@@ -106,6 +106,90 @@ export type Database = {
         }
         Relationships: []
       }
+      exercises: {
+        Row: {
+          id: string
+          name: string
+          activity: string
+          pattern: string
+          primary_muscles: string[]
+          secondary_muscles: string[]
+          equipment: string[]
+          difficulty: string
+          load: string
+          stress_tags: string[]
+          measure: string
+          regression_id: string | null
+          progression_id: string | null
+          cues: string[]
+          breathing: string
+          common_mistakes: string[]
+          animation_key: string | null
+          is_premium: boolean
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id: string
+          name: string
+          activity: string
+          pattern: string
+          primary_muscles?: string[]
+          secondary_muscles?: string[]
+          equipment?: string[]
+          difficulty: string
+          load: string
+          stress_tags?: string[]
+          measure: string
+          regression_id?: string | null
+          progression_id?: string | null
+          cues?: string[]
+          breathing?: string
+          common_mistakes?: string[]
+          animation_key?: string | null
+          is_premium?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          name?: string
+          activity?: string
+          pattern?: string
+          primary_muscles?: string[]
+          secondary_muscles?: string[]
+          equipment?: string[]
+          difficulty?: string
+          load?: string
+          stress_tags?: string[]
+          measure?: string
+          regression_id?: string | null
+          progression_id?: string | null
+          cues?: string[]
+          breathing?: string
+          common_mistakes?: string[]
+          animation_key?: string | null
+          is_premium?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exercises_progression_id_fkey"
+            columns: ["progression_id"]
+            isOneToOne: false
+            referencedRelation: "exercises"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exercises_regression_id_fkey"
+            columns: ["regression_id"]
+            isOneToOne: false
+            referencedRelation: "exercises"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       goals: {
         Row: {
           id: string
@@ -240,6 +324,13 @@ export type Database = {
           updated_at?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "set_logs_exercise_id_fkey"
+            columns: ["exercise_id"]
+            isOneToOne: false
+            referencedRelation: "exercises"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "set_logs_workout_log_id_user_id_fkey"
             columns: ["workout_log_id", "user_id"]
