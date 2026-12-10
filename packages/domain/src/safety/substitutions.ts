@@ -41,7 +41,8 @@ const matchOf = (original: Exercise, candidate: Exercise, regressions: Set<strin
 /**
  * Safe alternatives to `original`, best first: its own regressions, then the same movement
  * pattern, then exercises for the same muscles. Used for injury swaps in plans and for the
- * in-workout "this hurts" button, so every candidate passes the safety engine.
+ * in-workout "this hurts" button, so every candidate passes the safety engine, and only
+ * regressions may still load an injured region the original loads.
  */
 export const findSubstitutes = (
   original: Exercise,
@@ -62,10 +63,13 @@ export const findSubstitutes = (
     const verdict = evaluateExercise(candidate, context);
     if (verdict.status === 'blocked') continue;
     const stillLoaded = new Set(protectedRegions(verdict));
+    const protects = originalRegions.filter((region) => !stillLoaded.has(region));
+    // Only a lighter variant of the same movement may still load the injured region.
+    if (match !== 'regression' && protects.length < originalRegions.length) continue;
     scored.push({
       exercise: candidate,
       match,
-      protects: originalRegions.filter((region) => !stillLoaded.has(region)),
+      protects,
       score: [
         MATCH_RANK[match],
         chainOrder.get(candidate.id) ?? 0,

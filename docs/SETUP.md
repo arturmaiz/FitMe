@@ -62,8 +62,13 @@ npm run dev
 | `workout_logs`      | Completed workouts                                            |
 | `set_logs`          | Sets of a workout; saved atomically with `save_workout_log()` |
 | `body_metrics`      | Body weight and body fat, one entry per day                   |
+| `exercises`         | The exercise catalog, generated from `packages/domain`        |
 
-Every table has RLS enabled with owner-only policies; the `anon` role has no access.
+Every table has RLS enabled. User tables have owner-only policies; `exercises` is read-only for
+signed-in users. The `anon` role has no access.
+
+After changing the catalog in `packages/domain`, run `npm run db:catalog` to write a new upsert
+migration, then `npm run db:push`.
 
 ## Production
 

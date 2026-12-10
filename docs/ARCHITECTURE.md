@@ -23,6 +23,7 @@ npm run lint         # ESLint, zero warnings allowed
 npm run typecheck    # tsc in every workspace
 npm run build        # production build of apps/web
 npm run check        # lint + typecheck + prettier --check
+npm run db:catalog   # write the exercise catalog to a new upsert migration
 ```
 
 The project deliberately has **no automated test suites**. Lint and typecheck are the gate, and they
@@ -109,8 +110,8 @@ WorkoutSession/
 
 ```
 src/
-├─ catalog/        exercises per activity · stressTags
-├─ safety/         contraindications · filterAllowedExercises · substitutions
+├─ catalog/        exercises per activity · stressTags (tags, muscles, patterns) · catalog helpers
+├─ safety/         contraindications · evaluateExercise · filterAllowedExercises · substitutions
 ├─ progression/    overload · deload
 ├─ planner/        fallbackPlanner · templates/ · validatePlan
 ├─ schemas/        zod: profile · plan · logs
@@ -118,8 +119,21 @@ src/
 ```
 
 It is imported by Vite (via the alias) and by Deno (via `supabase/functions/deno.json`). For that to
-work, **relative imports inside the package keep their `.ts` extension**. The exercise catalog in code
-is the single source of truth: `scripts/seed-catalog.ts` generates the database seed from it.
+work, **relative imports inside the package keep their `.ts` extension**.
+
+**Exercise catalog.** The catalog in code is the single source of truth. `npm run db:catalog` runs
+`scripts/seed-catalog.ts`, which writes the whole catalog as an idempotent upsert into a **new**
+migration (migrations are append-only, so every catalog change ships as a fresh one and reaches
+production with `npm run db:push`). Exercise IDs are never renamed or deleted. Names, cues and
+mistakes are catalog content in English, localized with the catalog rather than through `t()`.
+
+**Safety engine.** Each exercise carries stress tags (what it loads) and a load level.
+`REGION_STRESS_TAGS` maps each body region to the tags that load it. An active injury blocks an
+exercise with a related tag when its load reaches the severity threshold (severity 3: any load;
+severities 1–2: high load only, otherwise it is allowed with caution). Conservative mode also blocks
+impact and high-load work. `findSubstitutes` returns safe alternatives: regressions first, then the
+same movement pattern, then the same muscles; only regressions may still load the injured region.
+The same code runs in the browser and in the Edge Functions, and never depends on the tier.
 
 ## Backend (`supabase`)
 
@@ -127,7 +141,7 @@ is the single source of truth: `scripts/seed-catalog.ts` generates the database 
 supabase/
 ├─ config.toml
 ├─ migrations/   YYYYMMDDHHMMSS_<verb>_<subject>.sql, one concern each, RLS next to its table
-├─ seeds/        exercises.sql (generated) · dev_users.sql (local only)
+├─ seeds/        dev_users.sql (local only); the catalog ships as generated migrations
 └─ functions/
    ├─ deno.json  import map
    ├─ _shared/   http · auth · db · validation · security · ai · push · logging · config

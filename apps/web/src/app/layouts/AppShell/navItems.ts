@@ -11,6 +11,7 @@ export interface NavItem {
 export const NAV_ITEMS: readonly NavItem[] = [
   { to: '/', label: 'nav.today', icon: 'today', end: true },
   { to: '/workouts', label: 'nav.workouts', icon: 'dumbbell', end: false },
+  { to: '/library', label: 'nav.library', icon: 'library', end: false },
   { to: '/progress', label: 'nav.progress', icon: 'chart', end: false },
   { to: '/goals', label: 'nav.goals', icon: 'target', end: false },
   { to: '/injuries', label: 'nav.injuries', icon: 'pulse', end: false },
