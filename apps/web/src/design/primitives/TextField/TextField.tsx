@@ -8,10 +8,11 @@ interface TextFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
   error?: string | undefined;
   hint?: string | undefined;
+  isValid?: boolean;
 }
 
-export const TextField = ({ id, label, error, hint, ...props }: TextFieldProps) => (
-  <Field id={id} label={label} error={error} hint={hint}>
+export const TextField = ({ id, label, error, hint, isValid, ...props }: TextFieldProps) => (
+  <Field id={id} label={label} error={error} hint={hint} isValid={isValid === true}>
     <input
       id={id}
       aria-invalid={error ? true : undefined}

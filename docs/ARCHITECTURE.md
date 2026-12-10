@@ -32,7 +32,8 @@ run in the pre-commit hook and in CI.
 
 ```
 app/        wiring only: main, router + guards, providers, layouts, global styles
-design/     design system: tokens, motion, primitives, feedback, loaders, transitions, icons
+design/     design system: tokens, motion, theme, primitives, feedback, loaders, transitions, icons
+            (see docs/DESIGN.md)
 features/   one folder per business capability (auth, onboarding, today, plan, workout, …)
 modules/    rich, reusable domain UI engines (exercise-player: the 3D demos)
 shared/     cross-cutting non-visual code: api clients, hooks, utils, config, i18n, generated types

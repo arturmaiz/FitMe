@@ -1,11 +1,12 @@
-import { Spinner } from '@design/feedback/Spinner';
-import { StateMessage } from '@design/feedback/StateMessage';
+import { EmptyState } from '@design/feedback/EmptyState';
+import { ErrorState } from '@design/feedback/ErrorState';
+import { SkeletonCardList } from '@design/feedback/SkeletonCardList';
 import { Card } from '@design/primitives/Card';
+import { useConfirmDialog } from '@design/primitives/ConfirmDialog';
 import { PageHeader } from '@design/primitives/PageHeader';
 import { errorMessage } from '@shared/api/apiError';
 import { useEditorState } from '@shared/hooks/useEditorState';
 import { t } from '@shared/i18n/t';
-import { confirmAction } from '@shared/utils/confirm';
 
 import {
   useBodyMetrics,
@@ -17,6 +18,7 @@ import { BodyMetricForm } from '../../components/BodyMetricForm';
 import { BodyMetricTable } from '../../components/BodyMetricTable';
 
 export const ProgressPage = () => {
+  const { confirm, dialog } = useConfirmDialog();
   const metrics = useBodyMetrics();
   const editor = useEditorState();
   const createMutation = useCreateBodyMetric();
@@ -58,16 +60,16 @@ export const ProgressPage = () => {
           )}
         </Card>
 
-        {metrics.isPending && <Spinner label={t('common.loading')} />}
+        {metrics.isPending && <SkeletonCardList label={t('common.loading')} />}
         {metrics.error && (
-          <StateMessage
-            tone="danger"
-            title={t('common.loadFailed')}
-            description={errorMessage(metrics.error)}
-          />
+          <ErrorState title={t('common.loadFailed')} description={errorMessage(metrics.error)} />
         )}
         {metrics.data?.length === 0 && (
-          <StateMessage title={t('progress.empty')} description={t('progress.emptyHint')} />
+          <EmptyState
+            illustration="progress"
+            title={t('progress.empty')}
+            description={t('progress.emptyHint')}
+          />
         )}
         {metrics.data && metrics.data.length > 0 && (
           <Card>
@@ -79,12 +81,20 @@ export const ProgressPage = () => {
                 editor.startEdit(id);
               }}
               onDelete={(id) => {
-                if (confirmAction(t('progress.confirmDelete'))) deleteMutation.mutate(id);
+                void confirm({
+                  title: t('progress.confirmDelete'),
+                  confirmLabel: t('common.delete'),
+                  cancelLabel: t('common.cancel'),
+                  tone: 'danger',
+                }).then((isConfirmed) => {
+                  if (isConfirmed) deleteMutation.mutate(id);
+                });
               }}
             />
           </Card>
         )}
       </div>
+      {dialog}
     </>
   );
 };

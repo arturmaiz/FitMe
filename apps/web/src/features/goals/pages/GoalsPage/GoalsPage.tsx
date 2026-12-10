@@ -1,17 +1,19 @@
-import { Spinner } from '@design/feedback/Spinner';
-import { StateMessage } from '@design/feedback/StateMessage';
+import { EmptyState } from '@design/feedback/EmptyState';
+import { ErrorState } from '@design/feedback/ErrorState';
+import { SkeletonCardList } from '@design/feedback/SkeletonCardList';
 import { Button } from '@design/primitives/Button';
+import { useConfirmDialog } from '@design/primitives/ConfirmDialog';
 import { PageHeader } from '@design/primitives/PageHeader';
 import { errorMessage } from '@shared/api/apiError';
 import { useEditorState } from '@shared/hooks/useEditorState';
 import { t } from '@shared/i18n/t';
-import { confirmAction } from '@shared/utils/confirm';
 
 import { useCreateGoal, useDeleteGoal, useGoals, useUpdateGoal } from '../../api/goals.queries';
 import { GoalCard } from '../../components/GoalCard';
 import { GoalForm } from '../../components/GoalForm';
 
 export const GoalsPage = () => {
+  const { confirm, dialog } = useConfirmDialog();
   const goals = useGoals();
   const editor = useEditorState();
   const createMutation = useCreateGoal();
@@ -27,13 +29,9 @@ export const GoalsPage = () => {
           !editor.isCreating && <Button onClick={editor.startCreate}>{t('goals.add')}</Button>
         }
       />
-      {goals.isPending && <Spinner label={t('common.loading')} />}
+      {goals.isPending && <SkeletonCardList label={t('common.loading')} />}
       {goals.error && (
-        <StateMessage
-          tone="danger"
-          title={t('common.loadFailed')}
-          description={errorMessage(goals.error)}
-        />
+        <ErrorState title={t('common.loadFailed')} description={errorMessage(goals.error)} />
       )}
 
       <div className="flex flex-col gap-4">
@@ -48,7 +46,11 @@ export const GoalsPage = () => {
           />
         )}
         {goals.data?.length === 0 && !editor.isCreating && (
-          <StateMessage title={t('goals.empty')} description={t('goals.emptyHint')} />
+          <EmptyState
+            illustration="goals"
+            title={t('goals.empty')}
+            description={t('goals.emptyHint')}
+          />
         )}
         {goals.data?.map((goal) =>
           editor.isEditing(goal.id) ? (
@@ -72,12 +74,20 @@ export const GoalsPage = () => {
                 editor.startEdit(goal.id);
               }}
               onDelete={() => {
-                if (confirmAction(t('goals.confirmDelete'))) deleteMutation.mutate(goal.id);
+                void confirm({
+                  title: t('goals.confirmDelete'),
+                  confirmLabel: t('common.delete'),
+                  cancelLabel: t('common.cancel'),
+                  tone: 'danger',
+                }).then((isConfirmed) => {
+                  if (isConfirmed) deleteMutation.mutate(goal.id);
+                });
               }}
             />
           ),
         )}
       </div>
+      {dialog}
     </>
   );
 };

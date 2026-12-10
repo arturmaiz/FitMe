@@ -1,0 +1,1 @@
+export { SkeletonChart } from './SkeletonChart';

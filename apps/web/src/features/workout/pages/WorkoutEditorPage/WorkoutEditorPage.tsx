@@ -1,19 +1,20 @@
 import { useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
-import { Spinner } from '@design/feedback/Spinner';
-import { StateMessage } from '@design/feedback/StateMessage';
+import { ErrorState } from '@design/feedback/ErrorState';
+import { SkeletonCardList } from '@design/feedback/SkeletonCardList';
 import { Button } from '@design/primitives/Button';
+import { useConfirmDialog } from '@design/primitives/ConfirmDialog';
 import { PageHeader } from '@design/primitives/PageHeader';
 import { errorMessage } from '@shared/api/apiError';
 import { t } from '@shared/i18n/t';
-import { confirmAction } from '@shared/utils/confirm';
 
 import { useDeleteWorkout, useSaveWorkout, useWorkout } from '../../api/workout.queries';
 import { WorkoutForm } from '../../components/WorkoutForm';
 
 /** Create (`/workouts/new`) or edit (`/workouts/:workoutId`) a workout with its sets. */
 export const WorkoutEditorPage = () => {
+  const { confirm, dialog } = useConfirmDialog();
   const { workoutId } = useParams();
   const navigate = useNavigate();
   const isNew = workoutId === undefined;
@@ -37,9 +38,15 @@ export const WorkoutEditorPage = () => {
               variant="danger"
               isLoading={deleteMutation.isPending}
               onClick={() => {
-                if (confirmAction(t('workout.confirmDelete'))) {
+                void confirm({
+                  title: t('workout.confirmDelete'),
+                  confirmLabel: t('common.delete'),
+                  cancelLabel: t('common.cancel'),
+                  tone: 'danger',
+                }).then((isConfirmed) => {
+                  if (!isConfirmed) return;
                   deleteMutation.mutate(id, { onSuccess: goBack });
-                }
+                });
               }}
             >
               {t('common.delete')}
@@ -52,13 +59,9 @@ export const WorkoutEditorPage = () => {
           {errorMessage(deleteMutation.error)}
         </p>
       )}
-      {!isNew && workout.isPending && <Spinner label={t('common.loading')} />}
+      {!isNew && workout.isPending && <SkeletonCardList label={t('common.loading')} />}
       {workout.error && (
-        <StateMessage
-          tone="danger"
-          title={t('common.loadFailed')}
-          description={errorMessage(workout.error)}
-        />
+        <ErrorState title={t('common.loadFailed')} description={errorMessage(workout.error)} />
       )}
       {(isNew || workout.data) && (
         <WorkoutForm
@@ -72,6 +75,7 @@ export const WorkoutEditorPage = () => {
           }}
         />
       )}
+      {dialog}
     </>
   );
 };

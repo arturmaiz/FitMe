@@ -60,5 +60,16 @@ export const router = createBrowserRouter([
       },
     ],
   },
+  // Dev-only design system showcase; open to signed-out users so it works without a backend.
+  ...(import.meta.env.DEV
+    ? [
+        {
+          path: '/design',
+          lazy: async () => ({
+            Component: (await import('@features/design-showcase')).DesignShowcasePage,
+          }),
+        },
+      ]
+    : []),
   { path: '*', element: <Navigate to="/" replace /> },
 ]);
