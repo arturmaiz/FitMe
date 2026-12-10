@@ -1,44 +1,32 @@
 # Deploying to production
 
-The web app is a static site on **Cloudflare Pages** (free), connected directly to the GitHub
-repository: every push to `main` builds and deploys automatically, and every other branch gets a
-preview URL. Security headers (CSP, HSTS, frame-ancestors…) come from `apps/web/public/_headers`.
+The web app is a static site on **Vercel**, connected to the GitHub repository: every push to
+`main` deploys to production, and every other branch gets a preview URL. Build settings, page
+routing and security headers (CSP, HSTS, frame-ancestors…) are in `vercel.json` at the repo root.
 
 The public Supabase settings used by the production build are in `apps/web/.env.production`. They
 are safe to commit: the publishable key only allows what row-level security allows. **Never** put
 a secret or service-role key there.
 
+> Vercel's free Hobby plan is for non-commercial use. Before charging users (the Premium tier),
+> move the project to Vercel Pro or to another host.
+
 ## One-time setup
 
-### 1. Create the Pages project
+### 1. Import the project
 
-1. Cloudflare dashboard → **Compute → Workers & Pages** → **Create application**.
-2. Choose the **Pages** tab (or the link "Looking to deploy Pages? Get started") →
-   **Import an existing Git repository** → **Connect GitHub**, and allow Cloudflare access to the
-   `FitMe` repository only.
-3. Select `FitMe` → **Begin setup**, and fill in:
-
-   | Setting                | Value                |
-   | ---------------------- | -------------------- |
-   | Project name           | `fitme`              |
-   | Production branch      | `main`               |
-   | Framework preset       | None                 |
-   | Build command          | `npm run build:prod` |
-   | Build output directory | `apps/web/dist`      |
-   | Root directory         | _(leave empty)_      |
-
-   Under **Environment variables**, add `NODE_VERSION` = `22`.
-
-4. **Save and Deploy**. When it finishes, the site is at `https://fitme.pages.dev` (Cloudflare adds
-   a suffix if that name is taken; the real URL is shown on the project page).
+1. <https://vercel.com/new> → under **Import Git Repository**, choose `FitMe` → **Import**.
+   (If it is not listed: **Adjust GitHub App Permissions** and give Vercel access to the repo.)
+2. **Root Directory:** keep `./` (the repository root, **not** `apps/web`). Everything else is read
+   from `vercel.json`, so leave the build settings alone.
+3. **Deploy**. The production URL is shown when it finishes, e.g. `https://fitme-xxxx.vercel.app`.
 
 ### 2. Supabase auth URLs
 
 Supabase dashboard → **Authentication → URL Configuration**:
 
-- **Site URL:** your production URL, e.g. `https://fitme.pages.dev`
-- **Redirect URLs:** keep `http://localhost:5173/**` and add `https://fitme.pages.dev/**`
-  (use your real URL).
+- **Site URL:** your production URL.
+- **Redirect URLs:** keep `http://localhost:5173/**` and add `https://<your-production-url>/**`.
 
 Without this, the link in confirmation emails sends people to the wrong place.
 
@@ -49,11 +37,10 @@ Resend) in **Authentication → Emails → SMTP Settings**.
 
 ## Custom domain (optional)
 
-Workers & Pages → `fitme` → **Custom domains**. Then add the new domain to the Supabase Site URL
-and Redirect URLs. The CSP in `_headers` allows any `*.supabase.co` project, so no header change is
-needed.
+Vercel → project → **Settings → Domains**. Then add the new domain to the Supabase Site URL and
+Redirect URLs. The CSP allows any `*.supabase.co` project, so no header change is needed.
 
 ## Rolling back
 
-Workers & Pages → `fitme` → **Deployments** → choose an earlier deployment → **Rollback to this
-deployment**.
+Vercel → project → **Deployments** → choose an earlier production deployment → **Promote to
+Production** (or **Instant Rollback**).
