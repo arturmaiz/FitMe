@@ -87,7 +87,6 @@ export const STRENGTH_LOWER_EXERCISES: readonly Exercise[] = [
     ],
     breathing: 'Big breath and brace at the top, hold it down, exhale past the hardest point.',
     commonMistakes: ['Hips shooting up first', 'Losing the brace at the bottom'],
-    animationKey: 'squat',
     isPremium: true,
   }),
   defineExercise({
@@ -126,7 +125,6 @@ export const STRENGTH_LOWER_EXERCISES: readonly Exercise[] = [
     ],
     breathing: 'Exhale as you lift, inhale as you lower.',
     commonMistakes: ['Hips tilting to one side', 'Arching the lower back'],
-    animationKey: 'glute_bridge',
   }),
   defineExercise({
     id: 'romanian_deadlift',
@@ -169,7 +167,6 @@ export const STRENGTH_LOWER_EXERCISES: readonly Exercise[] = [
     ],
     breathing: 'Brace before each rep, exhale at lockout.',
     commonMistakes: ['Jerking the bar off the floor', 'Leaning back at lockout'],
-    animationKey: 'romanian_deadlift',
     isPremium: true,
   }),
   defineExercise({

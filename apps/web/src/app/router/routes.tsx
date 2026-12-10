@@ -85,6 +85,12 @@ export const router = createBrowserRouter([
             Component: (await import('@features/design-showcase')).DesignShowcasePage,
           }),
         },
+        {
+          path: '/dev/pose-editor',
+          lazy: async () => ({
+            Component: (await import('@modules/exercise-player')).LazyPoseEditor,
+          }),
+        },
       ]
     : []),
   { path: '*', element: <Navigate to="/" replace /> },

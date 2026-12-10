@@ -112,7 +112,7 @@ export const CARDIO_EXERCISES: readonly Exercise[] = [
     cues: ['Step one foot out as your arms rise.', 'Step back in and switch sides.'],
     breathing: STEADY,
     commonMistakes: ['Shrugging the shoulders'],
-    animationKey: 'jumping_jack',
+    animationKey: 'step_jack',
   }),
   defineExercise({
     id: 'jumping_jack',
