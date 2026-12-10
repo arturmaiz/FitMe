@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.13",
+    "@react-three/fiber": "^9.8.2",
     "@supabase/supabase-js": "^2.120.0",
     "@tanstack/react-query": "^5.108.7",
     "canvas-confetti": "^1.9.4",
@@ -21,6 +22,7 @@
     "react-hook-form": "^7.93.0",
     "react-router": "^8.5.4",
     "sonner": "^2.0.8",
+    "three": "^0.187.0",
     "vaul": "^1.1.2",
     "zod": "^4.6.7"
   },
@@ -29,6 +31,7 @@
     "@types/canvas-confetti": "^1.9.0",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.3.1",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.2"

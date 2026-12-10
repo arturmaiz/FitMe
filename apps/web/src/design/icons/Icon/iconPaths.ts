@@ -60,6 +60,12 @@ export const ICON_PATHS = {
     'M12 21c-3.9 0-6.5-2.6-6.5-6c0-3.6 3-5.6 3.8-9c2.2 1.2 3.4 3 3.7 5c.8-.6 1.3-1.6 1.4-2.8c2.3 1.8 4.1 4.3 4.1 6.8c0 3.4-2.6 6-6.5 6z',
   ],
   info: ['M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z', 'M12 11v5', 'M12 8v.01'],
+  play: ['M7 5v14l12-7z'],
+  pause: ['M8 5v14', 'M16 5v14'],
+  lock: ['M6 11h12v9H6z', 'M8.5 11V8a3.5 3.5 0 0 1 7 0v3'],
+  search: ['M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14z', 'M20 20l-4-4'],
+  library: ['M5 4h4v16H5z', 'M11 4h4v16h-4z', 'M17 5l3.5 1l-3.5 14'],
+  shield: ['M12 3l7 3v5c0 4.5-3 8-7 10c-4-2-7-5.5-7-10V6z', 'M9 12l2 2l4-4'],
 } as const satisfies Record<string, readonly string[]>;
 
 export type IconName = keyof typeof ICON_PATHS;

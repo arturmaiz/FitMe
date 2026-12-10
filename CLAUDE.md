@@ -9,6 +9,7 @@ architecture contract is in `docs/ARCHITECTURE.md`. Read that file before adding
 npm run dev         # apps/web on :5173
 npm run check       # lint + typecheck + format check: must pass before every commit
 npm run build
+npm run db:catalog  # after changing the exercise catalog: writes a new upsert migration
 ```
 
 There are no test suites by design. Do not add test tooling.
@@ -33,5 +34,7 @@ There are no test suites by design. Do not add test tooling.
   file, colocated, with folder `index.ts`. About 250 lines max per file.
 - All UI strings go through `t()` (`@shared/i18n/t`). No `dangerouslySetInnerHTML`.
 - Animate only `transform`/`opacity`, use motion tokens from `design/motion`, and respect reduced motion.
+- 3D demos are keyframe data (`modules/exercise-player/animations/*.anim.ts`, registered in
+  `registry.ts`); author them in the dev-only `/dev/pose-editor`. three.js loads only lazily.
 - Secrets never go in `VITE_*` variables or the repo.
 - Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, …).

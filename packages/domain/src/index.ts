@@ -4,6 +4,7 @@
  * Rules: no React, no Supabase client, no Deno or browser globals. Everything here must run
  * unchanged under Vite (browser) and Deno (Edge Functions).
  */
+export * from './catalog/index.ts';
 export * from './entitlements/index.ts';
 export * from './safety/index.ts';
 export * from './schemas/index.ts';

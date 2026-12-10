@@ -1,0 +1,1 @@
+export { StaticPoseCard } from './StaticPoseCard';

@@ -25,7 +25,7 @@ export const BottomTabBar = () => {
       transition={SPRING.gentle}
       className="glass border-border fixed inset-x-0 bottom-0 z-(--z-nav) border-t px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
     >
-      <ul className="grid grid-cols-6">
+      <ul className="grid grid-cols-7">
         {NAV_ITEMS.map((item) => (
           <li key={item.to}>
             <NavLink

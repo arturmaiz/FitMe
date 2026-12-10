@@ -1,0 +1,1 @@
+export { SafetyBadge } from './SafetyBadge';
