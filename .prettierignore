@@ -1,0 +1,8 @@
+node_modules
+dist
+coverage
+package-lock.json
+apps/web/src/shared/types/database.types.ts
+supabase/seeds/exercises.sql
+supabase/.temp
+PLAN.md

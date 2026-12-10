@@ -1,0 +1,7 @@
+/**
+ * @hayde/domain: pure business logic shared by apps/web and supabase/functions.
+ *
+ * Rules: no React, no Supabase client, no Deno or browser globals. Everything here must run
+ * unchanged under Vite (browser) and Deno (Edge Functions).
+ */
+export * from './entitlements/index.ts';
