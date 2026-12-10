@@ -399,7 +399,7 @@ Built before any feature screen, so every screen inherits it. The benchmark is t
 ---
 
 ## Implementation phases
-Each phase is committed and pushed to `claude/admiring-lamport-6lobyi`, and each ends with something usable.
+Each phase is committed and pushed to `claude/nifty-keller-gusk62`, and each ends with something usable.
 
 1. **Scaffold.** npm-workspaces monorepo (`apps/web`, `packages/domain`, `supabase`) with the folder skeleton, path aliases, ESLint boundary rules, Prettier, Husky, CI (lint, typecheck, build, audit, CodeQL, gitleaks), `docs/ARCHITECTURE.md`, `CLAUDE.md` and README.
 2. **Design and motion system.** Tokens, themes, motion tokens, all primitives and micro-interactions, the skeleton family, branded loaders, sheets, toasts, the transition framework and the app shell with animated navigation, all on the `/design` showcase.

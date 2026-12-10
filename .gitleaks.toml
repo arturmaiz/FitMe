@@ -1,0 +1,8 @@
+title = "Hayde gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Template files with placeholder values only"
+paths = ['''\.env\.example$''']

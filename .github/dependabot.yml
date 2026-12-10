@@ -1,0 +1,35 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      lint-and-types:
+        patterns:
+          [
+            'eslint*',
+            '@eslint/*',
+            'typescript-eslint',
+            '@typescript-eslint/*',
+            'prettier',
+            '@types/*',
+          ]
+      vite:
+        patterns: ['vite', '@vitejs/*', 'tailwindcss', '@tailwindcss/*']
+      react:
+        patterns: ['react', 'react-dom', 'react-router']
+    ignore:
+      # typescript-eslint does not support TypeScript 7 yet; jsx-a11y does not support ESLint 10.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      - dependency-name: eslint
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@eslint/js'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
