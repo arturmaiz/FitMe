@@ -15,3 +15,7 @@ export const t = (key: TranslationKey, params?: Record<string, string | number>)
     name in params ? String(params[name]) : match,
   );
 };
+
+/** Label of a domain option, e.g. `tOption('body_region', 'lower_back')` → "Lower back". */
+export const tOption = (group: string, value: string | number): string =>
+  t(`option.${group}.${String(value)}` as TranslationKey);

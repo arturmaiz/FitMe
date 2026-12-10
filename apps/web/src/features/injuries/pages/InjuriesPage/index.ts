@@ -1,0 +1,1 @@
+export { InjuriesPage } from './InjuriesPage';

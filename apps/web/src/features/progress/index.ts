@@ -1,2 +1,3 @@
 // Public API of the `progress` feature. Other layers import from here only.
-export {};
+export { useBodyMetrics } from './api/progress.queries';
+export { ProgressPage } from './pages/ProgressPage';

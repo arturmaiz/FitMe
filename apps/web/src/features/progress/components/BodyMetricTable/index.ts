@@ -1,0 +1,1 @@
+export { BodyMetricTable } from './BodyMetricTable';

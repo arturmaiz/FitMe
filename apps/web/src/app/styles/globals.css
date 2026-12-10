@@ -1,14 +1,22 @@
 @import 'tailwindcss';
 
 /*
- * Design tokens (colors, type scale, spacing, radii, elevation, motion) are defined in
- * theme.css during Phase 2. Until then only a minimal dark baseline is set here.
+ * Design tokens. Phase 2 moves these into theme.css with the full scale (type, spacing, elevation,
+ * motion) and a light theme; the names below are the semantic roles screens already use.
  */
 @theme {
   --color-surface-0: oklch(0.16 0.01 260);
+  --color-surface-1: oklch(0.2 0.012 260);
+  --color-surface-2: oklch(0.25 0.014 260);
+  --color-surface-3: oklch(0.3 0.016 260);
+  --color-border: oklch(0.32 0.014 260);
   --color-content-primary: oklch(0.96 0.005 260);
   --color-content-secondary: oklch(0.75 0.01 260);
+  --color-content-muted: oklch(0.6 0.01 260);
   --color-accent: oklch(0.78 0.16 155);
+  --color-on-accent: oklch(0.2 0.03 155);
+  --color-danger: oklch(0.62 0.2 25);
+  --color-warning: oklch(0.8 0.15 80);
 }
 
 @layer base {

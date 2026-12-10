@@ -2,14 +2,14 @@ import { z } from 'zod';
 
 /**
  * Validated client environment. Only VITE_* variables are exposed to the browser, so nothing
- * secret may ever be added here. Supabase values become required in Phase 3.
+ * secret may ever be added here.
  */
 const envSchema = z.object({
   MODE: z.string(),
   DEV: z.boolean(),
   PROD: z.boolean(),
-  VITE_SUPABASE_URL: z.url().optional(),
-  VITE_SUPABASE_PUBLISHABLE_KEY: z.string().min(1).optional(),
+  VITE_SUPABASE_URL: z.url(),
+  VITE_SUPABASE_PUBLISHABLE_KEY: z.string().min(1),
   VITE_TURNSTILE_SITE_KEY: z.string().min(1).optional(),
   VITE_VAPID_PUBLIC_KEY: z.string().min(1).optional(),
   VITE_STRIPE_PUBLISHABLE_KEY: z.string().min(1).optional(),
@@ -21,7 +21,9 @@ const emptyToUndefined = (record: Record<string, unknown>): Record<string, unkno
 const parsed = envSchema.safeParse(emptyToUndefined(import.meta.env));
 
 if (!parsed.success) {
-  throw new Error(`Invalid environment configuration:\n${z.prettifyError(parsed.error)}`);
+  throw new Error(
+    `Invalid environment configuration (copy .env.example to apps/web/.env.local):\n${z.prettifyError(parsed.error)}`,
+  );
 }
 
 export const env = parsed.data;

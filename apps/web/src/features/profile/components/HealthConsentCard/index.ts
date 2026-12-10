@@ -1,0 +1,1 @@
+export { HealthConsentCard } from './HealthConsentCard';

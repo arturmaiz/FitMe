@@ -1,0 +1,281 @@
+// Generated-format types for the Supabase schema (see supabase/migrations).
+// Regenerate with `npm run db:types` once the project is linked; do not edit by hand.
+/* eslint-disable */
+
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
+
+export type Database = {
+  public: {
+    Tables: {
+      profiles: {
+        Row: {
+          id: string
+          display_name: string | null
+          birth_year: number | null
+          sex: string | null
+          height_cm: number | null
+          weight_kg: number | null
+          experience_level: string | null
+          units: string
+          timezone: string
+          health_consent_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id: string
+          display_name?: string | null
+          birth_year?: number | null
+          sex?: string | null
+          height_cm?: number | null
+          weight_kg?: number | null
+          experience_level?: string | null
+          units?: string
+          timezone?: string
+          health_consent_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          display_name?: string | null
+          birth_year?: number | null
+          sex?: string | null
+          height_cm?: number | null
+          weight_kg?: number | null
+          experience_level?: string | null
+          units?: string
+          timezone?: string
+          health_consent_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      health_conditions: {
+        Row: {
+          id: string
+          user_id: string
+          body_region: string
+          side: string
+          condition_type: string
+          severity: number
+          notes: string | null
+          is_active: boolean
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id?: string
+          body_region: string
+          side?: string
+          condition_type: string
+          severity: number
+          notes?: string | null
+          is_active?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          body_region?: string
+          side?: string
+          condition_type?: string
+          severity?: number
+          notes?: string | null
+          is_active?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      goals: {
+        Row: {
+          id: string
+          user_id: string
+          primary_goal: string
+          target_date: string | null
+          days_per_week: number
+          minutes_per_session: number
+          equipment: string[]
+          preferred_activities: string[]
+          is_active: boolean
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id?: string
+          primary_goal: string
+          target_date?: string | null
+          days_per_week: number
+          minutes_per_session: number
+          equipment?: string[]
+          preferred_activities?: string[]
+          is_active?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          primary_goal?: string
+          target_date?: string | null
+          days_per_week?: number
+          minutes_per_session?: number
+          equipment?: string[]
+          preferred_activities?: string[]
+          is_active?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      workout_logs: {
+        Row: {
+          id: string
+          user_id: string
+          activity: string
+          title: string
+          performed_at: string
+          duration_minutes: number | null
+          distance_km: number | null
+          rpe: number | null
+          mood: number | null
+          pain_flag: boolean
+          notes: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id?: string
+          activity: string
+          title: string
+          performed_at?: string
+          duration_minutes?: number | null
+          distance_km?: number | null
+          rpe?: number | null
+          mood?: number | null
+          pain_flag?: boolean
+          notes?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          activity?: string
+          title?: string
+          performed_at?: string
+          duration_minutes?: number | null
+          distance_km?: number | null
+          rpe?: number | null
+          mood?: number | null
+          pain_flag?: boolean
+          notes?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      set_logs: {
+        Row: {
+          id: string
+          workout_log_id: string
+          user_id: string
+          exercise_id: string | null
+          exercise_name: string
+          set_number: number
+          reps: number | null
+          weight_kg: number | null
+          duration_seconds: number | null
+          rpe: number | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          workout_log_id: string
+          user_id?: string
+          exercise_id?: string | null
+          exercise_name: string
+          set_number: number
+          reps?: number | null
+          weight_kg?: number | null
+          duration_seconds?: number | null
+          rpe?: number | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          workout_log_id?: string
+          user_id?: string
+          exercise_id?: string | null
+          exercise_name?: string
+          set_number?: number
+          reps?: number | null
+          weight_kg?: number | null
+          duration_seconds?: number | null
+          rpe?: number | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "set_logs_workout_log_id_user_id_fkey"
+            columns: ["workout_log_id", "user_id"]
+            isOneToOne: false
+            referencedRelation: "workout_logs"
+            referencedColumns: ["id", "user_id"]
+          },
+        ]
+      }
+      body_metrics: {
+        Row: {
+          id: string
+          user_id: string
+          measured_on: string
+          weight_kg: number
+          body_fat_pct: number | null
+          notes: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id?: string
+          measured_on?: string
+          weight_kg: number
+          body_fat_pct?: number | null
+          notes?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          measured_on?: string
+          weight_kg?: number
+          body_fat_pct?: number | null
+          notes?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+    }
+    Views: { [_ in never]: never }
+    Functions: {
+      save_workout_log: {
+        Args: { workout: Json; sets: Json }
+        Returns: string
+      }
+    }
+    Enums: { [_ in never]: never }
+    CompositeTypes: { [_ in never]: never }
+  }
+}

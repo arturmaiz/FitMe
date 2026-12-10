@@ -13,6 +13,8 @@
     "dev": "npm run dev -w @hayde/web",
     "build": "npm run build -w @hayde/web",
     "preview": "npm run preview -w @hayde/web",
+    "db:push": "npx supabase db push",
+    "db:types": "bash scripts/gen-db-types.sh",
     "lint": "eslint . --max-warnings=0",
     "lint:fix": "eslint . --fix",
     "typecheck": "npm run typecheck --workspaces --if-present",
@@ -23,7 +25,7 @@
   },
   "lint-staged": {
     "*.{ts,tsx,js,mjs,cjs}": [
-      "eslint --max-warnings=0 --fix",
+      "eslint --max-warnings=0 --no-warn-ignored --fix",
       "prettier --write"
     ],
     "*.{json,md,css,html,yml,yaml,toml}": [
