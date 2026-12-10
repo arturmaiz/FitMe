@@ -99,6 +99,7 @@ export const PlanPage = () => {
               session={session}
               isToday={session.day_of_week === today}
               isInitiallyOpen={session.day_of_week === today}
+              hasStartLink
             />
           ))}
         </StaggerList>

@@ -16,7 +16,10 @@ export const useConfetti = () => {
   return useCallback(
     async (burst: Burst = 'celebrate', origin?: { x: number; y: number }) => {
       if (shouldReduceMotion) return;
-      const { default: confetti } = await import('canvas-confetti');
+      // Offline before the chunk was cached: skip the decoration rather than throw.
+      const loaded = await import('canvas-confetti').catch(() => null);
+      if (!loaded) return;
+      const confetti = loaded.default;
       const colors = [
         readToken('accent'),
         readToken('activity-hiit'),

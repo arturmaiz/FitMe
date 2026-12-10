@@ -7,13 +7,13 @@ import { ErrorState } from '@design/feedback/ErrorState';
 import { type GenerationStage, PlanGenerationLoader } from '@design/loaders/PlanGenerationLoader';
 import { Button } from '@design/primitives/Button';
 import { useHealthConditions } from '@features/injuries';
+import { formatRegions } from '@shared/i18n/formatRegions';
 import { t } from '@shared/i18n/t';
 
 import { usePlanJob } from '../../api/plan.queries';
 import { useBuildPlan } from '../../hooks/useBuildPlan';
 import { usePacedStage } from '../../hooks/usePacedStage';
 import { LOADER_STAGES, PLAN_ERROR_CODES } from '../../model/plan.constants';
-import { formatRegions } from '../../utils/formatItem';
 
 /**
  * Follows a generation job: the narrative loader ticks through the stages the backend reports,

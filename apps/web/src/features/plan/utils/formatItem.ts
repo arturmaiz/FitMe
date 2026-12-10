@@ -1,4 +1,4 @@
-import { t, tOption } from '@shared/i18n/t';
+import { t } from '@shared/i18n/t';
 
 import type { PlanItem } from '../model/plan.types';
 
@@ -26,7 +26,3 @@ export const formatPrescription = (item: PlanItem): string =>
   ]
     .filter(Boolean)
     .join(' · ');
-
-/** "knee and shoulder" from stored region values. */
-export const formatRegions = (regions: readonly string[]): string =>
-  regions.map((region) => tOption('body_region', region).toLowerCase()).join(t('plan.and'));

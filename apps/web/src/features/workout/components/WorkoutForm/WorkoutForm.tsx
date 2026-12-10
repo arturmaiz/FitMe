@@ -40,7 +40,12 @@ const toFormValues = (workout?: WorkoutWithSets): WorkoutFormValues => ({
   mood: toText(workout?.mood ?? null),
   pain_flag: workout?.pain_flag ?? false,
   notes: workout?.notes ?? '',
+  // Not editable here, but carried through so editing a guided workout keeps its links.
+  plan_session_id: workout?.plan_session_id ?? null,
   sets: (workout?.set_logs ?? []).map((set) => ({
+    exercise_id: set.exercise_id,
+    pain_flag: set.pain_flag,
+    swapped_from_id: set.swapped_from_id,
     exercise_name: set.exercise_name,
     set_number: set.set_number,
     reps: toText(set.reps),

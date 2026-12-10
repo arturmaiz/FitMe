@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Outlet, useLocation, useNavigation } from 'react-router';
 
 import { NavigationProgress } from '@design/feedback/NavigationProgress';
@@ -12,6 +13,11 @@ import { Sidebar } from './components/Sidebar';
 import { ThemeToggle } from './components/ThemeToggle';
 import { useNavDirection } from './useNavDirection';
 
+// Drains the offline workout outbox; loaded after the shell so it stays out of the entry chunk.
+const WorkoutSync = lazy(async () => ({
+  default: (await import('@features/workout')).WorkoutSync,
+}));
+
 /** Sidebar on desktop, a top bar and a bottom tab bar on mobile, with animated route changes. */
 export const AppShell = () => {
   const { pathname } = useLocation();
@@ -22,6 +28,9 @@ export const AppShell = () => {
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[15rem_1fr]">
       <NavigationProgress isActive={navigation.state === 'loading'} />
+      <Suspense fallback={null}>
+        <WorkoutSync />
+      </Suspense>
       <Sidebar />
 
       <header className="glass border-border sticky top-0 z-(--z-sticky) flex items-center justify-between border-b px-4 pt-[env(safe-area-inset-top)] md:hidden">
