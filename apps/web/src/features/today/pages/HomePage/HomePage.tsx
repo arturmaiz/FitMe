@@ -12,11 +12,12 @@ import { t, tOption } from '@shared/i18n/t';
 import { formatDate } from '@shared/utils/format/date';
 
 import { StatCard } from '../../components/StatCard';
+import { TodaySession } from '../../components/TodaySession';
 
 const RECENT_WORKOUTS = 3;
 const DAY_MS = 86_400_000;
 
-/** Today dashboard. The planned session card replaces the quick actions in Phase 5. */
+/** Today dashboard: today's planned session first, then the week's numbers and recent workouts. */
 export const HomePage = () => {
   const profile = useProfile();
   const goals = useGoals();
@@ -49,6 +50,10 @@ export const HomePage = () => {
           </Link>
         }
       />
+
+      <div className="mb-6">
+        <TodaySession />
+      </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard

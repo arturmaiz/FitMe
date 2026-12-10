@@ -373,11 +373,295 @@ export type Database = {
         }
         Relationships: []
       }
+      entitlements: {
+        Row: {
+          user_id: string
+          tier: string
+          status: string
+          current_period_end: string | null
+          stripe_customer_id: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          user_id: string
+          tier?: string
+          status?: string
+          current_period_end?: string | null
+          stripe_customer_id?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          user_id?: string
+          tier?: string
+          status?: string
+          current_period_end?: string | null
+          stripe_customer_id?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      plans: {
+        Row: {
+          id: string
+          user_id: string
+          goal_id: string | null
+          version: number
+          status: string
+          source: string
+          rationale: string
+          is_conservative: boolean
+          block_start: string
+          block_end: string
+          week_index: number
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id?: string
+          goal_id?: string | null
+          version: number
+          status?: string
+          source: string
+          rationale: string
+          is_conservative?: boolean
+          block_start?: string
+          block_end: string
+          week_index?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          goal_id?: string | null
+          version?: number
+          status?: string
+          source?: string
+          rationale?: string
+          is_conservative?: boolean
+          block_start?: string
+          block_end?: string
+          week_index?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      plan_sessions: {
+        Row: {
+          id: string
+          plan_id: string
+          user_id: string
+          day_of_week: number
+          title: string
+          focus: string
+          estimated_minutes: number
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          plan_id: string
+          user_id?: string
+          day_of_week: number
+          title: string
+          focus: string
+          estimated_minutes: number
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          plan_id?: string
+          user_id?: string
+          day_of_week?: number
+          title?: string
+          focus?: string
+          estimated_minutes?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "plan_sessions_plan_id_user_id_fkey"
+            columns: ["plan_id", "user_id"]
+            isOneToOne: false
+            referencedRelation: "plans"
+            referencedColumns: ["id", "user_id"]
+          }
+        ]
+      }
+      plan_items: {
+        Row: {
+          id: string
+          session_id: string
+          user_id: string
+          position: number
+          section: string
+          exercise_id: string
+          sets: number
+          reps: number | null
+          duration_seconds: number | null
+          distance_m: number | null
+          rpe_target: number
+          rest_seconds: number
+          notes: string | null
+          swapped_from_id: string | null
+          protects: string[]
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          session_id: string
+          user_id?: string
+          position: number
+          section: string
+          exercise_id: string
+          sets: number
+          reps?: number | null
+          duration_seconds?: number | null
+          distance_m?: number | null
+          rpe_target: number
+          rest_seconds: number
+          notes?: string | null
+          swapped_from_id?: string | null
+          protects?: string[]
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          session_id?: string
+          user_id?: string
+          position?: number
+          section?: string
+          exercise_id?: string
+          sets?: number
+          reps?: number | null
+          duration_seconds?: number | null
+          distance_m?: number | null
+          rpe_target?: number
+          rest_seconds?: number
+          notes?: string | null
+          swapped_from_id?: string | null
+          protects?: string[]
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "plan_items_session_id_user_id_fkey"
+            columns: ["session_id", "user_id"]
+            isOneToOne: false
+            referencedRelation: "plan_sessions"
+            referencedColumns: ["id", "user_id"]
+          }
+        ]
+      }
+      plan_jobs: {
+        Row: {
+          id: string
+          user_id: string
+          status: string
+          stage: string
+          reason: string
+          source: string | null
+          plan_id: string | null
+          error: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id?: string
+          status?: string
+          stage?: string
+          reason: string
+          source?: string | null
+          plan_id?: string | null
+          error?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          status?: string
+          stage?: string
+          reason?: string
+          source?: string | null
+          plan_id?: string | null
+          error?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "plan_jobs_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "plans"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      ai_requests: {
+        Row: {
+          id: string
+          user_id: string
+          purpose: string
+          model: string
+          outcome: string
+          input_tokens: number
+          output_tokens: number
+          cache_read_tokens: number
+          latency_ms: number
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          user_id?: string
+          purpose: string
+          model: string
+          outcome: string
+          input_tokens?: number
+          output_tokens?: number
+          cache_read_tokens?: number
+          latency_ms?: number
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          purpose?: string
+          model?: string
+          outcome?: string
+          input_tokens?: number
+          output_tokens?: number
+          cache_read_tokens?: number
+          latency_ms?: number
+          created_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: { [_ in never]: never }
     Functions: {
       complete_onboarding: {
         Args: { goal: Json }
+        Returns: string
+      }
+      current_tier: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      save_generated_plan: {
+        Args: { job_id: string; plan: Json }
         Returns: string
       }
       save_workout_log: {

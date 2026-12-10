@@ -1,15 +1,11 @@
 import { useMemo } from 'react';
 
 import {
-  BODY_REGIONS,
+  buildSafetyContext,
   EQUIPMENT,
-  healthScreenAnswersSchema,
-  isConservativeMode,
   pickOption,
   type Equipment,
-  type SafetyCondition,
   type SafetyContext,
-  SEVERITIES,
 } from '@hayde/domain';
 
 import { useGoals } from '@features/goals';
@@ -33,20 +29,10 @@ export const useSafetyContext = (): LibraryContext => {
   const conditions = useHealthConditions();
   const goals = useGoals();
 
-  const safety = useMemo<SafetyContext>(() => {
-    const active: SafetyCondition[] = [];
-    for (const condition of conditions.data ?? []) {
-      if (!condition.is_active) continue;
-      const region = pickOption(BODY_REGIONS, condition.body_region);
-      const severity = pickOption(SEVERITIES, condition.severity);
-      if (region && severity) active.push({ region, severity });
-    }
-    const answers = healthScreenAnswersSchema.safeParse(profile.data?.parq_answers);
-    return {
-      conditions: active,
-      isConservative: isConservativeMode(answers.success ? answers.data : null),
-    };
-  }, [conditions.data, profile.data]);
+  const safety = useMemo<SafetyContext>(
+    () => buildSafetyContext(conditions.data ?? [], profile.data?.parq_answers),
+    [conditions.data, profile.data],
+  );
 
   const equipment = useMemo(() => {
     const goal = goals.data?.find((candidate) => candidate.is_active);

@@ -10,6 +10,8 @@ import { haptic } from '@shared/utils/haptics';
 
 import { NAV_ITEMS } from '../../navItems';
 
+const TAB_ITEMS = NAV_ITEMS.filter((item) => item.isInTabBar);
+
 /**
  * Mobile navigation. The active pill slides between tabs (a shared `layoutId`), the icon springs
  * on tap, and the bar slides away while scrolling down and returns on the first scroll up.
@@ -26,7 +28,7 @@ export const BottomTabBar = () => {
       className="glass border-border fixed inset-x-0 bottom-0 z-(--z-nav) border-t px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
     >
       <ul className="grid grid-cols-7">
-        {NAV_ITEMS.map((item) => (
+        {TAB_ITEMS.map((item) => (
           <li key={item.to}>
             <NavLink
               to={item.to}

@@ -10,6 +10,7 @@ import {
 } from '@hayde/domain';
 
 import { toast } from '@design/feedback/Toast';
+import { useBuildPlan } from '@features/plan';
 import type { Profile } from '@features/profile';
 import { t } from '@shared/i18n/t';
 
@@ -32,6 +33,7 @@ export const useOnboardingWizard = (profile: Profile) => {
   const progress = useSaveOnboardingProgress();
   const healthScreen = useSaveHealthScreen();
   const complete = useCompleteOnboarding();
+  const plan = useBuildPlan();
 
   const goTo = (next: number) => {
     progress.reset();
@@ -73,7 +75,10 @@ export const useOnboardingWizard = (profile: Profile) => {
       if (answers) await healthScreen.mutateAsync({ id: profile.id, answers });
       await complete.mutateAsync(goal);
       toast.success(t('onboarding.done'));
-      await navigate('/', { replace: true });
+      // Straight into the "building your plan" loader; if it cannot start, the plan page offers a retry.
+      if (!(await plan.build('onboarding', { replace: true }))) {
+        await navigate('/plan', { replace: true });
+      }
     } catch {
       // The failed mutation's error is shown in the step.
     }
@@ -93,7 +98,7 @@ export const useOnboardingWizard = (profile: Profile) => {
         : undefined,
     saveAndContinue,
     finish,
-    isSaving: progress.isPending || healthScreen.isPending || complete.isPending,
+    isSaving: progress.isPending || healthScreen.isPending || complete.isPending || plan.isStarting,
     error: progress.error ?? healthScreen.error ?? complete.error,
   };
 };
