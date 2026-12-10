@@ -4,5 +4,7 @@ title = "Hayde gitleaks config"
 useDefault = true
 
 [allowlist]
-description = "Template files with placeholder values only"
+description = "Placeholder templates, and Supabase publishable keys (public by design; RLS protects data)"
 paths = ['''\.env\.example$''']
+# Only publishable keys. Secret (sb_secret_...) and service-role keys must still be flagged.
+regexes = ['''^sb_publishable_[A-Za-z0-9_-]+$''']

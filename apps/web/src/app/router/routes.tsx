@@ -1,16 +1,11 @@
 import { createBrowserRouter, Navigate } from 'react-router';
 
 import { SignInPage, SignUpPage } from '@features/auth';
-import { GoalsPage } from '@features/goals';
-import { InjuriesPage } from '@features/injuries';
-import { ProfilePage } from '@features/profile';
-import { ProgressPage } from '@features/progress';
-import { HomePage } from '@features/today';
-import { WorkoutEditorPage, WorkoutsPage } from '@features/workout';
 
 import { AppShell } from '../layouts/AppShell';
 import { RedirectIfSignedIn, RequireAuth } from './guards/RequireAuth';
 
+// Signed-in pages load on demand, so the sign-in screen ships only the code it needs.
 export const router = createBrowserRouter([
   {
     element: <RedirectIfSignedIn />,
@@ -25,14 +20,42 @@ export const router = createBrowserRouter([
       {
         element: <AppShell />,
         children: [
-          { index: true, element: <HomePage /> },
-          { path: 'workouts', element: <WorkoutsPage /> },
-          { path: 'workouts/new', element: <WorkoutEditorPage /> },
-          { path: 'workouts/:workoutId', element: <WorkoutEditorPage /> },
-          { path: 'progress', element: <ProgressPage /> },
-          { path: 'goals', element: <GoalsPage /> },
-          { path: 'injuries', element: <InjuriesPage /> },
-          { path: 'profile', element: <ProfilePage /> },
+          {
+            index: true,
+            lazy: async () => ({ Component: (await import('@features/today')).HomePage }),
+          },
+          {
+            path: 'workouts',
+            lazy: async () => ({ Component: (await import('@features/workout')).WorkoutsPage }),
+          },
+          {
+            path: 'workouts/new',
+            lazy: async () => ({
+              Component: (await import('@features/workout')).WorkoutEditorPage,
+            }),
+          },
+          {
+            path: 'workouts/:workoutId',
+            lazy: async () => ({
+              Component: (await import('@features/workout')).WorkoutEditorPage,
+            }),
+          },
+          {
+            path: 'progress',
+            lazy: async () => ({ Component: (await import('@features/progress')).ProgressPage }),
+          },
+          {
+            path: 'goals',
+            lazy: async () => ({ Component: (await import('@features/goals')).GoalsPage }),
+          },
+          {
+            path: 'injuries',
+            lazy: async () => ({ Component: (await import('@features/injuries')).InjuriesPage }),
+          },
+          {
+            path: 'profile',
+            lazy: async () => ({ Component: (await import('@features/profile')).ProfilePage }),
+          },
         ],
       },
     ],

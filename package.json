@@ -26,10 +26,10 @@
   "lint-staged": {
     "*.{ts,tsx,js,mjs,cjs}": [
       "eslint --max-warnings=0 --no-warn-ignored --fix",
-      "prettier --write"
+      "prettier --write --ignore-unknown"
     ],
     "*.{json,md,css,html,yml,yaml,toml}": [
-      "prettier --write"
+      "prettier --write --ignore-unknown"
     ]
   },
   "devDependencies": {

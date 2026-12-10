@@ -45,7 +45,7 @@ Email confirmation is on by default, so new accounts must click the link in the 
 email before signing in. The built-in email sender is heavily rate-limited; set up custom SMTP
 (Authentication → SMTP Settings) before inviting real users.
 
-## 4. Run
+## 4. Run locally
 
 ```bash
 npm install
@@ -64,3 +64,7 @@ npm run dev
 | `body_metrics`      | Body weight and body fat, one entry per day                   |
 
 Every table has RLS enabled with owner-only policies; the `anon` role has no access.
+
+## Production
+
+See [DEPLOY.md](./DEPLOY.md).

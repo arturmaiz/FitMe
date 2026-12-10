@@ -28,3 +28,6 @@ npm-debug.log*
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+
+# Public production build config (no secrets)
+!apps/web/.env.production
