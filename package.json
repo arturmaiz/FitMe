@@ -12,6 +12,7 @@
   "scripts": {
     "dev": "npm run dev -w @hayde/web",
     "build": "npm run build -w @hayde/web",
+    "build:prod": "npm run build && find apps/web/dist -name '*.map' -delete",
     "preview": "npm run preview -w @hayde/web",
     "db:push": "npx supabase db push",
     "db:types": "bash scripts/gen-db-types.sh",
