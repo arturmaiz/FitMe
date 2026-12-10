@@ -16,16 +16,11 @@ alter table public.workout_logs
 
 create index workout_logs_plan_session_id_idx on public.workout_logs (plan_session_id);
 
--- Until now no client wrote exercise_id, so every existing value is null and the key applies cleanly.
-alter table public.set_logs
-  add constraint set_logs_exercise_id_fk
-  foreign key (exercise_id) references public.exercises (id) on delete restrict;
-
+-- set_logs.exercise_id already has its catalog key and index (20261212120000_create_exercises).
 alter table public.set_logs
   add column pain_flag boolean not null default false,
   add column swapped_from_id text references public.exercises (id) on delete restrict;
 
-create index set_logs_exercise_id_idx on public.set_logs (exercise_id);
 create index set_logs_swapped_from_id_idx on public.set_logs (swapped_from_id);
 
 -- Same contract as before (SECURITY INVOKER, idempotent on a client-generated id), now carrying
