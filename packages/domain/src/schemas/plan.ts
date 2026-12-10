@@ -94,6 +94,16 @@ export type PlanJobStage = (typeof PLAN_JOB_STAGES)[number];
 export const PLAN_JOB_STATUSES = ['queued', 'running', 'done', 'failed'] as const;
 export type PlanJobStatus = (typeof PLAN_JOB_STATUSES)[number];
 
+/** Why a plan was (re)built. `block_renewal` comes only from the `adapt-plans` cron. */
+export const PLAN_JOB_REASONS = [
+  'onboarding',
+  'manual',
+  'injury_change',
+  'goal_change',
+  'block_renewal',
+] as const;
+export type PlanJobReason = (typeof PLAN_JOB_REASONS)[number];
+
 /** Request body of the `generate-plan` Edge Function. */
 export const generatePlanRequestSchema = z.object({
   /** Why the plan is being (re)built; only for logs and analytics. */
