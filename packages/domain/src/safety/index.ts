@@ -16,3 +16,4 @@ export {
   type SubstituteOptions,
   type SwapMatch,
 } from './substitutions.ts';
+export { buildSafetyContext, type StoredCondition } from './buildSafetyContext.ts';
