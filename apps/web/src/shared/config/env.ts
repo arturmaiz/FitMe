@@ -9,7 +9,7 @@ const envSchema = z.object({
   DEV: z.boolean(),
   PROD: z.boolean(),
   VITE_SUPABASE_URL: z.url().optional(),
-  VITE_SUPABASE_ANON_KEY: z.string().min(1).optional(),
+  VITE_SUPABASE_PUBLISHABLE_KEY: z.string().min(1).optional(),
   VITE_TURNSTILE_SITE_KEY: z.string().min(1).optional(),
   VITE_VAPID_PUBLIC_KEY: z.string().min(1).optional(),
   VITE_STRIPE_PUBLISHABLE_KEY: z.string().min(1).optional(),
