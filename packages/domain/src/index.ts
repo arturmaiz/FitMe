@@ -7,5 +7,6 @@
 export * from './catalog/index.ts';
 export * from './entitlements/index.ts';
 export * from './planner/index.ts';
+export * from './progress/index.ts';
 export * from './safety/index.ts';
 export * from './schemas/index.ts';

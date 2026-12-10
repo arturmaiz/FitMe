@@ -17,6 +17,38 @@ export type ActivityHue = keyof typeof ACTIVITY_HUES;
 /** CSS variable for an activity's hue, for inline styles: `style={{ color: activityColor(a) }}`. */
 export const activityColor = (activity: ActivityHue): string => `var(--color-activity-${activity})`;
 
+/**
+ * Chart series slots, mirroring `--color-chart-1…6`. The order is validated for colour-blind
+ * separation of neighbours, so a chart takes slots in sequence and never cycles them.
+ */
+export const CHART_SLOTS = [1, 2, 3, 4, 5, 6] as const;
+export type ChartSlot = (typeof CHART_SLOTS)[number];
+
+export const chartColor = (slot: ChartSlot): string => `var(--color-chart-${String(slot)})`;
+
+/**
+ * Each activity's fixed chart slot, so an activity keeps its colour in every chart whatever else
+ * is shown. Stacks follow this order bottom-up.
+ */
+export const ACTIVITY_CHART_SLOT = {
+  running: 1,
+  strength: 2,
+  mobility: 3,
+  hiit: 4,
+  pilates: 5,
+  yoga: 6,
+} as const satisfies Record<ActivityHue, ChartSlot>;
+
+export const activityChartColor = (activity: ActivityHue): string =>
+  chartColor(ACTIVITY_CHART_SLOT[activity]);
+
+/** Sequential heat levels (`--color-heat-1…5`); level 0 means none and uses the surface. */
+export const HEAT_LEVELS = [1, 2, 3, 4, 5] as const;
+export type HeatLevel = 0 | (typeof HEAT_LEVELS)[number];
+
+export const heatColor = (level: HeatLevel): string =>
+  level === 0 ? 'var(--color-surface-2)' : `var(--color-heat-${String(level)})`;
+
 export type ColorToken =
   | 'surface-0'
   | 'surface-1'

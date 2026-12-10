@@ -382,6 +382,39 @@ export type Database = {
         }
         Relationships: []
       }
+      milestones: {
+        Row: {
+          id: string
+          user_id: string
+          kind: string
+          threshold: number
+          achieved_at: string
+          seen_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          kind: string
+          threshold: number
+          achieved_at: string
+          seen_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          kind?: string
+          threshold?: number
+          achieved_at?: string
+          seen_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       entitlements: {
         Row: {
           user_id: string
@@ -668,6 +701,66 @@ export type Database = {
       current_tier: {
         Args: Record<PropertyKey, never>
         Returns: string
+      }
+      progress_daily: {
+        Args: { days?: number }
+        Returns: {
+          day: string
+          activity: string
+          sessions: number
+          minutes: number
+          distance_km: number
+        }[]
+      }
+      progress_muscles: {
+        Args: { days?: number }
+        Returns: { muscle: string; sets: number }[]
+      }
+      progress_prs: {
+        Args: { max_rows?: number }
+        Returns: {
+          exercise_key: string
+          exercise_id: string | null
+          exercise_name: string
+          day: string
+          e1rm: number
+          weight_kg: number
+          reps: number
+          previous_e1rm: number
+        }[]
+      }
+      progress_runs: {
+        Args: { days?: number }
+        Returns: {
+          id: string
+          day: string
+          distance_km: number
+          duration_minutes: number | null
+          pace_seconds_per_km: number | null
+        }[]
+      }
+      progress_strength: {
+        Args: { days?: number }
+        Returns: {
+          exercise_key: string
+          exercise_id: string | null
+          exercise_name: string
+          day: string
+          e1rm: number
+          weight_kg: number
+          reps: number
+        }[]
+      }
+      progress_summary: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          current_streak_weeks: number
+          best_streak_weeks: number
+          total_sessions: number
+          total_minutes: number
+          sessions_this_month: number
+          minutes_this_month: number
+        }[]
       }
       save_generated_plan: {
         Args: { job_id: string; plan: Json }

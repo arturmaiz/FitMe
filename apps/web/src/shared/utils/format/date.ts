@@ -29,3 +29,13 @@ export const toDateTimeLocal = (isoDateTime: string): string => {
 
 /** ISO timestamp with offset from an <input type="datetime-local"> value. */
 export const fromDateTimeLocal = (value: string): string => new Date(value).toISOString();
+
+/** A local Date at midnight from an ISO date (YYYY-MM-DD), without timezone shifts. */
+export const parseIsoDate = (isoDate: string): Date => {
+  const [year, month, day] = isoDate.slice(0, 10).split('-').map(Number);
+  return new Date(year ?? 1970, (month ?? 1) - 1, day ?? 1);
+};
+
+/** ISO date (YYYY-MM-DD) of a local Date. */
+export const toIsoDate = (date: Date): string =>
+  `${String(date.getFullYear())}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;

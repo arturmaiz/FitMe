@@ -5,7 +5,7 @@ import { formatDate } from '@shared/utils/format/date';
 import type { BodyMetric } from '../../api/progress.api';
 
 interface BodyMetricTableProps {
-  metrics: BodyMetric[];
+  metrics: readonly BodyMetric[];
   deletingId: string | undefined;
   onEdit: (id: string) => void;
   onDelete: (id: string) => void;

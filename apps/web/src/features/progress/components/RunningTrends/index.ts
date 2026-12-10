@@ -1,0 +1,1 @@
+export { RunningTrends } from './RunningTrends';

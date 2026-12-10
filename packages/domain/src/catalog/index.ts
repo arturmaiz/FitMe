@@ -9,6 +9,7 @@ export {
   LOAD_LEVELS,
   MEASURES,
   MOVEMENT_PATTERNS,
+  isMuscle,
   MUSCLES,
   STRESS_TAGS,
   type LoadLevel,

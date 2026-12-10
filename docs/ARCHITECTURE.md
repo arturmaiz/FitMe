@@ -112,6 +112,7 @@ WorkoutSession/
 src/
 ├─ catalog/        exercises per activity · stressTags (tags, muscles, patterns) · catalog helpers
 ├─ safety/         contraindications · evaluateExercise · filterAllowedExercises · substitutions
+├─ progress/       estimated 1RM · milestone badge catalog
 ├─ progression/    overload · deload
 ├─ planner/        fallbackPlanner · templates/ · validatePlan
 ├─ schemas/        zod: profile · plan · logs
@@ -178,6 +179,21 @@ rebuild.
   client-generated id. `<WorkoutSync>` (mounted lazily in the app shell) drains it on load and
   whenever the connection returns. `save_workout_log` upserts on that id, so a retry never
   duplicates a workout.
+
+**Progress** (`features/progress`, route `/progress`):
+
+- Aggregations run in Postgres RPCs, scoped to `auth.uid()` and bucketed in the profile timezone
+  (weeks run Monday to Sunday): `progress_summary` and `progress_daily` are free;
+  `progress_strength`, `progress_prs`, `progress_runs` and `progress_muscles` are the
+  `advanced_analytics` feature and raise `42501` for Free users (`private.require_premium()`).
+  The 1RM formula is Epley for 1–12 reps, the same as `estimateOneRepMax` in the domain.
+- One range filter scopes every chart below it. Saving a workout invalidates the `['progress']`
+  query prefix.
+- **Milestones** are awarded by the server: a statement-level trigger on `workout_logs` runs
+  `private.award_milestones`, which is idempotent and never takes a badge back. Clients may only
+  set `seen_at`, which makes the badge reveal play once. The thresholds live in
+  `packages/domain/src/progress/milestones.ts` and are mirrored in that SQL function.
+- Helper functions that clients must not call through the Data API live in the `private` schema.
 
 ## Backend (`supabase`)
 

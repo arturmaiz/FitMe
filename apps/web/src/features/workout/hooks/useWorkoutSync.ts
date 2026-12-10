@@ -22,7 +22,11 @@ export const useWorkoutSync = (): void => {
   const flush = useCallback(async () => {
     if (!userId) return;
     const saved = await flushOutbox(userId);
-    if (saved > 0) await queryClient.invalidateQueries({ queryKey: queryKeys.workouts });
+    if (saved === 0) return;
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: queryKeys.workouts }),
+      queryClient.invalidateQueries({ queryKey: queryKeys.progress }),
+    ]);
   }, [queryClient, userId]);
 
   useEffect(() => {

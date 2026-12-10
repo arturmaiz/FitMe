@@ -1,0 +1,1 @@
+export { MuscleFigure } from './MuscleFigure';

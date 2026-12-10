@@ -5,7 +5,7 @@ import { useInvalidatingMutation } from '@shared/api/useInvalidatingMutation';
 
 import { deleteWorkout, fetchWorkout, fetchWorkouts, saveWorkout } from './workout.api';
 
-const KEYS = [queryKeys.workouts];
+const KEYS = [queryKeys.workouts, queryKeys.progress];
 
 export const useWorkouts = () => useQuery({ queryKey: queryKeys.workouts, queryFn: fetchWorkouts });
 
