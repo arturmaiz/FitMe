@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './fonts.css';
 @import './theme.css';
 
 /* `motion-reduce:` utilities follow the in-app toggle as well as the OS setting. */
@@ -17,6 +18,9 @@
     background-color: var(--color-surface-0);
     color: var(--color-content-primary);
     font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
     text-size-adjust: 100%;
@@ -29,6 +33,14 @@
   body {
     min-height: 100dvh;
     overscroll-behavior-y: none;
+  }
+
+  /* Every heading gets the title style by default; pages opt into type-display for the hero. */
+  h1,
+  h2,
+  h3 {
+    font-stretch: 88%;
+    font-weight: 700;
   }
 
   /* Visible, animated focus ring on every keyboard-focusable element. */
@@ -46,6 +58,29 @@
 /* Stats and timers use tabular numerals so digits don't jitter while they change. */
 @utility tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* Headlines: Archivo condensed and heavy, set tight. Sentence case, never all caps. */
+@utility type-display {
+  font-stretch: 72%;
+  font-weight: 800;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+/* Section and card titles: a little condensed so they sit between display and body. */
+@utility type-title {
+  font-stretch: 88%;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+/* Numbers that matter (sets, minutes, counts): condensed, semibold and tabular. */
+@utility type-figure {
+  font-stretch: 78%;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
 }
 
 /* Glass surface for floating chrome (tab bar, sheets, toasts). */

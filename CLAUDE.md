@@ -33,6 +33,8 @@ There are no test suites by design. Do not add test tooling.
 - Named exports only (default exports only for route pages and config files). One component per
   file, colocated, with folder `index.ts`. About 250 lines max per file.
 - All UI strings go through `t()` (`@shared/i18n/t`). No `dangerouslySetInnerHTML`.
+- UI work follows the `frontend-design` skill (`.claude/skills/frontend-design`) and the identity in
+  `docs/DESIGN.md`: tokens and `type-*` utilities, no all-caps labels, one care tape per screen.
 - Animate only `transform`/`opacity`, use motion tokens from `design/motion`, and respect reduced motion.
 - 3D demos are keyframe data (`modules/exercise-player/animations/*.anim.ts`, registered in
   `registry.ts`); author them in the dev-only `/dev/pose-editor`. three.js loads only lazily.

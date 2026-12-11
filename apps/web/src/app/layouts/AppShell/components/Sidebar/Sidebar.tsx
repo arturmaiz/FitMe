@@ -20,7 +20,7 @@ export const Sidebar = () => {
   return (
     <aside className="border-border sticky top-0 hidden h-dvh flex-col gap-6 border-r p-4 md:flex">
       <div className="flex items-center justify-between px-2">
-        <p className="flex items-center gap-2.5 text-xl font-semibold tracking-tight">
+        <p className="type-display flex items-center gap-2.5 text-2xl">
           <LogoMark size={32} />
           {t('app.name')}
         </p>

@@ -35,7 +35,7 @@ export const ExerciseStep = ({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <p className="text-content-muted text-xs font-medium tracking-wide uppercase">
+        <p className="text-content-secondary type-title text-sm">
           {t(`plan.section.${item.section}`)}
         </p>
         <h2 className="text-2xl font-semibold tracking-tight">{name}</h2>

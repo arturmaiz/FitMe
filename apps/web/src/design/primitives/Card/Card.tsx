@@ -8,8 +8,9 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * Surface for grouped content. Interactive cards lift on hover and show a soft spotlight that
- * follows the cursor; the spotlight moves with `transform` only.
+ * Surface for grouped content: flat, with a hairline border and no shadow, so elevation stays
+ * meaningful for things that really float (sheets, dialogs, toasts). Interactive cards lift on
+ * hover and show a soft spotlight that follows the cursor; the spotlight moves with `transform`.
  */
 export const Card = ({ isInteractive = false, className, children, ...props }: CardProps) => {
   const spotlightRef = useRef<HTMLSpanElement>(null);
@@ -24,9 +25,9 @@ export const Card = ({ isInteractive = false, className, children, ...props }: C
   return (
     <div
       className={cn(
-        'border-border bg-surface-1 shadow-1 relative overflow-hidden rounded-2xl border p-4 sm:p-5',
+        'border-border bg-surface-1 relative overflow-hidden rounded-2xl border p-4 sm:p-5',
         isInteractive &&
-          'group hover:shadow-2 transition-[translate,box-shadow] duration-(--duration-base) ease-(--ease-standard) hover:-translate-y-0.5 motion-reduce:hover:translate-y-0',
+          'group hover:border-border-strong hover:shadow-2 transition-[translate,box-shadow,border-color] duration-(--duration-base) ease-(--ease-standard) hover:-translate-y-0.5 motion-reduce:hover:translate-y-0',
         className,
       )}
       onPointerMove={isInteractive ? onPointerMove : undefined}

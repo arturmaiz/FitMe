@@ -34,7 +34,7 @@ export const AppShell = () => {
       <Sidebar />
 
       <header className="glass border-border sticky top-0 z-(--z-sticky) flex items-center justify-between border-b px-4 pt-[env(safe-area-inset-top)] md:hidden">
-        <p className="flex min-h-14 items-center gap-2 text-lg font-semibold tracking-tight">
+        <p className="type-display flex min-h-14 items-center gap-2 text-xl">
           <LogoMark size={28} />
           {t('app.name')}
         </p>
