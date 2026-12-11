@@ -29,7 +29,7 @@ interface BodyMapProps {
  */
 export const BodyMap = ({ conditions, onSelect }: BodyMapProps) => (
   <div className="flex flex-col items-center gap-2">
-    <div className="text-content-muted flex w-65 justify-between text-xs font-medium tracking-wide uppercase">
+    <div className="text-content-muted flex w-65 justify-between text-sm font-medium">
       <span>{t('bodyMap.yourRight')}</span>
       <span>{t('bodyMap.yourLeft')}</span>
     </div>

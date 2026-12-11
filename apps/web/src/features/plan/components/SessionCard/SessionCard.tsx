@@ -94,7 +94,7 @@ export const SessionCard = ({
               if (items.length === 0) return null;
               return (
                 <section key={section}>
-                  <h4 className="text-content-muted text-xs font-medium tracking-wide uppercase">
+                  <h4 className="text-content-secondary type-title text-sm">
                     {t(`plan.section.${section}`)}
                   </h4>
                   <ul className="divide-border divide-y">

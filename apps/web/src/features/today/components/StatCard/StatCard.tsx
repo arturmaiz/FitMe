@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 
-import { Card } from '@design/primitives/Card';
+import { Icon } from '@design/icons/Icon';
 
 interface StatCardProps {
   label: string;
@@ -9,15 +9,24 @@ interface StatCardProps {
   to: string;
 }
 
+/**
+ * One line of the Today logbook: a ruled entry rather than a card, so the numbers read as a
+ * record of the week. The whole entry is the link.
+ */
 export const StatCard = ({ label, value, detail, to }: StatCardProps) => (
   <Link
     to={to}
-    className="block rounded-2xl focus-visible:outline-2 focus-visible:outline-[var(--color-accent)]"
+    className="group border-border hover:border-accent flex h-full flex-col gap-1 border-t-2 pt-3 pb-4 transition-colors"
   >
-    <Card className="h-full transition-colors hover:bg-[var(--color-surface-2)]">
-      <p className="text-xs tracking-wide text-[var(--color-content-muted)] uppercase">{label}</p>
-      <p className="mt-1 text-xl font-semibold tabular-nums">{value}</p>
-      {detail && <p className="mt-1 text-sm text-[var(--color-content-secondary)]">{detail}</p>}
-    </Card>
+    <span className="text-content-secondary flex items-center justify-between text-sm">
+      {label}
+      <Icon
+        name="chevronRight"
+        size={16}
+        className="text-content-muted group-hover:text-accent transition-colors"
+      />
+    </span>
+    <span className="type-figure text-2xl">{value}</span>
+    {detail && <span className="text-content-muted text-sm">{detail}</span>}
   </Link>
 );

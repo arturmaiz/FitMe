@@ -26,7 +26,8 @@ interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'children'> {
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
     'bg-accent text-on-accent shadow-1 hover:bg-accent-strong hover:shadow-glow transition-[background-color,box-shadow]',
-  secondary: 'bg-surface-2 text-content-primary hover:bg-surface-3 transition-colors',
+  secondary:
+    'border-border-strong text-content-primary hover:bg-surface-2 border transition-colors',
   ghost: 'text-content-secondary hover:bg-surface-2 hover:text-content-primary transition-colors',
   danger: 'bg-danger text-on-danger hover:brightness-110',
 };
@@ -69,7 +70,7 @@ export const Button = ({
       onPointerMove={magnetic.onPointerMove}
       onPointerLeave={magnetic.onPointerLeave}
       className={cn(
-        'relative inline-flex items-center justify-center gap-2 font-medium select-none',
+        'relative inline-flex items-center justify-center gap-2 font-semibold select-none',
         isLoading ? 'cursor-wait' : 'disabled:cursor-not-allowed disabled:opacity-50',
         SIZE_CLASSES[size],
         VARIANT_CLASSES[variant],

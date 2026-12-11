@@ -59,6 +59,7 @@ export type ColorToken =
   | 'content-secondary'
   | 'content-muted'
   | 'accent'
+  | 'care'
   | 'success'
   | 'warning'
   | 'danger'

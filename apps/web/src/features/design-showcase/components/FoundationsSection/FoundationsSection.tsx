@@ -1,4 +1,5 @@
 import { Card } from '@design/primitives/Card';
+import { CareTape } from '@design/primitives/CareTape';
 import { ACTIVITY_HUES, activityColor, type ActivityHue } from '@design/tokens';
 import { t } from '@shared/i18n/t';
 
@@ -15,17 +16,19 @@ const ROLES = [
   'content-secondary',
   'content-muted',
   'accent',
+  'care',
   'success',
   'warning',
   'danger',
 ] as const;
 
+// Display and 3xl use the condensed headline style; the rest are body and title sizes.
 const TYPE_SCALE = [
-  ['text-display', 'display'],
-  ['text-3xl', '3xl'],
-  ['text-2xl', '2xl'],
-  ['text-xl', 'xl'],
-  ['text-lg', 'lg'],
+  ['type-display text-display', 'display'],
+  ['type-display text-3xl', '3xl'],
+  ['type-title text-2xl', '2xl'],
+  ['type-title text-xl', 'xl'],
+  ['font-semibold text-lg', 'lg'],
   ['text-base', 'base'],
   ['text-sm', 'sm'],
   ['text-xs', 'xs'],
@@ -50,12 +53,12 @@ export const FoundationsSection = () => (
       </div>
       <div className="flex flex-col gap-2">
         {TYPE_SCALE.map(([className, name]) => (
-          <p key={name} className={`${className} truncate font-semibold tracking-tight`}>
+          <p key={name} className={`${className} truncate`}>
             <span className="text-content-muted mr-3 font-mono text-xs font-normal">{name}</span>
             {t('showcase.foundations.sample')}
           </p>
         ))}
-        <p className="tabular text-2xl font-semibold">1 234 567 890</p>
+        <p className="type-figure text-2xl">3 × 10 · 72.4 kg · 45 min</p>
       </div>
       <div className="grid grid-cols-3 gap-3">
         {(['shadow-1', 'shadow-2', 'shadow-3'] as const).map((shadow) => (
@@ -67,8 +70,9 @@ export const FoundationsSection = () => (
           </div>
         ))}
       </div>
-      <div className="grain from-accent/45 via-activity-running/25 to-activity-yoga/35 flex h-28 items-end rounded-2xl bg-linear-to-br p-4">
-        <p className="font-semibold">{t('showcase.foundations.hero')}</p>
+      <div className="flex flex-col items-start gap-2">
+        <CareTape label={t('showcase.foundations.tape')} />
+        <p className="text-content-secondary text-sm">{t('showcase.foundations.tapeHint')}</p>
       </div>
     </Card>
   </ShowcaseSection>

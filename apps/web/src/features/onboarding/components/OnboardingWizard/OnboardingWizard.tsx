@@ -96,7 +96,7 @@ export const OnboardingWizard = ({ profile }: OnboardingWizardProps) => {
     <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-[env(safe-area-inset-top)] sm:px-6">
       <header className="flex flex-col gap-4 py-4">
         <div className="flex items-center justify-between gap-3">
-          <p className="flex items-center gap-2 text-lg font-semibold tracking-tight">
+          <p className="type-display flex items-center gap-2 text-xl">
             <LogoMark size={28} />
             {t('app.name')}
           </p>
