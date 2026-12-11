@@ -4,7 +4,6 @@
   "installCommand": "npm ci --include=dev",
   "buildCommand": "npm run build:prod",
   "outputDirectory": "apps/web/dist",
-  "cleanUrls": true,
   "rewrites": [
     {
       "source": "/(.*)",
