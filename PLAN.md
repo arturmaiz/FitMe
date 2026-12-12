@@ -92,7 +92,7 @@ apps/web/
    ├─ features/               FEATURE LAYER: one folder per business capability
    │  ├─ auth/ onboarding/ today/ plan/ workout/ progress/
    │  ├─ design-showcase/     the dev-only /design route (a feature so it can use t())
-   │  ├─ library/ billing/ notifications/ settings/ coach/
+   │  ├─ library/ billing/ notifications/ settings/ coach/ nutrition/
    │  └─ <feature>/           same internal shape everywhere (only the folders it needs):
    │     ├─ pages/            route-level components
    │     ├─ components/       feature UI
@@ -234,6 +234,8 @@ Postgres with RLS on every table, deny by default. Every table has `created_at` 
 | `coach_threads`, `coach_messages` | coach conversations (user, coach, check-in and outreach messages) |
 | `coach_proposals` | plan changes the coach proposed: the change as JSON, reason, status (pending, approved, rejected, expired) |
 | `coach_notes` | the coach's short memory of each trainee, which the trainee can view and clear |
+| `foods`, `user_foods`, `meals` | public food catalog (nutrients per 100 g), custom foods and recipes, saved meals |
+| `food_logs`, `nutrition_targets`, `water_logs` | logged food in grams per meal slot, calorie and macro targets, water |
 
 ---
 
@@ -311,6 +313,20 @@ A personal coach that follows each trainee, helps them progress, and reaches out
 - **Safety:** the coach uses only the exercises the safety engine allows. It never diagnoses. For red flags (sharp pain, swelling, numbness, chest pain, dizziness) it tells the trainee to stop and see a professional. User text is treated as untrusted data, and every tool call is validated on the server.
 - **Memory:** a short `coach_notes` summary per user (preferences, what worked, what to avoid) that the coach updates after conversations, so it remembers the trainee across sessions. The trainee can view and clear it.
 - **Tables:** `coach_threads`, `coach_messages`, `coach_proposals` (status pending, approved, rejected or expired), `coach_notes`. RLS is owner-only. Usage is logged in `ai_requests` for rate limits and the quota.
+- **Nutrition context:** when the trainee tracks nutrition (flow 8), the snapshot includes daily intake vs targets and protein consistency, so the coach can connect training and eating (for example, a stalled lift during a long calorie deficit).
+
+### 8. Nutrition tracking (opt-in)
+For trainees who weigh their food and want to stay on track. It is off until the trainee turns it on, so people who don't want it never see calorie numbers.
+
+- **Logging, fast:** a Nutrition tab with today's meals (breakfast, lunch, dinner, snacks). Add a food by search, a barcode scan, recents and favorites, or a saved meal ("my usual breakfast"). Amounts are in grams by default (or ml, or servings), with a number pad built for quick entry from a kitchen scale. Copy yesterday's meal in one tap.
+- **Food data:** a `foods` catalog seeded from open data (USDA FoodData Central, Open Food Facts for barcodes), plus custom foods and recipes the trainee creates. Nutrients per 100 g: energy, protein, carbs, fat, and optionally fiber, sugar and sodium. Lookups for barcodes go through an Edge Function that caches results.
+- **Targets:** calories and macros are computed in `packages/domain/nutrition` from the profile (weight, height, age, sex, activity) and the goal (muscle gain, fat loss, endurance, maintenance), with protein set per kg of body weight. The trainee can override every target. Training days can get more carbs than rest days.
+- **Views:** a daily ring for calories and bars for protein, carbs and fat that fill as you log; a weekly view with averages and adherence; body-weight trend next to average intake on the Progress page.
+- **Water:** an optional quick-tap water counter.
+- **Plan and coach integration:** intake and body-weight trends feed the coach and the block renewal. For example, a long deficit can trigger a recovery-focused week, and consistent high protein with a surplus can support a higher volume block.
+- **Healthy guardrails:** targets never go below safe minimums (no crash-diet targets, and a floor relative to estimated expenditure). Weight-loss pace is capped at a safe weekly rate. The tone is neutral, with no "good" or "bad" foods. Numbers can be hidden, keeping only habits and protein. The feature is not offered as part of conservative mode's red-flag flow, and the disclaimer notes that it is not medical or dietetic advice.
+- **Offline:** entries use the same offline queue and client-generated IDs as workouts.
+- **Tables:** `foods` (public catalog, read-only), `user_foods` (custom foods and recipes), `meals` (saved meals), `food_logs` (date, meal slot, food, grams, computed nutrients), `nutrition_targets`, `water_logs`. RLS is owner-only except the public catalog.
 
 ---
 
@@ -323,6 +339,7 @@ A personal coach that follows each trainee, helps them progress, and reaches out
 | Basic progress (streak, calendar, minutes) | Advanced analytics (1RM trends, muscle heatmap, pace, PRs), data export |
 | Reminders and nudges | Unlimited injury-aware swaps, multiple goals |
 | AI coach taste: 5 chat messages a week, the weekly check-in summary (without plan changes) | Full AI coach: unlimited chat (fair-use cap), weekly check-ins, proactive outreach, plan changes with approval |
+| Nutrition: food logging (search, recents, grams), daily calorie and macro targets | Nutrition: barcode scanning, saved meals and recipes, training-day targets, weekly trends, nutrition in the coach and plan |
 
 Injury safety is never a paid feature: every tier gets the full safety filter. The tier matrix lives in `packages/domain/entitlements` and is enforced in the Edge Functions and in RLS on premium catalog rows. Downgrades keep the user's data and history; only premium features lock.
 
@@ -426,8 +443,9 @@ Each phase is committed and pushed to `claude/nifty-keller-gusk62`, and each end
 7. **Progress page.** Aggregation views, every chart, milestones and badges.
 8. **Automation and notifications.** `adapt-plans` and `send-notifications` crons, Web Push (VAPID), service worker, notification settings, iOS install guidance.
 9. **AI coach.** Coach tables and RLS, the context-snapshot builder, `coach-chat` (streaming, tool calls for plan proposals), the proposal approval flow with server-side safety re-validation, the weekly check-in after `adapt-plans`, proactive triggers in the notifications run, coach memory, the Coach tab UI, and the `ai_coach` / `coach_plan_changes` features in the tier matrix (Free gets a weekly message allowance).
-10. **Billing.** Stripe Checkout, Portal and webhook, entitlements, the paywall and feature gating across the app.
-11. **Hardening and launch.** Security headers, data export and account deletion, privacy policy and disclaimer pages, a `/security-review` pass, the remaining animations, and the Cloudflare Pages deploy workflow.
+10. **Nutrition tracking.** Food catalog and seed, the barcode lookup function, food logs with offline sync, the `nutrition` domain module (targets and guardrails), the Nutrition tab with fast gram entry, saved meals, weekly views, and nutrition context for the coach and block renewal.
+11. **Billing.** Stripe Checkout, Portal and webhook, entitlements, the paywall and feature gating across the app.
+12. **Hardening and launch.** Security headers, data export and account deletion, privacy policy and disclaimer pages, a `/security-review` pass, the remaining animations, and the Cloudflare Pages deploy workflow.
 
 ---
 
