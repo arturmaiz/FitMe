@@ -17,6 +17,7 @@
     "db:push": "npx supabase db push",
     "db:types": "bash scripts/gen-db-types.sh",
     "db:catalog": "node scripts/seed-catalog.ts",
+    "push:keys": "node scripts/generate-vapid-keys.ts",
     "lint": "eslint . --max-warnings=0",
     "lint:fix": "eslint . --fix",
     "typecheck": "npm run typecheck --workspaces --if-present && tsc -p scripts",
