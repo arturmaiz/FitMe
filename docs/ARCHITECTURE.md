@@ -219,6 +219,28 @@ rebuild.
   `packages/domain/src/progress/milestones.ts` and are mirrored in that SQL function.
 - Helper functions that clients must not call through the Data API live in the `private` schema.
 
+**Notifications** (`features/notifications`, `supabase/functions/send-notifications`, `public/sw.js`):
+
+- A device turns push on only from a tap on Profile (never a prompt on load). The browser
+  subscription goes to `register_push_subscription`, which gives the endpoint to whoever registered
+  it last; signing out unsubscribes the browser and deletes its row. iPhone and iPad Safari get a
+  Home Screen guide instead, because push works only in the installed app there.
+- `notification_prefs` holds the per-kind switches and quiet hours (no row means the defaults).
+  Changes save one by one, optimistically.
+- Hourly, `notification_facts()` (service role only) returns each subscribed user's local-time
+  facts, and `chooseNotification` in `packages/domain/src/notifications` picks at most one message:
+  a renewed block, a new badge, the Sunday-evening recap, or an inactivity nudge at 3, 7 and 14
+  days. The rules: none in quiet hours, at most 2 a day, and nudges only in the 18:00–21:00 window
+  when nothing else went out that day.
+- The function claims the message's dedupe key in `notification_log` before sending, so a
+  repeated run never sends it twice, then sends to every device and deletes devices the push
+  service reports gone (404/410).
+- `_shared/push/webPush.ts` implements `aes128gcm` encryption (RFC 8291) and VAPID (RFC 8292) on
+  WebCrypto with no dependency. The copy lives in `send-notifications/templates.ts` and only links
+  to in-app paths; the service worker refuses any other origin.
+- `/sw.js` is plain JavaScript outside the bundle: a network-first app shell (cached for offline),
+  cache-first hashed assets, push display, and focusing or opening the app on a tap.
+
 ## Backend (`supabase`)
 
 ```

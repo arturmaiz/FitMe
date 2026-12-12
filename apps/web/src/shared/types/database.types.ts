@@ -747,6 +747,105 @@ export type Database = {
         }
         Relationships: []
       }
+      push_subscriptions: {
+        Row: {
+          id: string
+          user_id: string
+          endpoint: string
+          p256dh: string
+          auth: string
+          user_agent: string | null
+          last_sent_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          endpoint: string
+          p256dh: string
+          auth: string
+          user_agent?: string | null
+          last_sent_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          endpoint?: string
+          p256dh?: string
+          auth?: string
+          user_agent?: string | null
+          last_sent_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      notification_prefs: {
+        Row: {
+          user_id: string
+          inactivity: boolean
+          weekly_recap: boolean
+          milestone: boolean
+          plan_ready: boolean
+          quiet_start: number
+          quiet_end: number
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          user_id?: string
+          inactivity?: boolean
+          weekly_recap?: boolean
+          milestone?: boolean
+          plan_ready?: boolean
+          quiet_start?: number
+          quiet_end?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          user_id?: string
+          inactivity?: boolean
+          weekly_recap?: boolean
+          milestone?: boolean
+          plan_ready?: boolean
+          quiet_start?: number
+          quiet_end?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      notification_log: {
+        Row: {
+          id: string
+          user_id: string
+          kind: string
+          dedupe_key: string
+          delivered: number
+          sent_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          kind: string
+          dedupe_key: string
+          delivered?: number
+          sent_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          kind?: string
+          dedupe_key?: string
+          delivered?: number
+          sent_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: { [_ in never]: never }
     Functions: {
@@ -840,6 +939,10 @@ export type Database = {
           sessions_this_month: number
           minutes_this_month: number
         }[]
+      }
+      register_push_subscription: {
+        Args: { p_endpoint: string; p_p256dh: string; p_auth: string; p_user_agent?: string | null }
+        Returns: string
       }
       record_plan_adapt_failure: {
         Args: { p_plan: string }
