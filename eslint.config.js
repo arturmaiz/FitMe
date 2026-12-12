@@ -281,6 +281,8 @@ export default tseslint.config(
     ignores: [
       'supabase/functions/_shared/db/adminClient.ts',
       'supabase/functions/{adapt-plans,send-notifications,stripe-webhook,delete-account}/**',
+      // Writes only the shared barcode cache, through an RPC users cannot call.
+      'supabase/functions/food-barcode/handler.ts',
     ],
     rules: {
       'no-restricted-imports': [

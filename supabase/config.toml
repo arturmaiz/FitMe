@@ -53,6 +53,9 @@ deno_version = 2
 [functions.generate-plan]
 verify_jwt = true
 
+[functions.food-barcode]
+verify_jwt = true
+
 # Called by pg_cron, not users: the function checks the x-cron-secret header instead.
 [functions.adapt-plans]
 verify_jwt = false
