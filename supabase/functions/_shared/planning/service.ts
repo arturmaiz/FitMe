@@ -45,8 +45,14 @@ export interface PlanServiceDeps {
 
 export class PlanJobError extends Error {}
 
-/** Loads what the planner needs. Missing pieces fail the job with a code the client can show. */
-const loadInput = async ({ repository, now }: PlanServiceDeps) => {
+/**
+ * Loads what the planner needs. Missing pieces fail the job with a code the client can show. The
+ * coach uses it too, to re-check plan changes against the same allowlist.
+ */
+export const loadPlannerInput = async ({
+  repository,
+  now,
+}: Pick<PlanServiceDeps, 'repository' | 'now'>) => {
   const painSince = new Date(now().getTime() - PAIN_LOOKBACK_DAYS * DAY_MS);
   const [profile, conditions, goal, tier, planCount, painfulSets] = await Promise.all([
     repository.getProfile(),
@@ -122,7 +128,7 @@ export const createPlanService = (deps: PlanServiceDeps) => ({
     const { repository } = deps;
     try {
       await repository.setStage(jobId, 'analyzing');
-      const { input, notes } = await loadInput(deps);
+      const { input, notes } = await loadPlannerInput(deps);
 
       await repository.setStage(jobId, 'protecting');
       const allowlist = buildAllowlist(input);

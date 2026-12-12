@@ -6,16 +6,18 @@ import { LogoMark } from '@design/icons/LogoMark';
 import { SPRING } from '@design/motion';
 import { Button } from '@design/primitives/Button';
 import { useSession, useSignOut } from '@features/auth';
+import { useOptIns } from '@shared/api/optIns';
 import { t } from '@shared/i18n/t';
 import { cn } from '@shared/utils/cn';
 
-import { NAV_ITEMS } from '../../navItems';
+import { visibleNavItems } from '../../navItems';
 import { ThemeToggle } from '../ThemeToggle';
 
 /** Desktop navigation with the same sliding active pill as the mobile tab bar. */
 export const Sidebar = () => {
   const { session } = useSession();
   const signOut = useSignOut();
+  const optIns = useOptIns();
 
   return (
     <aside className="border-border sticky top-0 hidden h-dvh flex-col gap-6 border-r p-4 md:flex">
@@ -28,7 +30,7 @@ export const Sidebar = () => {
       </div>
       <nav aria-label={t('nav.label')}>
         <ul className="flex flex-col gap-1">
-          {NAV_ITEMS.map((item) => (
+          {visibleNavItems(optIns.data?.nutrition === true).map((item) => (
             <li key={item.to}>
               <NavLink
                 to={item.to}

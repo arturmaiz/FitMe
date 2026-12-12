@@ -747,6 +747,529 @@ export type Database = {
         }
         Relationships: []
       }
+      foods: {
+        Row: {
+          id: string
+          name: string
+          brand: string | null
+          category: string | null
+          source: string
+          barcode: string | null
+          unit: string
+          kcal: number
+          protein_g: number
+          carbs_g: number
+          fat_g: number
+          fiber_g: number | null
+          sugar_g: number | null
+          sodium_mg: number | null
+          serving_g: number | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id: string
+          name: string
+          brand?: string | null
+          category?: string | null
+          source?: string
+          barcode?: string | null
+          unit?: string
+          kcal: number
+          protein_g: number
+          carbs_g: number
+          fat_g: number
+          fiber_g?: number | null
+          sugar_g?: number | null
+          sodium_mg?: number | null
+          serving_g?: number | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          name?: string
+          brand?: string | null
+          category?: string | null
+          source?: string
+          barcode?: string | null
+          unit?: string
+          kcal?: number
+          protein_g?: number
+          carbs_g?: number
+          fat_g?: number
+          fiber_g?: number | null
+          sugar_g?: number | null
+          sodium_mg?: number | null
+          serving_g?: number | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      barcode_lookups: {
+        Row: {
+          id: string
+          user_id: string
+          barcode: string
+          is_found: boolean
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          user_id?: string
+          barcode: string
+          is_found: boolean
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          barcode?: string
+          is_found?: boolean
+          created_at?: string
+        }
+        Relationships: []
+      }
+      nutrition_settings: {
+        Row: {
+          user_id: string
+          is_enabled: boolean
+          hide_numbers: boolean
+          direction: string | null
+          pace_kg_per_week: number | null
+          kcal_override: number | null
+          protein_override_g: number | null
+          carbs_override_g: number | null
+          fat_override_g: number | null
+          training_day_carbs: boolean
+          water_goal_ml: number | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          user_id?: string
+          is_enabled?: boolean
+          hide_numbers?: boolean
+          direction?: string | null
+          pace_kg_per_week?: number | null
+          kcal_override?: number | null
+          protein_override_g?: number | null
+          carbs_override_g?: number | null
+          fat_override_g?: number | null
+          training_day_carbs?: boolean
+          water_goal_ml?: number | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          user_id?: string
+          is_enabled?: boolean
+          hide_numbers?: boolean
+          direction?: string | null
+          pace_kg_per_week?: number | null
+          kcal_override?: number | null
+          protein_override_g?: number | null
+          carbs_override_g?: number | null
+          fat_override_g?: number | null
+          training_day_carbs?: boolean
+          water_goal_ml?: number | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_foods: {
+        Row: {
+          id: string
+          user_id: string
+          name: string
+          brand: string | null
+          unit: string
+          kcal: number
+          protein_g: number
+          carbs_g: number
+          fat_g: number
+          fiber_g: number | null
+          sugar_g: number | null
+          sodium_mg: number | null
+          serving_g: number | null
+          is_recipe: boolean
+          recipe: Json | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id?: string
+          name: string
+          brand?: string | null
+          unit?: string
+          kcal: number
+          protein_g?: number
+          carbs_g?: number
+          fat_g?: number
+          fiber_g?: number | null
+          sugar_g?: number | null
+          sodium_mg?: number | null
+          serving_g?: number | null
+          is_recipe?: boolean
+          recipe?: Json | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          name?: string
+          brand?: string | null
+          unit?: string
+          kcal?: number
+          protein_g?: number
+          carbs_g?: number
+          fat_g?: number
+          fiber_g?: number | null
+          sugar_g?: number | null
+          sodium_mg?: number | null
+          serving_g?: number | null
+          is_recipe?: boolean
+          recipe?: Json | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      meals: {
+        Row: {
+          id: string
+          user_id: string
+          name: string
+          items: Json
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id?: string
+          name: string
+          items: Json
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          name?: string
+          items?: Json
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      food_logs: {
+        Row: {
+          id: string
+          user_id: string
+          logged_on: string
+          meal_slot: string
+          food_id: string | null
+          user_food_id: string | null
+          food_name: string
+          unit: string
+          grams: number
+          kcal: number
+          protein_g: number
+          carbs_g: number
+          fat_g: number
+          fiber_g: number | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id?: string
+          logged_on: string
+          meal_slot: string
+          food_id?: string | null
+          user_food_id?: string | null
+          food_name?: string
+          unit?: string
+          grams: number
+          kcal?: number
+          protein_g?: number
+          carbs_g?: number
+          fat_g?: number
+          fiber_g?: number | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          logged_on?: string
+          meal_slot?: string
+          food_id?: string | null
+          user_food_id?: string | null
+          food_name?: string
+          unit?: string
+          grams?: number
+          kcal?: number
+          protein_g?: number
+          carbs_g?: number
+          fat_g?: number
+          fiber_g?: number | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "food_logs_food_id_fkey"
+            columns: ["food_id"]
+            isOneToOne: false
+            referencedRelation: "foods"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "food_logs_user_food_id_user_id_fkey"
+            columns: ["user_food_id",  "user_id"]
+            isOneToOne: false
+            referencedRelation: "user_foods"
+            referencedColumns: ["id",  "user_id"]
+          }
+        ]
+      }
+      food_favorites: {
+        Row: {
+          id: string
+          user_id: string
+          food_id: string | null
+          user_food_id: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          user_id?: string
+          food_id?: string | null
+          user_food_id?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          food_id?: string | null
+          user_food_id?: string | null
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "food_favorites_food_id_fkey"
+            columns: ["food_id"]
+            isOneToOne: false
+            referencedRelation: "foods"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "food_favorites_user_food_id_user_id_fkey"
+            columns: ["user_food_id",  "user_id"]
+            isOneToOne: false
+            referencedRelation: "user_foods"
+            referencedColumns: ["id",  "user_id"]
+          }
+        ]
+      }
+      water_logs: {
+        Row: {
+          user_id: string
+          logged_on: string
+          ml: number
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          user_id?: string
+          logged_on: string
+          ml?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          user_id?: string
+          logged_on?: string
+          ml?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      coach_threads: {
+        Row: {
+          id: string
+          user_id: string
+          kind: string
+          adaptation_id: string | null
+          last_message_at: string
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id?: string
+          kind: string
+          adaptation_id?: string | null
+          last_message_at?: string
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          kind?: string
+          adaptation_id?: string | null
+          last_message_at?: string
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coach_threads_adaptation_id_fkey"
+            columns: ["adaptation_id"]
+            isOneToOne: false
+            referencedRelation: "plan_adaptations"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      coach_messages: {
+        Row: {
+          id: string
+          thread_id: string
+          user_id: string
+          role: string
+          kind: string
+          content: string
+          trigger: string | null
+          trigger_key: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          thread_id: string
+          user_id?: string
+          role: string
+          kind?: string
+          content: string
+          trigger?: string | null
+          trigger_key?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          thread_id?: string
+          user_id?: string
+          role?: string
+          kind?: string
+          content?: string
+          trigger?: string | null
+          trigger_key?: string | null
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coach_messages_thread_id_user_id_fkey"
+            columns: ["thread_id",  "user_id"]
+            isOneToOne: false
+            referencedRelation: "coach_threads"
+            referencedColumns: ["id",  "user_id"]
+          }
+        ]
+      }
+      coach_proposals: {
+        Row: {
+          id: string
+          user_id: string
+          message_id: string
+          plan_id: string
+          kind: string
+          change: Json
+          diff: Json
+          reason: string
+          status: string
+          expires_at: string
+          decided_at: string | null
+          result_job_id: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id?: string
+          message_id: string
+          plan_id: string
+          kind: string
+          change: Json
+          diff?: Json
+          reason: string
+          status?: string
+          expires_at?: string
+          decided_at?: string | null
+          result_job_id?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          message_id?: string
+          plan_id?: string
+          kind?: string
+          change?: Json
+          diff?: Json
+          reason?: string
+          status?: string
+          expires_at?: string
+          decided_at?: string | null
+          result_job_id?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coach_proposals_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "coach_messages"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coach_proposals_plan_id_user_id_fkey"
+            columns: ["plan_id",  "user_id"]
+            isOneToOne: false
+            referencedRelation: "plans"
+            referencedColumns: ["id",  "user_id"]
+          }
+        ]
+      }
+      coach_notes: {
+        Row: {
+          user_id: string
+          notes: string
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          user_id?: string
+          notes?: string
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          user_id?: string
+          notes?: string
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: { [_ in never]: never }
     Functions: {
@@ -859,6 +1382,123 @@ export type Database = {
       }
       tier_of: {
         Args: { p_user: string }
+        Returns: string
+      }
+      cache_barcode_food: {
+        Args: {
+          p_barcode: string
+          p_name: string
+          p_brand: string | null
+          p_unit: string
+          p_kcal: number
+          p_protein_g: number
+          p_carbs_g: number
+          p_fat_g: number
+          p_fiber_g: number | null
+          p_sugar_g: number | null
+          p_sodium_mg: number | null
+          p_serving_g: number | null
+        }
+        Returns: string
+      }
+      copy_food_logs: {
+        Args: { p_from: string; p_to: string; p_slot?: string | null }
+        Returns: string[]
+      }
+      favorite_foods: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          kind: string
+          id: string
+          name: string
+          brand: string | null
+          unit: string
+          kcal: number
+          protein_g: number
+          carbs_g: number
+          fat_g: number
+          serving_g: number | null
+          is_recipe: boolean
+        }[]
+      }
+      nutrition_trends: {
+        Args: { p_days?: number }
+        Returns: {
+          day: string
+          kcal: number
+          protein_g: number
+          carbs_g: number
+          fat_g: number
+          entries: number
+          water_ml: number
+          weight_kg: number | null
+          trained: boolean
+        }[]
+      }
+      recent_foods: {
+        Args: { p_limit?: number }
+        Returns: {
+          kind: string
+          id: string
+          name: string
+          brand: string | null
+          unit: string
+          kcal: number
+          protein_g: number
+          carbs_g: number
+          fat_g: number
+          serving_g: number | null
+          is_recipe: boolean
+          last_grams: number
+          last_logged_at: string
+        }[]
+      }
+      search_foods: {
+        Args: { p_query: string; p_limit?: number }
+        Returns: {
+          kind: string
+          id: string
+          name: string
+          brand: string | null
+          unit: string
+          kcal: number
+          protein_g: number
+          carbs_g: number
+          fat_g: number
+          serving_g: number | null
+          is_recipe: boolean
+        }[]
+      }
+      apply_coach_proposal: {
+        Args: { p_proposal: string; p_items: Json; p_sessions: Json; p_job?: string | null }
+        Returns: string
+      }
+      coach_outreach_candidates: {
+        Args: { p_limit?: number }
+        Returns: {
+          user_id: string
+          plan_id: string
+          block_start: string
+          timezone: string
+          local_date: string
+        }[]
+      }
+      due_coach_checkins: {
+        Args: { p_limit?: number }
+        Returns: {
+          adaptation_id: string
+          user_id: string
+          plan_id: string
+          week_index: number
+          kind: string
+          progressed: number
+          eased: number
+          week_from: string
+          week_to: string
+        }[]
+      }
+      reject_coach_proposal: {
+        Args: { p_proposal: string; p_expire?: boolean }
         Returns: string
       }
     }

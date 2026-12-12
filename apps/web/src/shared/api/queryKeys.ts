@@ -18,4 +18,21 @@ export const queryKeys = {
   progressMuscles: (days: number) => ['progress', 'muscles', days] as const,
   progressPrs: ['progress', 'prs'] as const,
   milestones: ['progress', 'milestones'] as const,
+  /** Prefix of every nutrition query. */
+  coachMessages: ['coach', 'messages'] as const,
+  coachProposals: ['coach', 'proposals'] as const,
+  coachNotes: ['coach', 'notes'] as const,
+  coachUsage: ['coach', 'usage'] as const,
+  /** Which opt-in features are on (the navigation reads it). */
+  optIns: ['opt-ins'] as const,
+  nutrition: ['nutrition'] as const,
+  nutritionSettings: ['nutrition', 'settings'] as const,
+  foodLogs: (day: string) => ['nutrition', 'logs', day] as const,
+  water: (day: string) => ['nutrition', 'water', day] as const,
+  foodSearch: (query: string) => ['nutrition', 'search', query] as const,
+  recentFoods: ['nutrition', 'recent'] as const,
+  favoriteFoods: ['nutrition', 'favorites'] as const,
+  userFoods: ['nutrition', 'user-foods'] as const,
+  savedMeals: ['nutrition', 'meals'] as const,
+  nutritionTrends: (days: number) => ['nutrition', 'trends', days] as const,
 };
