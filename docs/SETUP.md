@@ -100,6 +100,34 @@ Until both Vault secrets exist, the job logs a warning and does nothing. Check r
 Integrations → Cron in the dashboard, and the function's logs for the `adapt_plans.done` summary.
 `SUPABASE_SERVICE_ROLE_KEY` is injected by Supabase; never set it anywhere else.
 
+## 7. Push notifications (`send-notifications` cron)
+
+Hayde sends Web Push (no third-party service). `pg_cron` calls `send-notifications` every hour at
+:07, and each subscribed user gets at most one message, chosen in their local time.
+
+1. Generate a VAPID key pair once per environment:
+
+   ```bash
+   npm run push:keys
+   ```
+
+2. Give both keys and a contact address to the function, and deploy it. It reuses the
+   `CRON_SECRET` and Vault secrets from step 6:
+
+   ```bash
+   npx supabase secrets set VAPID_PUBLIC_KEY=<public> VAPID_PRIVATE_KEY=<private> VAPID_SUBJECT=mailto:you@example.com
+   npx supabase functions deploy send-notifications
+   ```
+
+3. Put the **public** key in `VITE_VAPID_PUBLIC_KEY` (`apps/web/.env.local`, and in the hosting
+   provider's environment for production builds). The private key never goes anywhere else.
+
+Without the keys the cron answers `vapid_not_configured` and sends nothing, and the Profile screen
+shows notifications as not set up. Rotating the keys invalidates every device, so users have to
+turn notifications on again. The service worker (`/sw.js`) registers only in production builds; to
+try push locally, run `npm run build && npm run preview`. On iPhone and iPad, push works only after
+Hayde is added to the Home Screen; the Profile screen walks users through it.
+
 ## What the schema contains
 
 | Table               | Purpose                                                       |
