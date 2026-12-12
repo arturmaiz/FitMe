@@ -35,6 +35,8 @@ export default tseslint.config(
       '**/coverage/**',
       `${WEB}/shared/types/database.types.ts`,
       'supabase/.temp/**',
+      '.agents/**',
+      'skills-lock.json',
     ],
   },
 
