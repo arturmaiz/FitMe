@@ -6,13 +6,10 @@
  * Run with `npm run db:catalog`. Exercises are never deleted or renamed: plans and logs keep
  * referencing old IDs.
  */
-import { readdirSync, writeFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { writeFileSync } from 'node:fs';
 
 import { EXERCISES, type Exercise } from '../packages/domain/src/index.ts';
-
-const text = (value: string | null): string =>
-  value === null ? 'null' : `'${value.replaceAll("'", "''")}'`;
+import { nextMigrationPath, sqlText as text } from './migrationFile.ts';
 
 const textArray = (values: readonly string[]): string =>
   values.length === 0 ? "'{}'::text[]" : `array[${values.map(text).join(', ')}]::text[]`;
@@ -72,28 +69,6 @@ on conflict (id) do update set
 ${updates};
 `;
 
-const MIGRATIONS = new URL('../supabase/migrations/', import.meta.url);
-
-const toStamp = (date: Date): string => date.toISOString().replace(/[-:T]/g, '').slice(0, 14);
-
-const fromStamp = (stamp: string): Date =>
-  new Date(
-    `${stamp.slice(0, 4)}-${stamp.slice(4, 6)}-${stamp.slice(6, 8)}T${stamp.slice(8, 10)}:${stamp.slice(10, 12)}:${stamp.slice(12, 14)}Z`,
-  );
-
-/** Now, or one second after the newest migration, so the upsert always runs last. */
-const nextStamp = (): string => {
-  const latest = readdirSync(MIGRATIONS)
-    .map((name) => name.slice(0, 14))
-    .filter((prefix) => /^\d{14}$/.test(prefix))
-    .sort()
-    .at(-1);
-  const now = new Date();
-  if (!latest) return toStamp(now);
-  const afterLatest = new Date(fromStamp(latest).getTime() + 1000);
-  return toStamp(afterLatest > now ? afterLatest : now);
-};
-
-const target = fileURLToPath(new URL(`${nextStamp()}_upsert_exercise_catalog.sql`, MIGRATIONS));
+const target = nextMigrationPath('upsert_exercise_catalog');
 writeFileSync(target, sql);
 console.log(`Wrote ${String(EXERCISES.length)} exercises to ${target}`);

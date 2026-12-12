@@ -1,0 +1,66 @@
+export {
+  DEFAULT_WATER_GOAL_ML,
+  FOOD_CATEGORIES,
+  FOOD_SOURCES,
+  FOOD_UNITS,
+  isMealSlot,
+  MAX_ENTRY_GRAMS,
+  MEAL_SLOTS,
+  mealSlotForHour,
+  NUTRITION_DIRECTIONS,
+  WATER_STEP_ML,
+  type FoodCategory,
+  type FoodSource,
+  type FoodUnit,
+  type MealSlot,
+  type NutritionDirection,
+} from './constants.ts';
+export { dailyExpenditure, resolveBody, restingEnergy, type BodyProfile } from './energy.ts';
+export { FOODS, getFood, type Food } from './foods/index.ts';
+export {
+  kcalFromMacros,
+  recipePer100g,
+  scaleNutrients,
+  sumMacros,
+  ZERO_TOTALS,
+  type MacroTotals,
+  type Nutrients,
+  type RecipeIngredient,
+} from './nutrients.ts';
+export {
+  barcodeRequestSchema,
+  foodLogInputSchema,
+  mealItemSchema,
+  nutritionSettingsInputSchema,
+  recipeInputSchema,
+  savedMealInputSchema,
+  userFoodInputSchema,
+  type BarcodeRequest,
+  type FoodLogInput,
+  type MealItem,
+  type NutritionSettingsInput,
+  type RecipeInput,
+  type SavedMealInput,
+  type UserFoodInput,
+} from './schemas.ts';
+export {
+  CALORIE_MINIMUM,
+  computeTargets,
+  directionForGoal,
+  MAX_DEFICIT_SHARE,
+  PACE_LIMITS,
+  targetsForDay,
+  TRAINING_DAY_CARB_SHIFT,
+  type DayKind,
+  type NutritionTargets,
+  type TargetAdjustment,
+  type TargetInput,
+  type TargetOverrides,
+} from './targets.ts';
+export {
+  ON_TARGET_TOLERANCE,
+  PROTEIN_DAY_SHARE,
+  summarizeIntake,
+  type IntakeDay,
+  type IntakeSummary,
+} from './weekly.ts';

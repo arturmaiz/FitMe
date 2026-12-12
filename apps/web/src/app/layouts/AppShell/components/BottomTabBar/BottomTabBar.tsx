@@ -3,14 +3,13 @@ import { NavLink } from 'react-router';
 
 import { Icon } from '@design/icons/Icon';
 import { SPRING } from '@design/motion';
+import { useOptIns } from '@shared/api/optIns';
 import { useScrollDirection } from '@shared/hooks/useScrollDirection';
 import { t } from '@shared/i18n/t';
 import { cn } from '@shared/utils/cn';
 import { haptic } from '@shared/utils/haptics';
 
-import { NAV_ITEMS } from '../../navItems';
-
-const TAB_ITEMS = NAV_ITEMS.filter((item) => item.isInTabBar);
+import { visibleNavItems } from '../../navItems';
 
 /**
  * Mobile navigation. The active pill slides between tabs (a shared `layoutId`), the icon springs
@@ -18,6 +17,8 @@ const TAB_ITEMS = NAV_ITEMS.filter((item) => item.isInTabBar);
  */
 export const BottomTabBar = () => {
   const isHidden = useScrollDirection() === 'down';
+  const optIns = useOptIns();
+  const tabs = visibleNavItems(optIns.data?.nutrition === true).filter((item) => item.isInTabBar);
 
   return (
     <m.nav
@@ -27,8 +28,11 @@ export const BottomTabBar = () => {
       transition={SPRING.gentle}
       className="glass border-border fixed inset-x-0 bottom-0 z-(--z-nav) border-t px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
     >
-      <ul className="grid grid-cols-7">
-        {TAB_ITEMS.map((item) => (
+      <ul
+        className="grid"
+        style={{ gridTemplateColumns: `repeat(${String(tabs.length)}, minmax(0, 1fr))` }}
+      >
+        {tabs.map((item) => (
           <li key={item.to}>
             <NavLink
               to={item.to}

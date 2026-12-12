@@ -1,0 +1,1 @@
+export { FoodResultRow } from './FoodResultRow';
