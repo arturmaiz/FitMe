@@ -5,6 +5,7 @@
  * unchanged under Vite (browser) and Deno (Edge Functions).
  */
 export * from './catalog/index.ts';
+export * from './coach/index.ts';
 export * from './entitlements/index.ts';
 export * from './nutrition/index.ts';
 export * from './planner/index.ts';
