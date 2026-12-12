@@ -72,6 +72,32 @@ export const ICON_PATHS = {
   search: ['M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14z', 'M20 20l-4-4'],
   library: ['M5 4h4v16H5z', 'M11 4h4v16h-4z', 'M17 5l3.5 1l-3.5 14'],
   shield: ['M12 3l7 3v5c0 4.5-3 8-7 10c-4-2-7-5.5-7-10V6z', 'M9 12l2 2l4-4'],
+  coach: [
+    'M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-4.5 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z',
+    'M8 10h8',
+    'M8 13h5',
+  ],
+  bowl: ['M3 11h18a9 9 0 0 1-18 0z', 'M8 20h8', 'M10 7c0-1.5 1-2 1-3.5', 'M14 7c0-1.5 1-2 1-3.5'],
+  barcode: ['M4 6v12', 'M7 6v12', 'M11 6v12', 'M14 6v12', 'M17 6v12', 'M20 6v12'],
+  star: ['M12 3.5l2.6 5.3l5.9.9l-4.2 4.1l1 5.8L12 16.9l-5.3 2.7l1-5.8l-4.2-4.1l5.9-.9z'],
+  droplet: ['M12 3.5c3.5 4.3 6 7.4 6 10.5a6 6 0 0 1-12 0c0-3.1 2.5-6.2 6-10.5z'],
+  minus: ['M5 12h14'],
+  copy: ['M9 9h10v11H9z', 'M5 15V4h10'],
+  settings: [
+    'M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z',
+    'M12 2.5v3',
+    'M12 18.5v3',
+    'M2.5 12h3',
+    'M18.5 12h3',
+    'M5.3 5.3l2.1 2.1',
+    'M16.6 16.6l2.1 2.1',
+    'M5.3 18.7l2.1-2.1',
+    'M16.6 7.4l2.1-2.1',
+  ],
+  send: ['M4 12l16-8l-6 16l-2.5-6.5z', 'M11.5 13.5L20 4'],
+  backspace: ['M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z', 'M12 9.5l5 5', 'M17 9.5l-5 5'],
+  bookmark: ['M7 4h10v16l-5-3.5L7 20z'],
+  arrowRight: ['M5 12h14', 'M13 6l6 6l-6 6'],
 } as const satisfies Record<string, readonly string[]>;
 
 export type IconName = keyof typeof ICON_PATHS;

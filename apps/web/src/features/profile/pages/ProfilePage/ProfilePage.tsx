@@ -2,12 +2,14 @@ import { ErrorState } from '@design/feedback/ErrorState';
 import { SkeletonCardList } from '@design/feedback/SkeletonCardList';
 import { Card } from '@design/primitives/Card';
 import { PageHeader } from '@design/primitives/PageHeader';
+import { NutritionSettingsCard } from '@features/nutrition';
 import { AppearanceCard } from '@features/settings';
 import { errorMessage } from '@shared/api/apiError';
 import { t } from '@shared/i18n/t';
 
 import { useProfile } from '../../api/profile.queries';
 import { HealthConsentCard } from '../../components/HealthConsentCard';
+import { MoreLinks } from '../../components/MoreLinks';
 import { ProfileForm } from '../../components/ProfileForm';
 
 export const ProfilePage = () => {
@@ -24,7 +26,9 @@ export const ProfilePage = () => {
             <ProfileForm profile={profile} />
           </Card>
           <HealthConsentCard profile={profile} />
+          <NutritionSettingsCard />
           <AppearanceCard />
+          <MoreLinks />
         </div>
       )}
     </>
