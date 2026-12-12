@@ -77,6 +77,12 @@ export default tseslint.config(
     },
   },
 
+  // The service worker is plain JavaScript served from /sw.js.
+  {
+    files: ['apps/web/public/sw.js'],
+    languageOptions: { globals: { ...globals.serviceworker } },
+  },
+
   // Deno Edge Functions are checked by `deno check`/`deno lint`, not tsc, so no type info here.
   {
     files: ['supabase/functions/**/*.ts'],
