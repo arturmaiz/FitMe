@@ -1101,6 +1101,175 @@ export type Database = {
         }
         Relationships: []
       }
+      coach_threads: {
+        Row: {
+          id: string
+          user_id: string
+          kind: string
+          adaptation_id: string | null
+          last_message_at: string
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id?: string
+          kind: string
+          adaptation_id?: string | null
+          last_message_at?: string
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          kind?: string
+          adaptation_id?: string | null
+          last_message_at?: string
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coach_threads_adaptation_id_fkey"
+            columns: ["adaptation_id"]
+            isOneToOne: false
+            referencedRelation: "plan_adaptations"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      coach_messages: {
+        Row: {
+          id: string
+          thread_id: string
+          user_id: string
+          role: string
+          kind: string
+          content: string
+          trigger: string | null
+          trigger_key: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          thread_id: string
+          user_id?: string
+          role: string
+          kind?: string
+          content: string
+          trigger?: string | null
+          trigger_key?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          thread_id?: string
+          user_id?: string
+          role?: string
+          kind?: string
+          content?: string
+          trigger?: string | null
+          trigger_key?: string | null
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coach_messages_thread_id_user_id_fkey"
+            columns: ["thread_id",  "user_id"]
+            isOneToOne: false
+            referencedRelation: "coach_threads"
+            referencedColumns: ["id",  "user_id"]
+          }
+        ]
+      }
+      coach_proposals: {
+        Row: {
+          id: string
+          user_id: string
+          message_id: string
+          plan_id: string
+          kind: string
+          change: Json
+          diff: Json
+          reason: string
+          status: string
+          expires_at: string
+          decided_at: string | null
+          result_job_id: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id?: string
+          message_id: string
+          plan_id: string
+          kind: string
+          change: Json
+          diff?: Json
+          reason: string
+          status?: string
+          expires_at?: string
+          decided_at?: string | null
+          result_job_id?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          message_id?: string
+          plan_id?: string
+          kind?: string
+          change?: Json
+          diff?: Json
+          reason?: string
+          status?: string
+          expires_at?: string
+          decided_at?: string | null
+          result_job_id?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coach_proposals_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "coach_messages"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coach_proposals_plan_id_user_id_fkey"
+            columns: ["plan_id",  "user_id"]
+            isOneToOne: false
+            referencedRelation: "plans"
+            referencedColumns: ["id",  "user_id"]
+          }
+        ]
+      }
+      coach_notes: {
+        Row: {
+          user_id: string
+          notes: string
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          user_id?: string
+          notes?: string
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          user_id?: string
+          notes?: string
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: { [_ in never]: never }
     Functions: {
@@ -1299,6 +1468,38 @@ export type Database = {
           serving_g: number | null
           is_recipe: boolean
         }[]
+      }
+      apply_coach_proposal: {
+        Args: { p_proposal: string; p_items: Json; p_sessions: Json; p_job?: string | null }
+        Returns: string
+      }
+      coach_outreach_candidates: {
+        Args: { p_limit?: number }
+        Returns: {
+          user_id: string
+          plan_id: string
+          block_start: string
+          timezone: string
+          local_date: string
+        }[]
+      }
+      due_coach_checkins: {
+        Args: { p_limit?: number }
+        Returns: {
+          adaptation_id: string
+          user_id: string
+          plan_id: string
+          week_index: number
+          kind: string
+          progressed: number
+          eased: number
+          week_from: string
+          week_to: string
+        }[]
+      }
+      reject_coach_proposal: {
+        Args: { p_proposal: string; p_expire?: boolean }
+        Returns: string
       }
     }
     Enums: { [_ in never]: never }
