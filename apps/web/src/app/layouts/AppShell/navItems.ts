@@ -19,6 +19,7 @@ export const visibleNavItems = (isNutritionOn: boolean): readonly NavItem[] =>
 export const NAV_ITEMS: readonly NavItem[] = [
   { to: '/', label: 'nav.today', icon: 'today', end: true, isInTabBar: true },
   { to: '/plan', label: 'nav.plan', icon: 'calendar', end: false, isInTabBar: true },
+  { to: '/coach', label: 'nav.coach', icon: 'coach', end: false, isInTabBar: true },
   {
     to: '/nutrition',
     label: 'nav.nutrition',

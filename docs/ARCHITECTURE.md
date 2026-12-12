@@ -219,6 +219,31 @@ rebuild.
   `packages/domain/src/progress/milestones.ts` and are mirrored in that SQL function.
 - Helper functions that clients must not call through the Data API live in the `private` schema.
 
+**AI coach** (`features/coach`, `supabase/functions/coach-chat`, `coach-proposal`, `coach-checkin`):
+
+- The coach reads a context snapshot the server builds (profile, active injuries, the plan and
+  week, recent logs and pain flags, progress, nutrition when on). User text is untrusted data and
+  goes through `_shared/ai/untrustedInput.ts`. Claude is called only from Edge Functions.
+- Chat streams over `streamEdgeFunction`; the client renders deltas and sees saved messages and
+  proposals as events. Usage is counted in `ai_requests` (`purpose = coach_chat`), so the UI
+  allowance and the server limit agree. Free users get `COACH_FREE_MESSAGES_PER_WEEK`; Premium gets
+  a daily fair-use cap.
+- Plan changes are proposals. The trainee approves them in the UI, and `coach-proposal` re-checks
+  each change against the safety allowlist and `validatePlan` before writing it. Nothing changes
+  without approval.
+- The weekly check-in runs after `adapt-plans`. Proactive outreach and check-in pushes hand off to
+  `send-notifications` (see the `TODO(phase-8)` markers in `coach-checkin`).
+- Coach memory is one short `coach_notes` row per user, which the trainee can view and clear.
+
+**Nutrition** (`features/nutrition`, `packages/domain/src/nutrition`, `foods` catalog):
+
+- Off until the trainee turns it on. Food is logged in grams per meal slot in `food_logs`, with
+  nutrients computed from the per-100 g catalog. Custom foods, recipes and saved meals are owner-only.
+- Targets come from the domain (profile, goal, activity), with safe floors and a capped weight-loss
+  pace. Training days can get more carbohydrate. Users can override every target or hide the numbers.
+- Barcode lookups go through an Edge Function that caches Open Food Facts results. The disclaimer is
+  "not medical or dietetic advice", and the copy is neutral about foods.
+
 ## Backend (`supabase`)
 
 ```

@@ -96,6 +96,7 @@ export const ICON_PATHS = {
   ],
   send: ['M4 12l16-8l-6 16l-2.5-6.5z', 'M11.5 13.5L20 4'],
   backspace: ['M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z', 'M12 9.5l5 5', 'M17 9.5l-5 5'],
+  note: ['M6 3h9l4 4v14H6z', 'M14 3v5h5', 'M9 12h7', 'M9 16h5'],
   bookmark: ['M7 4h10v16l-5-3.5L7 20z'],
   arrowRight: ['M5 12h14', 'M13 6l6 6l-6 6'],
 } as const satisfies Record<string, readonly string[]>;

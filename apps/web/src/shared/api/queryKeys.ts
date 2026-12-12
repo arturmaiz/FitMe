@@ -19,6 +19,10 @@ export const queryKeys = {
   progressPrs: ['progress', 'prs'] as const,
   milestones: ['progress', 'milestones'] as const,
   /** Prefix of every nutrition query. */
+  coachMessages: ['coach', 'messages'] as const,
+  coachProposals: ['coach', 'proposals'] as const,
+  coachNotes: ['coach', 'notes'] as const,
+  coachUsage: ['coach', 'usage'] as const,
   /** Which opt-in features are on (the navigation reads it). */
   optIns: ['opt-ins'] as const,
   nutrition: ['nutrition'] as const,
