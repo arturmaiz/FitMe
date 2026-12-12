@@ -14,6 +14,13 @@ export const FEATURES = {
    * minutes, body weight) is free. Mirrored in the `progress_*` RPCs, which enforce it.
    */
   advanced_analytics: ['premium'],
+  /**
+   * Nutrition beyond logging and daily targets: barcode lookups, saved meals and recipes,
+   * training-day targets, weekly trends and nutrition in the coach. Logging and daily targets are
+   * free. Enforced by RLS on `meals`, recipe rows and `nutrition_settings.training_day_carbs`, by
+   * `nutrition_trends()` and by the `food-barcode` function.
+   */
+  nutrition_advanced: ['premium'],
 } as const satisfies Record<string, readonly Tier[]>;
 
 export type Feature = keyof typeof FEATURES;
