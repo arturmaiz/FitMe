@@ -99,6 +99,15 @@ export const ICON_PATHS = {
   note: ['M6 3h9l4 4v14H6z', 'M14 3v5h5', 'M9 12h7', 'M9 16h5'],
   bookmark: ['M7 4h10v16l-5-3.5L7 20z'],
   arrowRight: ['M5 12h14', 'M13 6l6 6l-6 6'],
+  bell: ['M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4s2-1.5 2-6.5z', 'M10 19.5a2.2 2.2 0 0 0 4 0'],
+  bellOff: [
+    'M8.5 5A6 6 0 0 1 18 10c0 2 .3 3.5.8 4.5',
+    'M17 16.5H4s2-1.5 2-6.5c0-.8.1-1.5.4-2.2',
+    'M10 19.5a2.2 2.2 0 0 0 4 0',
+    'M3 3l18 18',
+  ],
+  share: ['M12 3v12', 'M8 7l4-4l4 4', 'M6 11H5v10h14V11h-1'],
+  addSquare: ['M4 4h16v16H4z', 'M12 8v8', 'M8 12h8'],
 } as const satisfies Record<string, readonly string[]>;
 
 export type IconName = keyof typeof ICON_PATHS;
