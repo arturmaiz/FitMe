@@ -231,6 +231,7 @@ Postgres with RLS on every table, deny by default. Every table has `created_at` 
 | `stripe_events` | processed webhook event IDs, so a re-sent event is never applied twice |
 | `push_subscriptions`, `notification_prefs`, `notification_log` | devices; quiet hours and frequency; every message sent |
 | `ai_requests` | audit log, token usage and per-user rate limiting |
+| `admin_users`, `admin_audit_log` | who may open the admin console and with which role; an append-only record of admin views, admin actions and security events |
 | `coach_threads`, `coach_messages` | coach conversations (user, coach, check-in and outreach messages) |
 | `coach_proposals` | plan changes the coach proposed: the change as JSON, reason, status (pending, approved, rejected, expired) |
 | `coach_notes` | the coach's short memory of each trainee, which the trainee can view and clear |
@@ -327,6 +328,19 @@ For trainees who weigh their food and want to stay on track. It is off until the
 - **Healthy guardrails:** targets never go below safe minimums (no crash-diet targets, and a floor relative to estimated expenditure). Weight-loss pace is capped at a safe weekly rate. The tone is neutral, with no "good" or "bad" foods. Numbers can be hidden, keeping only habits and protein. The feature is not offered as part of conservative mode's red-flag flow, and the disclaimer notes that it is not medical or dietetic advice.
 - **Offline:** entries use the same offline queue and client-generated IDs as workouts.
 - **Tables:** `foods` (public catalog, read-only), `user_foods` (custom foods and recipes), `meals` (saved meals), `food_logs` (date, meal slot, food, grams, computed nutrients), `nutrition_targets`, `water_logs`. RLS is owner-only except the public catalog.
+
+### 9. Admin console (`/admin`, owner only)
+A management area for the app's owner to monitor how trainees use Hayde and where to improve it. It is a separate lazy-loaded route group that never ships in the trainee bundle.
+
+- **Access:** only accounts listed in `admin_users` (role `owner` or `viewer`), with TOTP MFA required. RLS denies everything else. All admin data comes from `admin_*` RPCs in the `private`-guarded pattern (`security definer` plus an `is_admin()` check), never from the service-role key in the browser.
+- **Overview:** total and new users, DAU/WAU/MAU, the activation funnel (sign-up → onboarding done → first plan → first workout → second week), week-by-week retention cohorts, workouts per day, and the free vs premium split with conversion.
+- **Training health:** plan generations (AI vs rules, fallback rate, failures, average time), weekly adaptation results (progressed, held, eased, deload), pain-flag rate by body region and exercise, the most-swapped exercises, and workouts abandoned midway.
+- **Engagement:** notification opt-in rate, sends and delivery per kind, devices removed; coach usage (messages, check-ins, proposals approved vs rejected); nutrition usage (opt-in rate, days logged).
+- **Cost and reliability:** Claude usage and estimated cost per day and per feature (from `ai_requests`), Edge Function errors, and cron run summaries (`adapt-plans`, `send-notifications`).
+- **User lookup:** search by email to help with support. It shows account status, tier, plan and activity counts. Health details (injuries, notes, nutrition) stay hidden unless the owner opens them with a stated reason, and that access is recorded.
+- **Audit log:** an append-only `admin_audit_log` of every admin view of user data and every admin action (who, what, when, target, reason), plus security events (sign-in failures, rate-limit hits, blocked requests). It is readable in the console and cannot be edited or deleted, even by admins.
+- **Privacy:** charts use aggregates. Small groups (fewer than 5 users) are suppressed, so no individual can be identified from a breakdown.
+- **UI:** the same design system, with charts from `design/charts`, a date-range filter that scopes the whole page, and CSV export of each table.
 
 ---
 
@@ -444,8 +458,9 @@ Each phase is committed and pushed to `claude/nifty-keller-gusk62`, and each end
 8. **Automation and notifications.** `adapt-plans` and `send-notifications` crons, Web Push (VAPID), service worker, notification settings, iOS install guidance.
 9. **AI coach.** Coach tables and RLS, the context-snapshot builder, `coach-chat` (streaming, tool calls for plan proposals), the proposal approval flow with server-side safety re-validation, the weekly check-in after `adapt-plans`, proactive triggers in the notifications run, coach memory, the Coach tab UI, and the `ai_coach` / `coach_plan_changes` features in the tier matrix (Free gets a weekly message allowance).
 10. **Nutrition tracking.** Food catalog and seed, the barcode lookup function, food logs with offline sync, the `nutrition` domain module (targets and guardrails), the Nutrition tab with fast gram entry, saved meals, weekly views, and nutrition context for the coach and block renewal.
-11. **Billing.** Stripe Checkout, Portal and webhook, entitlements, the paywall and feature gating across the app.
-12. **Hardening and launch.** Security headers, data export and account deletion, privacy policy and disclaimer pages, a `/security-review` pass, the remaining animations, and the Cloudflare Pages deploy workflow.
+11. **Admin console.** `admin_users` and `is_admin()`, the append-only `admin_audit_log`, aggregation RPCs with small-group suppression, the `/admin` route group (overview, training health, engagement, cost and reliability, user lookup with recorded access, audit log) with MFA required.
+12. **Billing.** Stripe Checkout, Portal and webhook, entitlements, the paywall and feature gating across the app.
+13. **Hardening and launch.** Security headers, data export and account deletion, privacy policy and disclaimer pages, a `/security-review` pass, the remaining animations, and the Cloudflare Pages deploy workflow.
 
 ---
 
