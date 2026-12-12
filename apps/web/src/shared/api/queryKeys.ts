@@ -9,6 +9,8 @@ export const queryKeys = {
   activePlan: ['plan', 'active'] as const,
   planJob: (id: string) => ['plan-jobs', id] as const,
   tier: ['tier'] as const,
+  notificationPrefs: ['notification-prefs'] as const,
+  pushDevice: ['push-device'] as const,
   /** Prefix of every progress aggregate; invalidate it whenever a workout is saved. */
   progress: ['progress'] as const,
   progressSummary: ['progress', 'summary'] as const,

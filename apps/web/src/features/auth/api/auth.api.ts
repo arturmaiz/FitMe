@@ -1,5 +1,6 @@
 import { unwrap } from '@shared/api/apiError';
 import { supabase, type Session } from '@shared/api/supabaseClient';
+import { unsubscribeDevice } from '@shared/lib/push/pushDevice';
 
 import type { Credentials } from '../model/auth.schema';
 
@@ -31,7 +32,10 @@ export const signUp = async ({ email, password }: Credentials): Promise<boolean>
   return data.session === null;
 };
 
+/** Stops this browser's pushes first, so the next person on it never sees this account's. */
 export const signOut = async (): Promise<void> => {
+  const endpoint = await unsubscribeDevice().catch(() => null);
+  if (endpoint) await supabase.from('push_subscriptions').delete().eq('endpoint', endpoint);
   const { error } = await supabase.auth.signOut();
   if (error) throw error;
 };
