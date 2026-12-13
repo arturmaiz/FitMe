@@ -8,3 +8,6 @@ supabase/.temp
 PLAN.md
 .agents
 skills-lock.json
+
+# Third-party skills copied from mattpocock/skills; keep upstream formatting
+.claude/skills/
