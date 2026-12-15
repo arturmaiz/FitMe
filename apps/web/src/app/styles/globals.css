@@ -39,8 +39,8 @@
   h1,
   h2,
   h3 {
-    font-stretch: 88%;
-    font-weight: 700;
+    font-stretch: 100%;
+    font-weight: 600;
   }
 
   /* Visible, animated focus ring on every keyboard-focusable element. */
@@ -60,25 +60,25 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Headlines: Archivo condensed and heavy, set tight. Sentence case, never all caps. */
+/* Headlines: Archivo semibold, set tight. Sentence case, never all caps. */
 @utility type-display {
-  font-stretch: 72%;
-  font-weight: 800;
-  letter-spacing: -0.012em;
+  font-stretch: 100%;
+  font-weight: 650;
+  letter-spacing: -0.036em;
   text-wrap: balance;
 }
 
-/* Section and card titles: a little condensed so they sit between display and body. */
+/* Section and card titles: tightly spaced so they sit between display and body. */
 @utility type-title {
-  font-stretch: 88%;
-  font-weight: 700;
-  letter-spacing: -0.005em;
+  font-stretch: 100%;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
-/* Numbers that matter (sets, minutes, counts): condensed, semibold and tabular. */
+/* Numbers that matter (sets, minutes, counts): semibold and tabular. */
 @utility type-figure {
-  font-stretch: 78%;
-  font-weight: 700;
+  font-stretch: 100%;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
 }
@@ -121,4 +121,123 @@
 :root[data-reduced-motion='true'] ::view-transition-old(*),
 :root[data-reduced-motion='true'] ::view-transition-new(*) {
   animation: none !important;
+}
+
+/* The visual viewport shrinks when the software keyboard opens. */
+[data-coach-shell] {
+  height: var(--coach-height, 100dvh);
+  min-height: 0;
+  overflow: hidden;
+}
+[data-coach-shell] > main,
+[data-coach-shell] > main > div {
+  height: 100%;
+  min-height: 0;
+}
+
+.coach-answer {
+  & > * + * {
+    margin-block-start: 0.85em;
+  }
+  & :is(ul, ol) {
+    padding-inline-start: 1.5em;
+  }
+  & ul {
+    list-style: disc;
+  }
+  & ol {
+    list-style: decimal;
+  }
+  & li + li {
+    margin-top: 0.4em;
+  }
+  & :is(h2, h3, h4) {
+    font-size: 1.125rem;
+    font-weight: 650;
+  }
+  & blockquote {
+    border-inline-start: 3px solid var(--color-border-strong);
+    padding-inline-start: 1rem;
+  }
+  & code {
+    background: var(--color-surface-2);
+    border-radius: 0.4rem;
+    padding: 0.1rem 0.25rem;
+    font-size: 0.9em;
+  }
+  & pre {
+    overflow: auto;
+    background: var(--color-surface-2);
+    border-radius: 1rem;
+    padding: 1rem;
+  }
+}
+
+.training-hero {
+  background:
+    radial-gradient(65% 115% at 98% 86%, #2be3ce45, transparent),
+    radial-gradient(55% 110% at 82% 0%, #a480ff66, transparent), var(--color-hero);
+}
+.training-bar {
+  background: linear-gradient(to top, #6254e5, #9a88ff 55%, #44d8cb);
+}
+.coach-canvas {
+  background-image: radial-gradient(ellipse 85% 55% at 65% -25%, #9677ff30, transparent);
+}
+.coach-aura {
+  position: relative;
+  isolation: isolate;
+}
+.coach-aura::before {
+  content: '';
+  position: absolute;
+  inset: -35%;
+  z-index: -1;
+  background: radial-gradient(ellipse, #8a72ff38, transparent 70%);
+}
+.prompt-icon {
+  background: var(--color-coach-bubble);
+  color: var(--color-accent);
+}
+li:nth-child(2) .prompt-icon {
+  background: #ff8f6a26;
+  color: var(--color-activity-strength);
+}
+li:nth-child(3) .prompt-icon {
+  background: #24c59e22;
+  color: var(--color-success);
+}
+li:nth-child(4) .prompt-icon {
+  background: #ee619625;
+  color: var(--color-care);
+}
+.proposal-surface {
+  background-image: linear-gradient(125deg, #826cff12, transparent 45%, #23c7950d);
+}
+.coach-input:focus-within {
+  box-shadow:
+    0 0 0 3px #8366ff1f,
+    0 6px 24px #5335be14;
+}
+@media (width < 40rem) {
+  .training-hero canvas {
+    width: min(39vw, 156px) !important;
+    height: min(39vw, 156px) !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reduced-motion='true']) .coach-aura {
+    animation: breathe 4s ease-in-out both;
+  }
+  :root:not([data-reduced-motion='true']) .training-hero canvas {
+    transition: translate 0.45s var(--ease-standard);
+  }
+  .training-hero:hover canvas {
+    translate: -3% -2%;
+  }
+}
+@keyframes breathe {
+  50% {
+    transform: translateY(-6px) scale(1.04);
+  }
 }

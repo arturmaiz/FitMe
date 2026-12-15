@@ -31,7 +31,11 @@ export const LibraryFilters = ({ filter, onChange, hasEquipment }: LibraryFilter
           update({ search: event.target.value });
         }}
       />
-      <div role="group" aria-label={t('library.activity')} className="flex flex-wrap gap-2">
+      <div
+        role="group"
+        aria-label={t('library.activity')}
+        className="flex gap-2 overflow-x-auto py-1 sm:flex-wrap [&>button]:shrink-0"
+      >
         <Chip
           isSelected={filter.activity === null}
           onToggle={() => {
@@ -53,7 +57,7 @@ export const LibraryFilters = ({ filter, onChange, hasEquipment }: LibraryFilter
           </Chip>
         ))}
       </div>
-      <div className="grid gap-x-6 sm:grid-cols-2">
+      <div className="bg-surface-1 grid gap-x-6 rounded-2xl px-4 py-1 sm:grid-cols-2">
         <Toggle
           id="library-safe-only"
           label={t('library.safeOnly')}

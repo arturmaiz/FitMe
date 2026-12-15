@@ -33,9 +33,9 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'min-h-9 px-3 text-sm rounded-lg',
-  md: 'min-h-11 px-4 text-sm rounded-xl',
-  lg: 'min-h-13 px-6 text-base rounded-2xl',
+  sm: 'min-h-10 px-4 text-sm rounded-full',
+  md: 'min-h-11 px-5 text-sm rounded-full',
+  lg: 'min-h-13 px-6 text-base rounded-full',
 };
 
 type ButtonState = 'idle' | 'loading' | 'success';
@@ -64,7 +64,7 @@ export const Button = ({
       type={type}
       disabled={disabled === true || isLoading}
       aria-busy={isLoading}
-      whileTap={{ scale: 0.97 }}
+      whileTap={{ scale: 0.98 }}
       transition={SPRING.snappy}
       style={magnetic.style}
       onPointerMove={magnetic.onPointerMove}

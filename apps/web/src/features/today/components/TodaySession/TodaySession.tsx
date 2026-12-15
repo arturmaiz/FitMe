@@ -13,7 +13,7 @@ import { t, tOption } from '@shared/i18n/t';
 const linkClass =
   'text-accent inline-flex min-h-11 items-center font-semibold underline-offset-4 hover:underline';
 const buttonClass =
-  'bg-accent text-on-accent hover:bg-accent-strong inline-flex min-h-13 items-center justify-center gap-2 rounded-xl px-6 font-semibold transition-colors';
+  'bg-accent text-on-accent hover:bg-accent-strong inline-flex min-h-13 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors';
 
 const isSameDay = (iso: string, day: Date) => new Date(iso).toDateString() === day.toDateString();
 
@@ -55,7 +55,7 @@ export const TodaySession = ({ protectedRegions }: TodaySessionProps) => {
   if (!plan.data) {
     return (
       <div className="flex flex-col items-start gap-5">
-        <h1 className="type-display text-display max-w-[14ch]">{t('today.noPlan')}</h1>
+        <h1 className="type-display text-display max-w-[22ch]">{t('today.noPlan')}</h1>
         <p className="text-content-secondary max-w-prose text-lg">{t('today.noPlanHint')}</p>
         <Link to="/plan" className={buttonClass}>
           {t('plan.build')}
@@ -103,7 +103,7 @@ export const TodaySession = ({ protectedRegions }: TodaySessionProps) => {
   return (
     <div className="flex flex-col items-start gap-5">
       {resumeCard}
-      <h1 className="type-display text-display max-w-[16ch]">{session.title}</h1>
+      <h1 className="type-display text-display max-w-[24ch]">{session.title}</h1>
       {tape && <div className="-mt-1 mb-1">{tape}</div>}
       <dl className="text-content-secondary flex flex-wrap gap-x-5 gap-y-1 font-medium tabular-nums">
         <div>

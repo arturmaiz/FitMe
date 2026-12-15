@@ -40,13 +40,16 @@ export const Tabs = <V extends string>({
       }}
       className={cn('flex flex-col gap-4', className)}
     >
-      <RadixTabs.List aria-label={label} className="bg-surface-2 flex gap-1 rounded-xl p-1">
+      <RadixTabs.List
+        aria-label={label}
+        className="bg-surface-2 flex gap-1 overflow-x-auto rounded-full p-1"
+      >
         {items.map((item) => (
           <RadixTabs.Trigger
             key={item.value}
             value={item.value}
             className={cn(
-              'relative flex min-h-10 flex-1 items-center justify-center rounded-lg px-3 text-sm font-medium transition-colors',
+              'relative flex min-h-11 flex-1 items-center justify-center rounded-full px-3 text-sm font-medium transition-colors',
               item.value === value
                 ? 'text-content-primary'
                 : 'text-content-secondary hover:text-content-primary',
@@ -56,7 +59,7 @@ export const Tabs = <V extends string>({
               <m.span
                 layoutId={pillId}
                 transition={SPRING.snappy}
-                className="bg-surface-0 shadow-1 absolute inset-0 rounded-lg"
+                className="bg-surface-0 shadow-1 absolute inset-0 rounded-full"
               />
             )}
             <span className="relative">{item.label}</span>

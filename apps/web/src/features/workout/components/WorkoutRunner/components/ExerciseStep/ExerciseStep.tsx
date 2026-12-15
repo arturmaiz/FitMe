@@ -54,11 +54,7 @@ export const ExerciseStep = ({
         )}
       </div>
 
-      <ExerciseDemo
-        animationKey={exercise?.animationKey ?? null}
-        name={name}
-        targetMuscles={exercise?.primaryMuscles ?? []}
-      />
+      <ExerciseDemo exerciseId={item.exerciseId} name={name} />
 
       {exercise && exercise.cues.length > 0 && (
         <ul className="text-content-secondary flex list-disc flex-col gap-1 pl-5 text-sm">

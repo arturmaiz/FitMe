@@ -25,7 +25,7 @@ export const Card = ({ isInteractive = false, className, children, ...props }: C
   return (
     <div
       className={cn(
-        'border-border bg-surface-1 relative overflow-hidden rounded-2xl border p-4 sm:p-5',
+        'border-border bg-surface-0 relative overflow-hidden rounded-2xl border p-5 sm:p-6',
         isInteractive &&
           'group hover:border-border-strong hover:shadow-2 transition-[translate,box-shadow,border-color] duration-(--duration-base) ease-(--ease-standard) hover:-translate-y-0.5 motion-reduce:hover:translate-y-0',
         className,

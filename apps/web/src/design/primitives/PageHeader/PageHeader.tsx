@@ -7,10 +7,14 @@ interface PageHeaderProps {
 }
 
 export const PageHeader = ({ title, description, action }: PageHeaderProps) => (
-  <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
+  <header className="border-border mb-7 flex flex-wrap items-center justify-between gap-4 border-b pb-5">
     <div>
       <h1 className="type-display text-3xl">{title}</h1>
-      {description && <p className="text-content-secondary mt-2 max-w-prose">{description}</p>}
+      {description && (
+        <p className="text-content-secondary mt-2 max-w-prose text-sm leading-relaxed">
+          {description}
+        </p>
+      )}
     </div>
     {action}
   </header>

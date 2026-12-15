@@ -46,7 +46,8 @@ const ERRORS: Partial<Record<string, TranslationKey>> = {
 export const useCoachChat = () => {
   const queryClient = useQueryClient();
   const [streaming, setStreaming] = useState<StreamingReply | null>(null);
-  const isBusy = useRef(false);
+  const [stopped, setStopped] = useState<StreamingReply | null>(null);
+  const active = useRef<AbortController | null>(null);
 
   const append = useCallback(
     (message: CoachMessage) => {
@@ -60,8 +61,9 @@ export const useCoachChat = () => {
   /** Resolves false when nothing was sent, so the composer can keep the draft. */
   const send = useCallback(
     async (text: string): Promise<boolean> => {
-      if (isBusy.current) return false;
-      isBusy.current = true;
+      if (active.current) return false;
+      const controller = new AbortController();
+      active.current = controller;
       const id = crypto.randomUUID();
       const userMessage: CoachMessage = {
         id,
@@ -72,42 +74,49 @@ export const useCoachChat = () => {
         trigger: null,
         created_at: new Date().toISOString(),
       };
+      setStopped(null);
       setStreaming({ userMessage, text: '' });
       haptic('tap');
       let isSaved = false;
       try {
-        await streamCoachReply({ client_id: id, message: text }, (raw) => {
-          const parsed = eventSchema.safeParse(raw);
-          if (!parsed.success) return;
-          const event = parsed.data;
-          if (event.type === 'message') {
-            isSaved = true;
-            append(event.message);
-          } else if (event.type === 'safety') {
-            haptic('warning');
-            append(event.message);
-          } else if (event.type === 'delta') {
-            setStreaming((current) => current && { ...current, text: current.text + event.text });
-          } else if (event.type === 'proposal') {
-            const proposal = parseProposal(event.proposal);
-            if (proposal) {
-              queryClient.setQueryData<CoachProposal[]>(queryKeys.coachProposals, (list = []) => [
-                proposal,
-                ...list,
-              ]);
+        await streamCoachReply(
+          { client_id: id, message: text },
+          (raw) => {
+            const parsed = eventSchema.safeParse(raw);
+            if (!parsed.success) return;
+            const event = parsed.data;
+            if (event.type === 'message') {
+              isSaved = true;
+              append(event.message);
+            } else if (event.type === 'safety') {
+              haptic('warning');
+              append(event.message);
+            } else if (event.type === 'delta') {
+              setStreaming((current) => current && { ...current, text: current.text + event.text });
+            } else if (event.type === 'proposal') {
+              const proposal = parseProposal(event.proposal);
+              if (proposal) {
+                queryClient.setQueryData<CoachProposal[]>(queryKeys.coachProposals, (list = []) => [
+                  proposal,
+                  ...list,
+                ]);
+              }
+            } else if (event.type === 'done') {
+              append(event.message);
+              setStreaming(null);
+            } else {
+              toast.error(t(ERRORS[event.code] ?? 'coach.error.generic'));
             }
-          } else if (event.type === 'done') {
-            append(event.message);
-          } else {
-            toast.error(t(ERRORS[event.code] ?? 'coach.error.generic'));
-          }
-        });
+          },
+          controller.signal,
+        );
       } catch (error) {
+        if (controller.signal.aborted) return isSaved;
         const code = error instanceof ApiError ? error.code : undefined;
         toast.error(t((code === undefined ? undefined : ERRORS[code]) ?? 'coach.error.generic'));
       } finally {
         setStreaming(null);
-        isBusy.current = false;
+        active.current = null;
         void queryClient.invalidateQueries({ queryKey: queryKeys.coachUsage });
       }
       return isSaved;
@@ -115,5 +124,13 @@ export const useCoachChat = () => {
     [append, queryClient],
   );
 
-  return { streaming, send };
+  return {
+    streaming,
+    stopped,
+    send,
+    stop: () => {
+      setStopped(streaming);
+      active.current?.abort();
+    },
+  };
 };
