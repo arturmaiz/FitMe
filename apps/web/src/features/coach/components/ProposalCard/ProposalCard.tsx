@@ -9,7 +9,6 @@ import { fadeUp, SPRING, staggerContainer } from '@design/motion';
 import { Button } from '@design/primitives/Button';
 import { errorMessage } from '@shared/api/apiError';
 import { t, type TranslationKey } from '@shared/i18n/t';
-import { cn } from '@shared/utils/cn';
 import { haptic } from '@shared/utils/haptics';
 
 import { useDecideProposal } from '../../api/coach.queries';
@@ -80,14 +79,13 @@ export const ProposalCard = ({ proposal }: { proposal: CoachProposal }) => {
       animate="enter"
       transition={SPRING.gentle}
       aria-label={t('coach.proposal.title')}
-      className={cn(
-        'bg-surface-1 border-border ml-10 overflow-hidden rounded-2xl border p-4 transition-opacity',
-        (proposal.status === 'rejected' || proposal.status === 'expired') && 'opacity-70',
-      )}
+      className="bg-surface-1 border-border max-w-xl overflow-hidden rounded-[1.35rem] border p-4 sm:ml-10 sm:p-5"
     >
       <header className="mb-2 flex items-center gap-2">
-        <Icon name="calendar" size={18} className="text-accent" />
-        <h3 className="text-base">{t('coach.proposal.title')}</h3>
+        <span className="bg-surface-2 text-accent grid size-9 place-items-center rounded-xl">
+          <Icon name="calendar" size={19} />
+        </span>
+        <h3 className="type-title text-xl">{t('coach.proposal.title')}</h3>
       </header>
       <p className="text-content-secondary text-sm leading-relaxed">{proposal.reason}</p>
 
@@ -114,19 +112,27 @@ export const ProposalCard = ({ proposal }: { proposal: CoachProposal }) => {
             initial="initial"
             animate="enter"
             exit="exit"
-            className="mt-4 flex justify-end gap-2"
+            className="border-border mt-3 grid grid-cols-2 gap-2 border-t pt-3"
           >
             <Button
-              variant="ghost"
+              variant="secondary"
               disabled={decide.isPending}
               onClick={() => {
                 haptic('tap');
-                decide.mutate({ id: proposal.id, decision: 'reject' });
+                decide.mutate(
+                  { id: proposal.id, decision: 'reject' },
+                  { onError: (error) => toast.error(errorMessage(error)) },
+                );
               }}
             >
               {t('coach.proposal.reject')}
             </Button>
-            <Button isLoading={decide.isPending} isSuccess={isApproved} onClick={approve}>
+            <Button
+              disabled={decide.isPending}
+              isLoading={decide.isPending && decide.variables.decision === 'approve'}
+              isSuccess={isApproved}
+              onClick={approve}
+            >
               {t('coach.proposal.approve')}
             </Button>
           </m.div>

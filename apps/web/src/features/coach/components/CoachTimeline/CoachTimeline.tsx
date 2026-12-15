@@ -39,7 +39,7 @@ export const CoachTimeline = ({ messages, proposals, streaming }: CoachTimelineP
   const isStreaming = streaming !== null;
   useEffect(() => {
     end.current?.scrollIntoView({ block: 'end', behavior: shouldReduceMotion ? 'auto' : 'smooth' });
-  }, [messages.length, streamingText, isStreaming, shouldReduceMotion]);
+  }, [messages.length, streamingText, isStreaming, shouldReduceMotion, proposals.length]);
 
   return (
     <div
@@ -88,7 +88,7 @@ export const CoachTimeline = ({ messages, proposals, streaming }: CoachTimelineP
                 <m.span
                   aria-hidden
                   className="bg-accent ml-0.5 inline-block h-4 w-0.5 translate-y-0.5"
-                  animate={{ opacity: [1, 0, 1] }}
+                  animate={{ opacity: shouldReduceMotion ? 1 : [1, 0, 1] }}
                   transition={{ duration: 0.9, repeat: Infinity }}
                 />
               </>
@@ -96,8 +96,7 @@ export const CoachTimeline = ({ messages, proposals, streaming }: CoachTimelineP
           </MessageBubble>
         </>
       )}
-      {/* The composer floats over the end of the list, so scroll past it. */}
-      <div ref={end} className="h-px scroll-mb-72 md:scroll-mb-48" />
+      <div ref={end} className="h-px" />
     </div>
   );
 };

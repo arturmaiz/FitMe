@@ -47,13 +47,14 @@ export const Composer = ({ isBusy, onSend }: ComposerProps) => {
         event.preventDefault();
         send();
       }}
-      className="glass border-border flex items-end gap-2 rounded-3xl border p-1.5 pl-4"
+      className="bg-surface-0 border-border-strong focus-within:border-accent flex items-end gap-2 rounded-3xl border p-1.5 pl-4"
     >
       <label htmlFor="coach-message" className="sr-only">
         {t('coach.messageLabel')}
       </label>
       <textarea
         id="coach-message"
+        enterKeyHint="send"
         ref={field}
         rows={1}
         value={text}
@@ -68,13 +69,13 @@ export const Composer = ({ isBusy, onSend }: ComposerProps) => {
             send();
           }
         }}
-        className="placeholder:text-content-muted max-h-40 min-h-11 flex-1 resize-none bg-transparent py-2.5 text-base leading-snug outline-none"
+        className="placeholder:text-content-muted max-h-40 min-h-11 min-w-0 flex-1 resize-none bg-transparent py-2.5 text-base leading-snug outline-none"
       />
       <m.button
         type="submit"
         disabled={!canSend}
         aria-label={t('coach.send')}
-        animate={{ scale: canSend ? 1 : 0.88, opacity: canSend ? 1 : 0.45 }}
+        animate={{ opacity: canSend ? 1 : 0.45 }}
         whileTap={{ scale: 0.86 }}
         transition={SPRING.snappy}
         className={cn(

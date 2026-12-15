@@ -15,7 +15,7 @@ import { visibleNavItems } from '../../navItems';
  * Mobile navigation. The active pill slides between tabs (a shared `layoutId`), the icon springs
  * on tap, and the bar slides away while scrolling down and returns on the first scroll up.
  */
-export const BottomTabBar = () => {
+export const BottomTabBar = ({ isDocked = false }: { isDocked?: boolean }) => {
   const isHidden = useScrollDirection() === 'down';
   const optIns = useOptIns();
   const tabs = visibleNavItems(optIns.data?.nutrition === true).filter((item) => item.isInTabBar);
@@ -24,7 +24,7 @@ export const BottomTabBar = () => {
     <m.nav
       aria-label={t('nav.label')}
       initial={false}
-      animate={{ y: isHidden ? '110%' : '0%' }}
+      animate={{ y: isHidden && !isDocked ? '110%' : '0%' }}
       transition={SPRING.gentle}
       className="glass border-border fixed inset-x-0 bottom-0 z-(--z-nav) border-t px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
     >

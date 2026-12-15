@@ -122,3 +122,30 @@
 :root[data-reduced-motion='true'] ::view-transition-new(*) {
   animation: none !important;
 }
+
+/* Keep the conversation between the shell controls and the visible keyboard. */
+[data-coach-shell] {
+  height: var(--coach-height, 100dvh);
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+[data-coach-shell] > main {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+}
+[data-coach-shell] > main > div {
+  height: 100%;
+}
+[data-coach-shell] > nav {
+  position: static;
+}
+@media (width >= 48rem) {
+  [data-coach-shell] {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  [data-coach-shell] > main {
+    padding: 1.5rem clamp(1rem, 3vw, 3rem);
+  }
+}

@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useLayoutEffect, useRef } from 'react';
 import { Outlet, useLocation, useNavigation } from 'react-router';
 
 import { NavigationProgress } from '@design/feedback/NavigationProgress';
@@ -25,8 +25,32 @@ export const AppShell = () => {
   const direction = useNavDirection(pathname);
   const signOut = useSignOut();
 
+  const shell = useRef<HTMLDivElement>(null);
+  const isCoach = pathname.replace(/\/$/, '') === '/coach';
+
+  useLayoutEffect(() => {
+    const viewport = window.visualViewport;
+    const element = shell.current;
+    if (!isCoach || !viewport || !element) return;
+    const resize = () => {
+      if (viewport.scale === 1) {
+        element.style.setProperty('--coach-height', `${String(viewport.height)}px`);
+      }
+    };
+    resize();
+    viewport.addEventListener('resize', resize);
+    return () => {
+      viewport.removeEventListener('resize', resize);
+      element.style.removeProperty('--coach-height');
+    };
+  }, [isCoach]);
+
   return (
-    <div className="min-h-dvh md:grid md:grid-cols-[15rem_1fr]">
+    <div
+      ref={shell}
+      data-coach-shell={isCoach || undefined}
+      className="min-h-dvh md:grid md:grid-cols-[15rem_1fr]"
+    >
       <NavigationProgress isActive={navigation.state === 'loading'} />
       <Suspense fallback={null}>
         <WorkoutSync />
@@ -59,7 +83,7 @@ export const AppShell = () => {
         </PageTransition>
       </main>
 
-      <BottomTabBar />
+      <BottomTabBar isDocked={isCoach} />
     </div>
   );
 };

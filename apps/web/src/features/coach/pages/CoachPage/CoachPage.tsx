@@ -4,7 +4,6 @@ import { ErrorState } from '@design/feedback/ErrorState';
 import { Skeleton } from '@design/feedback/Skeleton';
 import { Icon } from '@design/icons/Icon';
 import { Button } from '@design/primitives/Button';
-import { PageHeader } from '@design/primitives/PageHeader';
 import { errorMessage } from '@shared/api/apiError';
 import { t } from '@shared/i18n/t';
 
@@ -35,24 +34,27 @@ export const CoachPage = () => {
   const list = messages.data ?? [];
 
   return (
-    <div className="flex min-h-[calc(100dvh-14rem)] flex-col">
-      <PageHeader
-        title={t('coach.title')}
-        action={
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => {
-              setIsMemoryOpen(true);
-            }}
-          >
-            <Icon name="note" size={18} />
-            {t('coach.memory.open')}
-          </Button>
-        }
-      />
+    <div className="bg-surface-0 border-border flex h-full flex-col overflow-hidden md:rounded-3xl md:border">
+      <header className="border-border flex shrink-0 items-center justify-between gap-3 border-b px-4 py-2.5 sm:px-6 md:py-4">
+        <div className="flex items-center gap-3">
+          <span className="bg-surface-2 text-accent grid size-10 place-items-center rounded-2xl">
+            <Icon name="coach" size={24} />
+          </span>
+          <h1 className="type-display text-3xl">{t('coach.title')}</h1>
+        </div>
+        <Button
+          variant="secondary"
+          className="rounded-full"
+          onClick={() => {
+            setIsMemoryOpen(true);
+          }}
+        >
+          <Icon name="note" size={18} />
+          {t('coach.memory.open')}
+        </Button>
+      </header>
 
-      <div className="flex-1">
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6 md:px-8">
         {messages.isPending && (
           <div className="flex flex-col gap-3" aria-busy aria-label={t('common.loading')}>
             {SKELETON_ROWS.map((width) => (
@@ -79,7 +81,7 @@ export const CoachPage = () => {
         )}
       </div>
 
-      <div className="bg-surface-0 sticky bottom-0 -mx-4 mt-6 flex flex-col gap-2 px-4 pt-2 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:-mx-6 sm:px-6 md:pb-6">
+      <div className="bg-surface-1 border-border flex shrink-0 flex-col gap-2 border-t px-3 py-2 sm:px-6 md:py-4">
         {isOut ? (
           <p className="bg-surface-1 border-border rounded-2xl border p-4 text-sm" role="status">
             {isWeekly ? t('coach.allowanceUsed') : t('coach.capReached')}
@@ -88,7 +90,7 @@ export const CoachPage = () => {
           <Composer isBusy={streaming !== null} onSend={send} />
         )}
         {usage && isWeekly && !isOut && <AllowanceMeter allowance={usage} />}
-        <p className="text-content-muted text-center text-[0.7rem]">{t('coach.disclaimer')}</p>
+        <p className="text-content-muted text-center text-xs">{t('coach.disclaimer')}</p>
       </div>
 
       <CoachMemorySheet isOpen={isMemoryOpen} onOpenChange={setIsMemoryOpen} />

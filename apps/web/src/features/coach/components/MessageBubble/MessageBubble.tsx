@@ -49,7 +49,7 @@ export const MessageBubble = ({
       )}
       <div
         className={cn(
-          'max-w-[85%] rounded-2xl px-4 py-2.5 text-[0.95rem] leading-relaxed whitespace-pre-wrap',
+          'min-w-0 max-w-[min(85%,55ch)] rounded-[1.35rem] px-4 py-3 text-base [overflow-wrap:anywhere] leading-relaxed whitespace-pre-wrap',
           isOwn
             ? 'bg-accent text-on-accent rounded-br-md'
             : 'bg-surface-1 border-border rounded-bl-md border',
