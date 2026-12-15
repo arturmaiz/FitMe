@@ -10,13 +10,12 @@ interface StatCardProps {
 }
 
 /**
- * One line of the Today logbook: a ruled entry rather than a card, so the numbers read as a
- * record of the week. The whole entry is the link.
+ * The whole metric opens its corresponding training record.
  */
 export const StatCard = ({ label, value, detail, to }: StatCardProps) => (
   <Link
     to={to}
-    className="group border-border hover:border-accent flex h-full flex-col gap-1 border-t-2 pt-3 pb-4 transition-colors"
+    className="group bg-surface-1 border-border hover:border-accent/50 flex h-full flex-col gap-2 rounded-2xl border p-4 transition-colors"
   >
     <span className="text-content-secondary flex items-center justify-between text-sm">
       {label}

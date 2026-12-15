@@ -23,7 +23,7 @@ export const EmptyState = ({
     variants={fadeUp}
     initial="initial"
     animate="enter"
-    className="border-border flex flex-col items-center gap-2 rounded-2xl border border-dashed px-6 py-10 text-center"
+    className="bg-surface-1 flex flex-col items-center gap-2 rounded-3xl px-6 py-12 text-center"
   >
     <EmptyIllustration name={illustration} />
     <p className="mt-2 font-medium">{title}</p>

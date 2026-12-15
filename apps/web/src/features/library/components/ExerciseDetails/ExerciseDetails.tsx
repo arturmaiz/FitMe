@@ -15,12 +15,22 @@ export const ExerciseDetails = ({ exercise }: { exercise: Exercise }) => {
     <div className="grid gap-4 md:grid-cols-2">
       <Card className="flex flex-col gap-3">
         <h2 className="font-semibold">{t('library.cues')}</h2>
-        <ol className="flex list-decimal flex-col gap-1.5 pl-5 text-sm">
-          {exercise.cues.map((cue) => (
-            <li key={cue}>{cue}</li>
+        <ol className="flex flex-col gap-4 text-[.95rem] leading-relaxed">
+          {exercise.cues.map((cue, index) => (
+            <li key={cue} className="flex gap-3">
+              <span
+                aria-hidden
+                className="bg-coach-bubble text-accent grid size-7 shrink-0 place-items-center rounded-full text-sm font-semibold"
+              >
+                {index + 1}
+              </span>
+              {cue}
+            </li>
           ))}
         </ol>
-        <h3 className="mt-1 text-sm font-medium">{t('library.breathing')}</h3>
+        <h3 className="border-border mt-1 border-t pt-3 text-sm font-semibold">
+          {t('library.breathing')}
+        </h3>
         <p className="text-content-secondary text-sm">{exercise.breathing}</p>
       </Card>
       <Card className="flex flex-col gap-3">

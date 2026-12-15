@@ -1,33 +1,30 @@
 /*
  * Design tokens: the single CSS source of truth. `design/tokens` mirrors the values JS needs
  * (charts, canvas, 3D lighting); keep the two in sync. Dark is the default theme; the light theme
- * overrides the colour roles under `:root[data-theme='light']`. Colours are OKLCH and every
- * content/surface pair meets WCAG AA in both themes. `static` keeps every token in the output even
+ * overrides the colour roles under `:root[data-theme='light']`. Neutral surfaces use sRGB with OKLCH for activity and intent colours. `static` keeps every token in the output even
  * when no utility uses it, because JS (readToken, inline styles) reads them too.
  */
 @theme static {
   /* ── Colour: surfaces (0 = page, 3 = highest raised layer) ──────────────────────────────── */
-  /* "Night plate": the deep blue of an anatomy plate, not a near-black. */
-  --color-surface-0: oklch(0.245 0.06 265);
-  --color-surface-1: oklch(0.285 0.064 265);
-  --color-surface-2: oklch(0.325 0.066 265);
-  --color-surface-3: oklch(0.37 0.066 265);
-  --color-border: oklch(0.4 0.06 265);
-  --color-border-strong: oklch(0.5 0.06 265);
-  --color-scrim: oklch(0.12 0.04 265 / 0.6);
+  --color-coach-bubble: #302956;
+  --color-hero: #22234a;
+  --color-surface-0: #101422;
+  --color-surface-1: #171d30;
+  --color-surface-2: #232c45;
+  --color-surface-3: #313e5e;
+  --color-border: #303b56;
+  --color-border-strong: #536484;
+  --color-scrim: oklch(0 0 0 / 0.55);
 
   /* ── Colour: content ─────────────────────────────────────────────────────────────────────── */
-  /* Chalk on the plate: a slightly warm white against the cool ground. */
-  --color-content-primary: oklch(0.96 0.014 95);
-  --color-content-secondary: oklch(0.82 0.025 255);
-  --color-content-muted: oklch(0.72 0.03 258);
+  --color-content-primary: #f6f7ff;
+  --color-content-secondary: #d0d7eb;
+  --color-content-muted: #a6b2ce;
 
   /* ── Colour: intent ──────────────────────────────────────────────────────────────────────── */
-  /* The two kinesiology-tape colours. Tape cyan is for actions; tape pink is reserved for the
-     body regions a plan protects, so pink always means "we are working around this". */
-  --color-accent: oklch(0.84 0.115 210);
-  --color-accent-strong: oklch(0.89 0.11 210);
-  --color-on-accent: oklch(0.22 0.06 250);
+  --color-accent: #b4a5ff;
+  --color-accent-strong: #cfbfff;
+  --color-on-accent: #191335;
   --color-care: oklch(0.74 0.165 355);
   --color-on-care: oklch(0.2 0.05 355);
   --color-success: oklch(0.8 0.15 150);
@@ -62,9 +59,7 @@
   --color-heat-5: #b6d5f8;
 
   /* ── Typography: one family (Archivo, variable weight and width) ────────────────────────── */
-  /* Body text sets at normal width; headlines and numbers use the condensed width (`type-display`,
-     `type-figure`), like a race bib or a gym whiteboard. The steps follow the classic scale
-     (12 · 14 · 16 · 18 · 21 · 24 · 36 · 48–72 px), fluid between 360 px and 1280 px viewports. */
+
   --font-sans:
     'Archivo Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
@@ -81,9 +76,9 @@
   --text-2xl: clamp(1.3125rem, 1.2rem + 0.5vw, 1.5rem);
   --text-2xl--line-height: 1.2;
   --text-3xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem);
-  --text-3xl--line-height: 1.05;
-  --text-display: clamp(3rem, 2.2rem + 3.5vw, 4.5rem);
-  --text-display--line-height: 0.92;
+  --text-3xl--line-height: 1.16;
+  --text-display: clamp(2rem, 1.6rem + 2vw, 3.25rem);
+  --text-display--line-height: 1.1;
 
   /* ── Radii: by role, so hierarchy shows. Pills (rounded-full) for chips and toggles; small
      controls lg; buttons and fields xl; cards 2xl; sheets 3xl. Tighter than most app kits, which
@@ -91,17 +86,16 @@
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.625rem;
-  --radius-xl: 0.75rem;
-  --radius-2xl: 1rem;
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.25rem;
   --radius-3xl: 1.75rem;
 
   /* ── Elevation: layered shadows, darker in dark mode ─────────────────────────────────────── */
-  --shadow-1: 0 1px 2px oklch(0.1 0.04 265 / 0.35), 0 1px 1px oklch(0.1 0.04 265 / 0.25);
+  --shadow-1: 0 1px 3px rgb(0 0 0 / 0.08);
   --shadow-2: 0 4px 12px -2px oklch(0.1 0.04 265 / 0.45), 0 2px 4px -2px oklch(0.1 0.04 265 / 0.3);
   --shadow-3:
     0 16px 40px -8px oklch(0.1 0.04 265 / 0.6), 0 6px 12px -6px oklch(0.1 0.04 265 / 0.35);
-  --shadow-glow:
-    0 0 0 1px oklch(0.84 0.115 210 / 0.4), 0 8px 28px -6px oklch(0.84 0.115 210 / 0.45);
+  --shadow-glow: 0 2px 8px rgb(0 0 0 / 0.12);
   --blur-glass: 16px;
 
   /* ── Motion: CSS mirror of design/motion (durations in ms, cubic-bezier easings) ─────────── */
@@ -132,22 +126,23 @@
 }
 
 :root[data-theme='light'] {
-  /* "Clinic paper": cool paper and navy ink. */
-  --color-surface-0: oklch(0.97 0.008 240);
-  --color-surface-1: oklch(0.995 0.003 240);
-  --color-surface-2: oklch(0.94 0.012 240);
-  --color-surface-3: oklch(0.905 0.016 240);
-  --color-border: oklch(0.87 0.016 245);
-  --color-border-strong: oklch(0.76 0.025 250);
-  --color-scrim: oklch(0.25 0.06 265 / 0.35);
+  --color-coach-bubble: #eae6ff;
+  --color-hero: #e6e7ff;
+  --color-surface-0: #f8f9ff;
+  --color-surface-1: #ffffff;
+  --color-surface-2: #eef0fb;
+  --color-surface-3: #e1e6fa;
+  --color-border: #e0e5f3;
+  --color-border-strong: #abb5cf;
+  --color-scrim: oklch(0 0 0 / 0.32);
 
-  --color-content-primary: oklch(0.25 0.065 265);
-  --color-content-secondary: oklch(0.42 0.05 262);
-  --color-content-muted: oklch(0.5 0.04 260);
+  --color-content-primary: #161c35;
+  --color-content-secondary: #424d6b;
+  --color-content-muted: #596583;
 
-  --color-accent: oklch(0.5 0.115 235);
-  --color-accent-strong: oklch(0.45 0.115 235);
-  --color-on-accent: oklch(0.985 0.01 220);
+  --color-accent: #5541ce;
+  --color-accent-strong: #432fb5;
+  --color-on-accent: #ffffff;
   --color-care: oklch(0.55 0.19 355);
   --color-on-care: oklch(0.99 0.01 355);
   --color-success: oklch(0.52 0.14 150);
@@ -173,12 +168,12 @@
   --color-heat-4: #1b64be;
   --color-heat-5: #0e3d7e;
 
-  --shadow-1: 0 1px 2px oklch(0.25 0.06 265 / 0.08), 0 1px 1px oklch(0.25 0.06 265 / 0.05);
+  --shadow-1: 0 1px 3px rgb(0 0 0 / 0.08);
   --shadow-2:
     0 4px 12px -2px oklch(0.25 0.06 265 / 0.1), 0 2px 4px -2px oklch(0.25 0.06 265 / 0.06);
   --shadow-3:
     0 16px 40px -8px oklch(0.25 0.06 265 / 0.18), 0 6px 12px -6px oklch(0.25 0.06 265 / 0.1);
-  --shadow-glow: 0 0 0 1px oklch(0.5 0.115 235 / 0.35), 0 8px 28px -8px oklch(0.5 0.115 235 / 0.4);
+  --shadow-glow: 0 2px 8px rgb(0 0 0 / 0.12);
 }
 
 @keyframes shimmer {

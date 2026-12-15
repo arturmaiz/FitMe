@@ -16,7 +16,7 @@ interface WeekStripProps {
 /** The week at a glance: seven days, each a link to its session or marked as rest. */
 export const WeekStrip = ({ sessions, today }: WeekStripProps) => (
   <nav aria-label={t('plan.week')}>
-    <ol className="grid grid-cols-7 gap-1.5">
+    <ol className="bg-surface-1 grid grid-cols-7 gap-1 rounded-2xl p-2">
       {WEEK.map((day) => {
         const session = sessions.find((candidate) => candidate.day_of_week === day);
         const isToday = day === today;
@@ -33,9 +33,9 @@ export const WeekStrip = ({ sessions, today }: WeekStripProps) => (
             <span
               aria-hidden
               className={cn(
-                'flex size-9 items-center justify-center rounded-full border text-xs',
+                'flex size-6 sm:size-8 items-center justify-center rounded-full border text-xs',
                 session ? 'border-transparent' : 'border-border border-dashed',
-                isToday && 'ring-accent ring-2 ring-offset-2 ring-offset-(--color-surface-0)',
+                isToday && 'ring-accent ring-2 ring-offset-2 ring-offset-(--color-surface-1)',
               )}
               style={
                 session
@@ -53,17 +53,17 @@ export const WeekStrip = ({ sessions, today }: WeekStripProps) => (
           </>
         );
         return (
-          <li key={day}>
+          <li key={day} className="min-w-0">
             {session ? (
               <a
                 href={`#day-${String(day)}`}
                 aria-current={isToday ? 'date' : undefined}
-                className="hover:bg-surface-2 flex flex-col items-center gap-1 rounded-xl py-1.5"
+                className="hover:bg-surface-2 flex flex-col items-center gap-2 rounded-xl py-1.5"
               >
                 {content}
               </a>
             ) : (
-              <div className="flex flex-col items-center gap-1 py-1.5">{content}</div>
+              <div className="flex flex-col items-center gap-2 py-1.5">{content}</div>
             )}
           </li>
         );

@@ -13,8 +13,8 @@ interface HeroStatsProps {
 
 /** The page's one hero figure (the weekly streak) and two supporting stat tiles. */
 export const HeroStats = ({ summary }: HeroStatsProps) => (
-  <div className="grid gap-3 sm:grid-cols-3">
-    <Card className="grain flex flex-col gap-1 sm:row-span-2">
+  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+    <Card className="col-span-2 flex flex-col gap-2 sm:col-span-1">
       <p className="text-content-secondary flex items-center gap-1.5 text-sm">
         <Icon
           name="flame"
@@ -23,7 +23,7 @@ export const HeroStats = ({ summary }: HeroStatsProps) => (
         />
         {t('progress.hero.streak')}
       </p>
-      <p className="text-display font-semibold">
+      <p className="type-figure text-3xl">
         <NumberTicker
           value={summary.current_streak_weeks}
           className="[font-variant-numeric:normal]"

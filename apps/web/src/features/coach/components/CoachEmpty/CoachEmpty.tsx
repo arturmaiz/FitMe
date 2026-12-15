@@ -1,57 +1,50 @@
 import { m } from 'motion/react';
 
-import { LogoMark } from '@design/icons/LogoMark';
+import { Icon } from '@design/icons/Icon';
 import { SPRING, staggerContainer, staggerItem } from '@design/motion';
+import { CoachMark } from '@design/primitives/CoachMark';
 import { t } from '@shared/i18n/t';
 
-const SUGGESTIONS = [
-  'coach.suggest.tight',
-  'coach.suggest.stall',
-  'coach.suggest.swap',
-  'coach.suggest.week',
-] as const;
+import { SUGGESTIONS } from '../../model/suggestions';
 
 interface CoachEmptyProps {
   isDisabled: boolean;
   onPick: (text: string) => void;
 }
 
-/** The first visit: who the coach is, and a few things to ask that send in one tap. */
 export const CoachEmpty = ({ isDisabled, onPick }: CoachEmptyProps) => (
-  <m.div
-    variants={staggerContainer}
-    initial="initial"
-    animate="enter"
-    className="flex flex-col gap-6 py-6"
-  >
-    <m.div variants={staggerItem}>
-      <LogoMark size={44} shouldDraw />
-    </m.div>
-    <m.div variants={staggerItem} className="flex flex-col gap-2">
-      <h2 className="type-display text-3xl">{t('coach.empty.title')}</h2>
-      <p className="text-content-secondary max-w-prose">{t('coach.empty.description')}</p>
-    </m.div>
+  <div className="mx-auto flex max-w-xl flex-col items-center gap-7 py-6">
+    <div className="coach-aura">
+      <CoachMark size={108} />
+    </div>
+    <h2 className="type-display text-center text-3xl">{t('coach.empty.title')}</h2>
     <m.ul
-      variants={staggerItem}
-      className="flex flex-col gap-2"
+      variants={staggerContainer}
+      initial="initial"
+      animate="enter"
+      className="grid w-full gap-2.5 sm:grid-cols-2"
       aria-label={t('coach.suggestions')}
     >
-      {SUGGESTIONS.map((key) => (
-        <li key={key}>
+      {SUGGESTIONS.map(({ key, icon }) => (
+        <m.li key={key} variants={staggerItem}>
           <m.button
+            whileHover={{ y: -3 }}
+            whileTap={{ scale: 0.97 }}
+            transition={SPRING.snappy}
             type="button"
             disabled={isDisabled}
-            whileTap={{ scale: 0.98 }}
-            transition={SPRING.snappy}
             onClick={() => {
               onPick(t(key));
             }}
-            className="border-border hover:border-border-strong hover:bg-surface-1 flex min-h-12 w-full items-center rounded-2xl border px-4 text-left text-sm transition-colors disabled:opacity-50"
+            className="border-border bg-surface-1 hover:border-accent/50 shadow-1 flex h-full min-h-13 w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left text-sm leading-relaxed transition-colors disabled:opacity-50 sm:flex-col sm:items-start sm:py-4"
           >
+            <span className="prompt-icon grid size-9 shrink-0 place-items-center rounded-xl">
+              <Icon name={icon} size={19} />
+            </span>
             {t(key)}
           </m.button>
-        </li>
+        </m.li>
       ))}
     </m.ul>
-  </m.div>
+  </div>
 );

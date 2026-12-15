@@ -1,0 +1,1 @@
+export { TrainingWeek } from './TrainingWeek';

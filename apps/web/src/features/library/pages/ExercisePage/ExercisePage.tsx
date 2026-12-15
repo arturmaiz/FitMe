@@ -58,11 +58,7 @@ export const ExercisePage = () => {
             equipment={equipment}
           />
         )}
-        <ExerciseDemo
-          animationKey={exercise.animationKey}
-          name={exercise.name}
-          targetMuscles={exercise.primaryMuscles}
-        />
+        <ExerciseDemo exerciseId={exercise.id} name={exercise.name} />
         <ExerciseDetails exercise={exercise} />
       </div>
     </>

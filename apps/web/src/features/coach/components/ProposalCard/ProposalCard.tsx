@@ -37,8 +37,9 @@ export const ProposalCard = ({ proposal }: { proposal: CoachProposal }) => {
   const confetti = useConfetti();
   const navigate = useNavigate();
   const [isApproved, setIsApproved] = useState(false);
-  const lines = proposal.diff.slice(0, VISIBLE_LINES);
-  const more = proposal.diff.length - lines.length;
+  const [isExpanded, setIsExpanded] = useState(false);
+  const lines = isExpanded ? proposal.diff : proposal.diff.slice(0, VISIBLE_LINES);
+  const more = proposal.diff.length - VISIBLE_LINES;
   const isPending = proposal.status === 'pending' && !isApproved;
 
   const approve = (event: MouseEvent<HTMLButtonElement>) => {
@@ -79,13 +80,13 @@ export const ProposalCard = ({ proposal }: { proposal: CoachProposal }) => {
       animate="enter"
       transition={SPRING.gentle}
       aria-label={t('coach.proposal.title')}
-      className="bg-surface-1 border-border max-w-xl overflow-hidden rounded-[1.35rem] border p-4 sm:ml-10 sm:p-5"
+      className="proposal-surface bg-surface-1 border-border shadow-1 max-w-xl overflow-hidden rounded-3xl border p-4 sm:p-5"
     >
       <header className="mb-2 flex items-center gap-2">
-        <span className="bg-surface-2 text-accent grid size-9 place-items-center rounded-xl">
+        <span className="bg-accent/10 text-accent grid size-9 place-items-center rounded-xl">
           <Icon name="calendar" size={19} />
         </span>
-        <h3 className="type-title text-xl">{t('coach.proposal.title')}</h3>
+        <h3 className="type-title text-lg">{t('coach.proposal.title')}</h3>
       </header>
       <p className="text-content-secondary text-sm leading-relaxed">{proposal.reason}</p>
 
@@ -97,8 +98,17 @@ export const ProposalCard = ({ proposal }: { proposal: CoachProposal }) => {
             <DiffLine key={`${diff.session_title}-${String(index)}`} diff={diff} />
           ))}
           {more > 0 && (
-            <li className="text-content-muted border-border border-t pt-3 text-xs">
-              {t('coach.proposal.more', { n: more })}
+            <li className="border-border border-t text-sm">
+              <button
+                type="button"
+                className="hover:bg-surface-2 min-h-11 w-full rounded-xl font-medium"
+                aria-expanded={isExpanded}
+                onClick={() => {
+                  setIsExpanded((value) => !value);
+                }}
+              >
+                {isExpanded ? t('coach.showLess') : t('coach.proposal.more', { n: more })}
+              </button>
             </li>
           )}
         </m.ul>
@@ -116,6 +126,7 @@ export const ProposalCard = ({ proposal }: { proposal: CoachProposal }) => {
           >
             <Button
               variant="secondary"
+              isLoading={decide.isPending && decide.variables.decision === 'reject'}
               disabled={decide.isPending}
               onClick={() => {
                 haptic('tap');

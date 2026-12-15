@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { Icon } from '@design/icons/Icon';
 import { Card } from '@design/primitives/Card';
 import { activityColor } from '@design/tokens';
-import { hasAnimation } from '@modules/exercise-player';
+import { exerciseVideos } from '@modules/exercise-player';
 import { t, tOption } from '@shared/i18n/t';
 
 import { SafetyBadge } from '../SafetyBadge';
@@ -38,9 +38,10 @@ export const ExerciseCard = ({ entry: { exercise, verdict } }: { entry: LibraryE
       </p>
       <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
         <SafetyBadge status={verdict.status} />
-        {hasAnimation(exercise.animationKey) && (
-          <span className="bg-surface-2 text-content-secondary rounded-full px-2 py-0.5 text-xs">
-            {t('library.has3d')}
+        {exerciseVideos.has(exercise.id) && (
+          <span className="bg-accent/10 text-accent inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs">
+            <Icon name="play" size={12} />
+            {t('library.video')}
           </span>
         )}
       </div>

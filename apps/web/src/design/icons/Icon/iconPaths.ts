@@ -3,6 +3,12 @@
  * is needed and they inherit `currentColor`. Each entry is one or more SVG path `d` strings.
  */
 export const ICON_PATHS = {
+  panel: ['M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z', 'M9 4v16'],
+  menu: ['M3 7h18M3 16h12'],
+  arrowUp: ['M12 20V4m-7 7 7-7 7 7'],
+  edit: ['M4 16 16 4a2.8 2.8 0 0 1 4 4L8 20l-5 1 1-5ZM14 6l4 4'],
+  retry: ['M4 10a8 8 0 1 1 1.5 7M4 4v6h6'],
+  logout: ['M10 4H5v16h5M9 12h12m-5-5 5 5-5 5'],
   today: [
     'M12 3v2',
     'M12 19v2',

@@ -34,7 +34,7 @@ export const RestTimer = ({ endsAt, seconds, nextLabel, onExtend, onDone }: Rest
       initial="initial"
       animate="enter"
       exit="exit"
-      className="glass border-border fixed inset-x-0 bottom-0 z-(--z-sticky) border-t px-4 pt-4 pb-[calc(env(safe-area-inset-bottom)+5.5rem)] md:bottom-4 md:left-auto md:right-4 md:w-80 md:rounded-2xl md:border md:pb-4"
+      className="glass border-border fixed inset-x-0 bottom-0 z-(--z-sticky) border-t px-4 pt-4 pb-[calc(env(safe-area-inset-bottom)+1rem)] md:bottom-4 md:left-auto md:right-4 md:w-80 md:rounded-2xl md:border md:pb-4"
     >
       <div className="flex items-center gap-4">
         <ProgressRing

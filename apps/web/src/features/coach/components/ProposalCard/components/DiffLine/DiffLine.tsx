@@ -22,8 +22,8 @@ export const DiffLine = ({ diff }: { diff: PlanChangeDiff }) => {
               <span className="sr-only">{t('coach.diff.before')} </span>
               {weekdayName(diff.before_day)}
             </span>
-            <Icon name="chevronRight" size={16} className="text-content-muted" />
-            <span className="bg-surface-2 rounded-lg px-2.5 py-1 font-semibold">
+            <Icon name="arrowRight" size={16} className="text-content-muted" />
+            <span className="bg-success/15 text-success rounded-lg px-2.5 py-1 font-semibold">
               <span className="sr-only">{t('coach.diff.after')} </span>
               {weekdayName(diff.after_day)}
             </span>
