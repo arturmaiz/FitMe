@@ -1,4 +1,4 @@
-# Hayde architecture
+# FitMe architecture
 
 This is the contract every change follows. ESLint enforces most of it (`eslint.config.js`). If a rule
 here and the lint config disagree, fix one of them in the same change.

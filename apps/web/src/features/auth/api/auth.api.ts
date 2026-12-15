@@ -39,3 +39,12 @@ export const signOut = async (): Promise<void> => {
   const { error } = await supabase.auth.signOut();
   if (error) throw error;
 };
+
+export const signInWithGoogle = async (): Promise<void> => {
+  unwrap(
+    await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: `${window.location.origin}/sign-in` },
+    }),
+  );
+};

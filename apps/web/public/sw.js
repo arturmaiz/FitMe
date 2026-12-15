@@ -1,4 +1,4 @@
-/* Hayde service worker: an offline app shell, Web Push, and opening the app from a notification.
+/* FitMe service worker: an offline app shell, Web Push, and opening the app from a notification.
  * Plain JavaScript served as-is from /sw.js, so it stays outside the Vite bundle and the CSP's
  * script hashes. Bump SHELL_CACHE when the caching rules change. */
 
@@ -101,7 +101,7 @@ self.addEventListener('push', (event) => {
   } catch {
     message = {};
   }
-  const title = typeof message.title === 'string' ? message.title : 'Hayde';
+  const title = typeof message.title === 'string' ? message.title : 'FitMe';
   event.waitUntil(
     self.registration.showNotification(title, {
       body: typeof message.body === 'string' ? message.body : '',

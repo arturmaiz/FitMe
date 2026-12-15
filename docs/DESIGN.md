@@ -1,4 +1,4 @@
-# Hayde design system
+# FitMe design system
 
 Everything visual lives in `apps/web/src/design/`. Run `npm run dev` and open
 [`/design`](http://localhost:5173/design) to see every token, primitive and motion pattern in both
@@ -6,7 +6,7 @@ themes. The route exists in development builds only and needs no sign-in.
 
 ## Identity: "Tape & chart"
 
-Hayde is for people training around an injury, so the look comes from the physio clinic:
+FitMe is for people training around an injury, so the look comes from the physio clinic:
 kinesiology tape on an anatomy chart. New UI follows the `frontend-design` skill
 (`.claude/skills/frontend-design`); load it before designing a screen.
 

@@ -102,7 +102,7 @@ Integrations → Cron in the dashboard, and the function's logs for the `adapt_p
 
 ## 7. Push notifications (`send-notifications` cron)
 
-Hayde sends Web Push (no third-party service). `pg_cron` calls `send-notifications` every hour at
+FitMe sends Web Push (no third-party service). `pg_cron` calls `send-notifications` every hour at
 :07, and each subscribed user gets at most one message, chosen in their local time.
 
 1. Generate a VAPID key pair once per environment:
@@ -126,7 +126,7 @@ Without the keys the cron answers `vapid_not_configured` and sends nothing, and 
 shows notifications as not set up. Rotating the keys invalidates every device, so users have to
 turn notifications on again. The service worker (`/sw.js`) registers only in production builds; to
 try push locally, run `npm run build && npm run preview`. On iPhone and iPad, push works only after
-Hayde is added to the Home Screen; the Profile screen walks users through it.
+FitMe is added to the Home Screen; the Profile screen walks users through it.
 
 ## What the schema contains
 

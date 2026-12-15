@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Hayde is an injury-aware, AI-assisted training PWA. The full product plan is in `PLAN.md`, and the
+FitMe is an injury-aware, AI-assisted training PWA. The full product plan is in `PLAN.md`, and the
 architecture contract is in `docs/ARCHITECTURE.md`. Read that file before adding code.
 
 ## Commands
