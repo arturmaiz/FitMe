@@ -1,1 +1,1 @@
-export const APP_NAME = 'Hayde';
+export const APP_NAME = 'FitMe';

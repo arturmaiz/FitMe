@@ -16,7 +16,7 @@ const STROKES = [
   'M8 24h8l3-6l5 12l4-9l2 3h10',
 ];
 
-/** The Hayde mark. When drawing, each stroke follows the previous one (an SVG path draw). */
+/** The FitMe mark. When drawing, each stroke follows the previous one (an SVG path draw). */
 export const LogoMark = ({ size = 48, shouldDraw = false, label }: LogoMarkProps) => (
   <svg
     viewBox="0 0 48 48"

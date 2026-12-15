@@ -4,7 +4,7 @@ import { LogoMark } from '../../icons/LogoMark';
 import { fade } from '../../motion';
 
 interface SplashLoaderProps {
-  /** Announced to screen readers, e.g. "Loading Hayde". */
+  /** Announced to screen readers, e.g. "Loading FitMe". */
   label: string;
 }
 

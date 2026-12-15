@@ -22,7 +22,7 @@ const STEPS: readonly { icon: IconName; title: TranslationKey; body: Translation
 ];
 
 /**
- * iPhone and iPad deliver push only to a Home Screen web app, so this walks through adding Hayde
+ * iPhone and iPad deliver push only to a Home Screen web app, so this walks through adding FitMe
  * there. The steps are a real sequence, so they are numbered; they stagger in as the sheet opens.
  */
 export const InstallGuideSheet = ({ isOpen, onOpenChange }: InstallGuideSheetProps) => (

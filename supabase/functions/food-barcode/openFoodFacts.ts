@@ -55,7 +55,7 @@ const per100 = (value: number | undefined, max: number): number | null =>
  */
 export const fetchOpenFoodFactsProduct = async (barcode: string): Promise<ProductData | null> => {
   const response = await fetch(`${ENDPOINT}/${barcode}.json?fields=${FIELDS}`, {
-    headers: { 'User-Agent': 'Hayde/1.0 (training app; barcode lookup)' },
+    headers: { 'User-Agent': 'FitMe/1.0 (training app; barcode lookup)' },
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   if (response.status === 404) return null;

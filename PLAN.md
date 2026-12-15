@@ -1,7 +1,7 @@
-# Plan: Hayde, an AI-powered, injury-aware training app
+# Plan: FitMe, an AI-powered, injury-aware training app
 
 ## Context
-Hayde is a web app (installable PWA). Trainees set a goal (muscle gain, fat loss, endurance, flexibility…) and record their health status, such as shoulder or knee injuries. They then get a personalized, injury-safe workout plan that adapts automatically as they train. The repository is empty, so this is a greenfield build.
+FitMe is a web app (installable PWA). Trainees set a goal (muscle gain, fat loss, endurance, flexibility…) and record their health status, such as shoulder or knee injuries. They then get a personalized, injury-safe workout plan that adapts automatically as they train. The repository is empty, so this is a greenfield build.
 
 The product needs:
 - injury-safe, goal-driven plans that adapt over time
@@ -330,7 +330,7 @@ For trainees who weigh their food and want to stay on track. It is off until the
 - **Tables:** `foods` (public catalog, read-only), `user_foods` (custom foods and recipes), `meals` (saved meals), `food_logs` (date, meal slot, food, grams, computed nutrients), `nutrition_targets`, `water_logs`. RLS is owner-only except the public catalog.
 
 ### 9. Admin console (`/admin`, owner only)
-A management area for the app's owner to monitor how trainees use Hayde and where to improve it. It is a separate lazy-loaded route group that never ships in the trainee bundle.
+A management area for the app's owner to monitor how trainees use FitMe and where to improve it. It is a separate lazy-loaded route group that never ships in the trainee bundle.
 
 - **Access:** only accounts listed in `admin_users` (role `owner` or `viewer`), with TOTP MFA required. RLS denies everything else. All admin data comes from `admin_*` RPCs in the `private`-guarded pattern (`security definer` plus an `is_admin()` check), never from the service-role key in the browser.
 - **Overview:** total and new users, DAU/WAU/MAU, the activation funnel (sign-up → onboarding done → first plan → first workout → second week), week-by-week retention cohorts, workouts per day, and the free vs premium split with conversion.

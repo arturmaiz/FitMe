@@ -9,7 +9,7 @@ import type { Tier } from '../entitlements/tiers.ts';
 import type { Equipment } from '../schemas/constants.ts';
 import type { Exercise } from './types.ts';
 
-/** Every exercise Hayde knows, in display order. */
+/** Every exercise FitMe knows, in display order. */
 export const EXERCISES: readonly Exercise[] = [
   ...STRENGTH_LOWER_EXERCISES,
   ...STRENGTH_UPPER_EXERCISES,

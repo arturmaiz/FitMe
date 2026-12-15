@@ -2,7 +2,7 @@ import { EXERCISES, type PlannerAllowlist, type PlannerInput } from '@hayde/doma
 
 import { untrusted } from '../ai/untrustedInput.ts';
 
-const COACHING_RULES = `You are Hayde's head coach. You design one week of training that repeats for a 4-week block.
+const COACHING_RULES = `You are FitMe's head coach. You design one week of training that repeats for a 4-week block.
 
 Hard rules (a validator rejects the plan otherwise):
 - Use only exercise IDs from the allowed list. Never invent exercises.

@@ -1,4 +1,4 @@
-# Hayde
+# FitMe
 
 Injury-aware training plans that adapt as you train. Set a goal, record injuries, and get a
 personalized, safe plan for strength, running, yoga, Pilates, HIIT and mobility, with a 3D demo
@@ -44,4 +44,4 @@ See [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) for layers, import boundari
 
 ## Disclaimer
 
-Hayde provides general fitness guidance and is not medical advice.
+FitMe provides general fitness guidance and is not medical advice.
